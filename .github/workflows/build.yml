@@ -31,4 +31,4 @@ jobs:
       - name: Axiom audit (Print Assumptions)
         run: |
           rocq compile -Q theories NLLaw theories/Assumptions.v | tee assumptions.txt
-          test "$(grep -c 'Closed under the global context' assumptions.txt)" -ge 28
+          test "$(grep -c 'Closed under the global context' assumptions.txt)" -ge 81

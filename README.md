@@ -1,4 +1,12 @@
-# nl-law-rocq: Dutch box-1 income tax 2026, checked in Rocq
+# nl-law-rocq: Dutch law, checked in Rocq
+
+Two slices so far:
+
+1. **Box-1 income tax 2026** (Wet IB 2001), below.
+2. **Bezit en houderschap** (possession, Burgerlijk Wetboek Boek 3, Titel 5,
+   art. 3:107–3:125), see [Slice 2](#slice-2-bezit-en-houderschap-bw-3107-3125).
+
+## Slice 1: box-1 income tax 2026
 
 A small Rocq formalisation of part of the **Wet inkomstenbelasting 2001**
 (Dutch Income Tax Act, BWBR0011353): the box-1 tariff, the national-insurance
@@ -173,6 +181,114 @@ AHK/AK formulas, and the AOW-age first-bracket rate 17,85%.
   to compare with. The cross-checks are the published table formulas, the
   maximum premium and the brackets.
 
+## Slice 2: Bezit en houderschap (BW 3:107–3:125)
+
+Source: the official consolidated XML of Burgerlijk Wetboek Boek 3
+(BWBR0005291), version **2025-07-01_0** (the latest consolidation),
+<https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005291/2025-07-01_0/xml/BWBR0005291_2025-07-01_0.xml>
+(same as <https://wetten.overheid.nl/BWBR0005291/2025-07-01>). The XML and a
+plain-text extract of art. 3:107–3:125 are in `sources/`.
+
+**The model.** For every good there is one *holding chain* `[h1; …; hn]`:
+h1 has the factual power, each holds for the next, and hn holds for himself.
+So hn is the bezitter, the others are houders, and possession is onmiddellijk
+when n = 1 and middellijk otherwise. Legal facts (inbezitneming, the transfer
+forms, tegenspraak, prijsgeven, opvolging…) are events with an exact effect
+(`stap`). Each good also carries one bit: is the current possession te goeder
+trouw?
+
+**Open texture stays open.** Nothing in the slice decides what the
+verkeersopvatting (3:108) or good faith (3:118 lid 1) is. The qualification
+of real facts into events is a function argument (`naar_verkeersopvatting`).
+The good-faith assessment of a new possessor is an input on the event. What
+was established or rebutted in court is a `Dossier` record. The court's
+assessments in 3:120–3:125 (value of fruits, enrichment claim, judicial
+reduction, "beter recht", force or secrecy) are inputs too. None of these
+are axioms; they are section variables, record fields or function arguments.
+
+**Presumptions are presumptions.** 3:109, 3:118 lid 3 and 3:119 are stated
+as "established and not rebutted ⇒ taken as established", over a `Dossier`.
+They are never stated as facts about the world. `fiets_vermoeden_is_geen_waarheid`
+exhibits a concrete case where all three presumptions favour the finder of a
+bicycle who is *not* its owner. The soundness lemmas say exactly when a
+presumption matches reality: only under an explicit completeness assumption
+on the dossier. For 3:119 that gives only `~ ~ rechthebbende` constructively,
+or `rechthebbende` if rightholdership is decidable.
+
+| Article | Content | Status | Main definitions / theorems | File |
+|---|---|---|---|---|
+| 3:107 | bezit vs houderschap; onmiddellijk/middellijk (lid 1–4) | full | `bezit`, `houder`, `onmiddellijk_bezit`, `middellijk_bezit`, `onmiddellijk_houder`, `middellijk_houder`, `bezit_onmiddellijk_of_middellijk`, `onmiddellijk_niet_middellijk`, `bezitter_uniek`, `houdt_bezit_of_houder` | `Bezit.v` |
+| 3:108 | verkeersopvatting, outward facts | input, not decided | `naar_verkeersopvatting`, `Dossier.vastgesteld_houdt` | `Bezit.v`, `Vermoedens.v` |
+| 3:109 | holder presumed to hold for himself | full (as presumption) | `vermoed_bezitter`, `vermoeden_bezit_3_109`, `vermoeden_bezit_wijkt_3_109`, `vermoeden_bezit_juist_bij_volledig_dossier` | `Vermoedens.v` |
+| 3:110 | acquisition under a legal relationship to hold for another | full | `VerkrijgingVoor`, `verkrijging_krachtens_rechtsverhouding_3_110` | `Bezit.v` |
+| 3:111 | holding for another continues under the same title unless an act of the principal or a tegenspraak | full | `houder_blijft_houder_3_111`, `houder_eigen_wil_3_111`, `eigen_handeling_verandert_niets` | `Bezit.v` |
+| 3:112 | possession acquired only by inbezitneming, overdracht, opvolging | full | `bezit_slechts_verkregen_door`, `bezit_verloop_verkregen_door` | `Bezit.v` |
+| 3:113 | inbezitneming (lid 1); isolated acts insufficient (lid 2) | full | `inbezitneming_3_113`, `losse_machtsuitoefening_onvoldoende_3_113_lid2` | `Bezit.v` |
+| 3:114 | transfer by enabling the acquirer to exercise the power | partial (onmiddellijk bezitter only) | `feitelijke_overdracht_3_114` | `Bezit.v` |
+| 3:115 a | constitutum possessorium | full | `constitutum_possessorium_3_115a` | `Bezit.v` |
+| 3:115 b | traditio brevi manu | full | `brevi_manu_3_115b` | `Bezit.v` |
+| 3:115 c | transfer to a third-party holder, effective only after acknowledgment/notification | full | `longa_manu_zonder_erkenning_3_115c`, `longa_manu_3_115c` | `Bezit.v` |
+| 3:115 | zaken only | full | `geen_3_115_voor_rechten` | `Bezit.v` |
+| 3:116 | successor takes over bezit and houderschap with qualities and defects | full | `opvolging_bezit_3_116`, `opvolging_houderschap_3_116`, `opvolging_vermenging` | `Bezit.v` |
+| 3:117 | loss by manifest abandonment or by another acquiring (lid 1); continuation (lid 2) | full, abandonment only for onmiddellijk bezit | `bezitsverlies_3_117` | `Bezit.v` |
+| 3:118 | good faith: definition (lid 1), stays (lid 2), presumed (lid 3) | lid 1 as input, lid 2–3 full | `goede_trouw_3_118`, `goede_trouw_blijft_3_118_lid2`, `goede_trouw_blijft_verloop`, `vermoed_goede_trouw`, `vermoeden_goede_trouw_3_118_lid3`, `bewijs_kwade_trouw_3_118_lid3` | `Bezit.v`, `Vermoedens.v` |
+| 3:119 | possessor presumed rightholder (lid 1); registergoederen (lid 2) | full (as presumption) | `vermoed_rechthebbende`, `weerlegging_3_119`, `vermoeden_recht_3_119`, `vermoeden_recht_wijkt_3_119`, `vermoeden_recht_wijkt_registergoed_3_119_lid2`, `vermoeden_recht_juist_bij_volledig_dossier` | `Vermoedens.v` |
+| 3:120 | fruits for good-faith possessor (lid 1); costs, damages, judicial reduction (lid 2); retention (lid 3); lid 4 extension | arithmetic full, assessments as inputs | `af_te_geven_vruchten`, `volle_vergoeding_3_120`, `vergoeding`, `beperking_vermindert_3_120_lid2`, `vruchten_dekken_kosten_3_120_lid2`, `opschortingsrecht_3_120_lid3`, `goede_trouw_voor_3_120` | `BezitGevolgen.v` |
+| 3:121 | bad-faith possessor: hand over fruits, costs only via unjust enrichment; good faith ends at invocation (lid 3) | partial (costs not split by time) | `kwade_trouw_vergoeding_begrensd_3_121_lid2`, `goede_trouw_minder_vruchten` | `BezitGevolgen.v` |
+| 3:122 | rightholder may transfer the good to the possessor instead | partial | `verschuldigd_3_122`, `overdracht_bevrijdt_3_122` | `BezitGevolgen.v` |
+| 3:123 | right to remove additions instead of compensation | partial | `vergoeding_3_123`, `wegnemen_vermindert_vergoeding_3_123` | `BezitGevolgen.v` |
+| 3:124 | houder sued by a third person | stub (adjustment for the legal relationship is an input) | `vergoeding_houder_3_124` | `BezitGevolgen.v` |
+| 3:125 | possessory actions within the year; better right unless force/secrecy | lid 1–2 full; lid 3 (tort) not modelled | `bezitsvordering_toewijsbaar_3_125`, `binnen_het_jaar`, `geweld_breekt_beter_recht_3_125_lid2`, `beter_recht_wint_3_125_lid2`, `te_laat_3_125_lid1`, `alleen_bezitter_3_125` | `BezitGevolgen.v` |
+
+**Worked examples** (`BezitVoorbeelden.v`, all by computation or by
+instantiating the general theorems):
+
+- *Found bicycle.* Bram takes Anna's lost bike, so Anna loses possession
+  (3:117). All presumptions favour Bram although he is not the owner. Anna's
+  receipt rebuts them. Her possessory action is in time on 3 March 2027 and
+  too late on 4 March 2027.
+- *Rented car.* Hanna holds for the Verhuurder (3:110). Her change of mind,
+  grabbing the keys and a joyride change nothing (3:111). A tegenspraak makes
+  her bezitter in bad faith. Also covered: return of the car, a sale to Willem
+  that only takes effect after Hanna acknowledges it (3:115 c), and a sale to
+  Hanna herself (3:115 b).
+- *Sale with constitutum possessorium.* Cor sells the painting to Dirk and
+  keeps it on his wall. Dirk becomes middellijk bezitter and Cor houder, and
+  nothing moves physically (3:115 a).
+- *Heir.* Erik inherits Bram's bad-faith possession of the bike with the
+  defect, and Dirk's good-faith possession of the house in good faith (3:116).
+  He continues Hanna's lease as houder. When Cor, who borrowed Anna's bike,
+  dies with Anna as his heir, houderschap and bezit merge in Anna.
+- *A right.* The 3:115 forms do nothing for a vordering.
+- *Fruits and costs.* A house rented out at € 1.000 a month. In good faith
+  the possessor keeps € 12.000 of rent and gets € 0 for a € 3.000 roof. In
+  bad faith he hands over € 14.000 and gets € 2.500 (the enrichment claim).
+- *Registergoed.* 3:119 lid 2 rebuts the presumption for the house.
+
+**Interpretive choices (please read).**
+
+- *Tegenspraak* (3:111) is treated as a change of title by the houder, after
+  which he is bezitter; whether a given statement amounts to a tegenspraak
+  is for the verkeersopvatting. *Opvolging naar de houder* (e.g. the houder
+  inherits from the bezitter) also ends houderschap.
+- A *houder* who takes power himself (`Inbezitneming` while he already holds)
+  changes nothing. Someone outside the chain who takes power becomes
+  onmiddellijk bezitter. Whether a real act is inbezitneming (3:113 lid 1) or
+  an isolated exercise of power (lid 2) is, again, the verkeersopvatting's
+  call.
+- The good-faith bit is kept as long as the same person stays bezitter
+  (3:118 lid 2). It is a new input whenever someone else becomes bezitter,
+  except on opvolging (3:116), where it is inherited.
+- 3:119 lid 2 is read as an *additional* ground of rebuttal for
+  registergoederen, not as excluding ordinary counter-evidence.
+- "Binnen het jaar" (3:125) runs up to and including the same calendar date
+  one year later. For 29 February the end date is 28 February.
+- One chain per good: no medebezit. Abandonment and 3:114 are modelled for
+  onmiddellijk bezit only. In 3:121 the costs are not split into before and
+  after the rightholder invoked his right.
+- Ownership and other property law (Boek 5, art. 3:84 ff., 3:86, 3:99) are
+  out of scope.
+
 ## Reproduction
 
 Requires **Rocq 9.2** (developed with The Rocq Prover 9.2, OCaml 5.3.0; any
@@ -185,8 +301,8 @@ make                # generates Makefile.rocq from _CoqProject and builds theori
 make check-admits   # fails if any Admitted/admit/Axiom/Parameter is present
 ```
 
-`theories/Assumptions.v` prints `Closed under the global context` for all 28
-audited theorems. A clean build takes about 10 s. CI
+`theories/Assumptions.v` prints `Closed under the global context` for all 81
+audited theorems (28 income tax, 53 possession). A clean build takes about 20 s. CI
 (`.github/workflows/build.yml`) runs the same steps in the
 `rocq/rocq-prover:9.2` container.
 
