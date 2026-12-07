@@ -1,10 +1,12 @@
 # nl-law-rocq: Dutch law, checked in Rocq
 
-Two slices so far:
+Three slices so far:
 
 1. **Box-1 income tax 2026** (Wet IB 2001), below.
 2. **Bezit en houderschap** (possession, Burgerlijk Wetboek Boek 3, Titel 5,
    art. 3:107–3:125), see [Slice 2](#slice-2-bezit-en-houderschap-bw-3107-3125).
+3. **Eigendom** (ownership, Boek 5, art. 5:1–5:24), see
+   [Slice 3](#slice-3-eigendom-bw-51-524).
 
 Plus **red-green-refactor cycles** that treat the statute as a buggy codebase:
 find one defect in the law (Red, a counterexample), propose the smallest
@@ -332,8 +334,181 @@ definitions say):
   applied (its art. 4 sub a excludes terms in years).
 - One chain per good: no medebezit. Abandonment and 3:114 are modelled for
   onmiddellijk bezit only.
-- Ownership and other property law (Boek 5, art. 3:84 ff., 3:86, 3:99) are
-  out of scope.
+- Ownership (Boek 5) is slice 3 below; transfer (3:84 ff., 3:86) and
+  3:99 are out of scope.
+
+## Slice 3: Eigendom (BW 5:1–5:24)
+
+Source: the official consolidated XML of Boek 5 (BWBR0005288), version
+2024-01-01_0, which had no end date when I retrieved it on 7 December 2026,
+from
+`https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005288/2024-01-01_0/xml/BWBR0005288_2024-01-01_0.xml`.
+A copy is in `sources/`, with a plain-text extract of 5:1–5:31
+(`sources/BW5_art1-31_2024-01-01_0.txt`). wetten.overheid.nl blocks
+automated fetches; the repository is the same data.
+
+Files:
+
+- `Eigendom.v`: 5:1–5:3 and 5:17. The ownership type is `Niemand`,
+  `Alleen p` or `Mede` with value weights.
+- `RoerendeZaken.v`: 5:4, 5:18 and 5:19, as steps on the possession state of
+  `Bezit.v` plus an ownership map.
+- `Vinding.v`: 5:5–5:13.
+- `Natrekking.v`: 5:14–5:16 and 5:20.
+- `Onroerend.v`: 5:21–5:24.
+- `EigendomSamenhang.v`: how this slice fits slice 2 and the 3:105 cycle.
+- `EigendomVoorbeelden.v`: worked examples.
+- `Termijnen.v` gains `jaar_na`, `maanden_na`, `verstreken`, `dagnummer`
+  and `dagen_verlopen`, with the order lemmas.
+
+Status: **full** means the article's rule is modelled in full, given its
+inputs. **partial** means part of it is. **input** means the article's
+notion is passed in, not computed. **by construction** means the lemma
+restates the definition (true by `reflexivity` or close to it).
+
+| Article | Content | Status | Main definitions / theorems | File |
+|---|---|---|---|---|
+| 5:1 lid 1 | eigendom is the most comprehensive right | not formalised (qualitative) | — | `Eigendom.v` |
+| 5:1 lid 2 | use to the exclusion of all, within others' rights and restrictions | partial: sole owners only; both limits are inputs; uniqueness is by construction | `vrij_gebruik_5_1`, `vrij_gebruik_uniek_5_1_lid2`, `gebruik_begrensd_5_1_lid2` | `Eigendom.v` |
+| 5:1 lid 3 | owner gets separated fruits, "behoudens rechten van anderen" | partial: the other right is an input or the 3:120 good-faith possessor; a genotsrecht has priority (choice) | `ander_vruchtgerechtigd`, `vruchten_bezitter_te_goeder_trouw_3_120_5_1`, `vruchten_kwade_trouw_eigenaar_5_1_lid3`, `vruchten_aan_eigenaar_5_1_lid3` (by construction) | `Eigendom.v` |
+| 5:2 | owner may claim from anyone who holds without right | full for a sole owner; "recht tot houden" is an input; holding is `houdt` from `Bezit.v` (bezitter or houder) | `bevoegd_op_te_eisen_5_2`, `opeisen_ook_van_houder_5_2`, `eigenaar_vindt_wederpartij_5_2`, `geen_opeising_bij_recht_5_2`, `alleen_eigenaar_eist_op_5_2` | `Eigendom.v` |
+| 5:3 | owner of a thing owns its bestanddelen unless the law provides otherwise | full given the bestanddeel relation (3:4, input) and "wet anders" (input); fuel-bounded path | `eig_5_3`, `bestanddeel_volgt_5_3`, `bestanddeel_transitief_5_3`, `wet_anders_5_3`, `eig_5_3_stabiel`, `natrekking_via_5_3` | `Eigendom.v` |
+| 5:4 | taking possession of an ownerless movable gives ownership | full (inbezitneming from 3:113) | `inbezitneming_5_4`, `occupatie_5_4`, `geen_eigendom_door_inbezitneming_van_andermans_zaak`, `geen_occupatie_onroerend_5_4` | `RoerendeZaken.v` |
+| 5:5 | finder's duties a, b, c (lid 1); lid 2–4 | lid 1 full ("met bekwame spoed", "terstond" are inputs); lid 2–4 not modelled | `plicht_a`, `plicht_b`, `plicht_c`, `voldaan_5_5_lid1` | `Vinding.v` |
+| 5:6 | finder owner one year after the report (lid 1); non-valuable things (lid 2); mayor after a year (lid 3); owner's report (lid 4) | full, given the inputs (niet-kostbaar, still in power, "redelijkerwijs nog") | `vinder_eigenaar_op`, `vinder_niet_binnen_jaar_5_6_lid1`, `vinder_wordt_eigenaar_5_6_lid1`, `vinder_blijft_eigenaar_5_6`, `rechthebbende_tijdig_5_6_lid4`, `lid2_sluit_lid1_uit_5_6`, `burgemeester_bevoegd_op`, `niet_kostbaar_drie_maanden_5_6_lid2`, `vinder_of_burgemeester_5_6` | `Vinding.v` |
+| 5:7 | handing it to the occupant passes the finder's position, no reward | partial: only "no reward" | `beloningsrecht_5_10_lid2`, `geen_beloning_na_afgifte_5_7` | `Vinding.v` |
+| 5:8 | mayor's powers: perishables (lid 1–2), animals after two weeks (lid 3), proceeds (lid 4) | lid 3 only (exceptions are an input); lid 1, 2, 4 not modelled | `dier_bevoegd_5_8_lid3`, `dier_twee_weken_5_8_lid3` | `Vinding.v` |
+| 5:9 | money: equal amount, lapses when the mayor could sell | partial: only the 5:6 powers count; by construction | `gemeente_schuldig_5_9`, `geldschuld_vervalt_5_9` | `Vinding.v` |
+| 5:10 | costs, suspension, deemed abandonment after a month (lid 1); reward (lid 2) | lid 1 full on dates and amounts; lid 2 only who may have the right (the amount is "naar omstandigheden") | `geacht_prijsgegeven_5_10`, `tijdig_betaald_5_10`, `opschorting_5_10`, `opschorting_eindigt_5_10`, `beloning_vereist_plichten_5_10_lid2` | `Vinding.v` |
+| 5:11 | new owner must come within a month, else the mayor may dispose | full, with the acquisition dated at the end of the 5:6 year (choice); that the finder became owner is a premise left to the caller | `burgemeester_bevoegd_5_11`, `vinder_tijdig_5_11` | `Vinding.v` |
+| 5:12 | delegation to an AMvB | not modelled (the niet-kostbaar list is an input) | — | — |
+| 5:13 | treasure: equal shares discoverer / owner of the thing it is found in (lid 1); definition (lid 2); reporting (lid 3) | lid 1 full; lid 2 input; lid 3 not modelled | `schat_5_13`, `is_schat`, `schat_gelijke_delen_5_13_lid1`, `schat_eigen_grond_5_13_lid1`, `schat_geen_derde_5_13` | `Vinding.v` |
+| 5:14 | natrekking of movables: hoofdzaak owner (lid 1), co-ownership by value (lid 2), what is hoofdzaak (lid 3) | full for two things; "aanmerkelijk" and the verkeersopvatting are inputs; when they conflict the text gives no answer (`None`); "roerend" is not checked | `hoofdzaak_5_14_lid3`, `natrekking_5_14`, `hoofdzaak_eigenaar_5_14_lid1`, `waarde_bepaalt_hoofdzaak_5_14_lid3`, `mede_eigendom_5_14_lid2`, `strijdige_gronden_5_14_lid3`, `geen_derde_5_14`; and via 5:3 `natrekking_via_5_3` | `Natrekking.v`, `Eigendom.v` |
+| 5:15 | vermenging: 5:14 applies by analogy | by construction (same function) | `vermenging_5_15` | `Natrekking.v` |
+| 5:16 | zaaksvorming: owner of materials (lid 1); who forms for himself, unless slight costs (lid 2); lid 3 | lid 1–2 full ("kosten rechtvaardigen" and the hoofdmateriaal are inputs); lid 3 not separately modelled | `vorming_5_16`, `vorming_voor_zichzelf_5_16_lid2`, `geringe_kosten_5_16_lid2`, `eigen_materiaal_5_16_lid1` | `Natrekking.v` |
+| 5:17 | genotsgerechtigde gets fruits on separation | by construction, as a right of another under 5:1 lid 3 | `vruchten_genotsrecht_5_17` | `Eigendom.v` |
+| 5:18 | ownership of a movable lost when the owner abandons possession with that aim | full (abandonment from 3:117; aim is an input) | `prijsgeven_5_18`, `prijsgeven_met_oogmerk_5_18`, `prijsgeven_zonder_oogmerk_5_18`, `prijsgeven_door_niet_eigenaar_5_18`, `prijsgeven_dan_occupatie` | `RoerendeZaken.v` |
+| 5:19 | animals: tame (lid 1), others (lid 2) | full; all facts inputs | `dier_eigendom_verloren_5_19`, `tam_dier_niet_verwilderd_5_19_lid1`, `wild_dier_achtervolgd_5_19_lid2`, `dier_verloren_dan_occupatie` | `RoerendeZaken.v` |
+| 5:20 | what land ownership covers (lid 1 a–f); networks (lid 2) | by construction (a case table); lid 2 as "wet anders" for 5:3 in the examples | `eigenaar_5_20`, `beplanting_5_20_lid1_f`, `net_5_20_lid2`, `gebouw_van_ander_5_20_lid1_e` | `Natrekking.v` |
+| 5:21 | space above and below (lid 1); others if no interest (lid 2); not flying (lid 3) | lid 2–3 by construction, "belang" input; lid 1 not formalised | `ruimtegebruik_ander_toegestaan_5_21`, `vliegen_buiten_5_21_lid3` | `Onroerend.v` |
+| 5:22 | entering an open erf | full, inputs for damage/nuisance and the notice; public roads not modelled | `betreden_toegestaan_5_22`, `betreden_open_erf_5_22` | `Onroerend.v` |
+| 5:23 | search and removal of a thing or animal (lid 1); damages, retention (lid 2) | by construction | `moet_opsporing_toestaan_5_23`, `opzet_geen_plicht_5_23_lid1`, `retentie_5_23_lid2` | `Onroerend.v` |
+| 5:24 | ownerless immovables belong to the State | full | `eigendom_5_24`, `onroerend_nooit_onbeheerd_5_24`, `andere_eigenaar_5_24`, `geen_occupatie_onroerend_5_4_5_24` | `Onroerend.v` |
+| 5:25–5:36 | rest of Title 3 (sea bed, beaches, waters, river banks, boundaries) | not modelled | — | — |
+
+**How it fits the other slices** (`EigendomSamenhang.v`):
+
+- `opeising_weerlegt_3_119_5_2` and `vermoeden_blokkeert_opeising_3_119_5_2`:
+  in a *coherent* dossier (`samenhangend`: an established ownership of
+  someone else counts as counter-evidence against the holder's right), an
+  established 5:2 claim and the defendant's 3:119 presumption exclude each
+  other. Without coherence both can stand (`dossier_los_beide`), so the
+  premise is needed.
+- `opeising_juist_5_2`: if the findings are true in the state model, an
+  established claim is a real 5:2 claim.
+- `verkrijger_3_105_heeft_5_1`: whoever acquires under 3:105 has the 5:1
+  lid 2 freedom of use, and nobody else has it. This reads 3:105 for a
+  possessed zaak as giving eigendom.
+- `eigenaar_klok_onbepaald_huidig`: in the found-clock case of the 3:105
+  cycle, the current text leaves the owner under 5:1 undetermined (Tom or
+  Vera).
+- `eigenaar_bepaald_gewijzigd`: under the proposed amendment the owner is
+  determined.
+- `klok_tom_geen_revindicatie`: in Vera's outcome, Tom has no 5:2 claim
+  against her.
+
+**Worked examples** (`EigendomVoorbeelden.v`):
+
+- *Wallet.*
+  - Reported on 4 March 2026: the finder is not owner on 4 March 2027 and is
+    owner from 5 March 2027 on (`portemonnee_algemeen`).
+  - The owner reports on 4 March 2027: in time, so the finder never
+    acquires. On 5 March: too late.
+  - Reported on 29 February 2028: owner from 1 March 2029, not on 28
+    February.
+  - A slow report means no ownership.
+  - 5:11: the finder must come for it by 4 April 2027.
+  - A cheap umbrella (5:6 lid 2): the mayor may dispose of it from 1 February
+    2027 (three months after 31 October 2026).
+- *Train.*
+  - Without telling the operator (5:5 lid 1 b), the finder gets no ownership
+    and no reward.
+  - Handing it to the conductor (5:7) also means no reward.
+- *Treasure in rented land.*
+  - The tenant who finds it shares half and half with the landowner.
+  - If the landowner finds it, it is hers alone.
+  - If a worker finds it, the worker and the landowner share; the tenant
+    gets nothing.
+- *Wheel on someone else's car.*
+  - The car is the hoofdzaak (8000 against 200), so the car's owner owns the
+    wheel. This follows both from 5:14 and from 5:3 (`wiel_5_3`).
+  - The wheel's former owner has no 5:2 claim (`wiel_geen_revindicatie`).
+- *Wine.*
+  - 3000 and 2000 mixed gives co-ownership in that ratio.
+  - 5000 against 2000: Cor owns all.
+  - If the value test and custom point to different wines: no answer.
+- *Sculpture from someone else's marble.*
+  - The sculptor who carves for himself owns the statue.
+  - If his costs are slight, the marble's owner does.
+  - If the marble's owner commissioned it, he owns it.
+  - The thief who carves for himself is owner too (`beeld_dief_eigenaar`).
+    **5:16 has no good-faith distinction**; the theft matters for liability,
+    not for ownership.
+- *Tree on the neighbour's land.*
+  - Ellen's tree rooted in Frank's field is Frank's (5:3 and 5:20 lid 1 f).
+  - The network operator's cable in the same field stays the operator's
+    (5:20 lid 2 as "wet anders").
+- *Bikes and animals.*
+  - A bike put out with the rubbish (5:18) is owned by whoever takes it
+    (5:4).
+  - A lost bike stays the owner's, who can claim it from the finder (5:2).
+  - A stolen bike changes no ownership.
+  - A tame parrot that flew off but did not go feral stays Anna's.
+  - A deer the owner did not try to recapture belongs to whoever catches it.
+- *Ownerless plot.*
+  - It belongs to the State.
+  - Occupying it changes nothing (5:24 with 5:4).
+
+**Corrections to the scope I was given.** The statute decides; it differs
+from the assignment in these points:
+
+- Title 2 (eigendom van roerende zaken) is 5:4–5:19. Title 3 (onroerende
+  zaken) is 5:20–5:36, not 5:20–5:31. 5:17 is in Title 2.
+- 5:6: the year runs from the *report* (5:5 lid 1 a), not from the find.
+  The finder must have met all 5:5 lid 1 duties, and the thing must still be
+  in his or the municipality's power.
+- 5:13 gives the treasure in *equal shares* to the discoverer and the owner
+  of the land or thing. A tenant gets a share only as discoverer.
+- 5:14 lid 3 is a value-or-custom test, not a cross-reference to Boek 6.
+  5:14–5:16 contain no compensation rule; that is in 6:212 (unjust
+  enrichment), not modelled.
+- 5:16 does not distinguish good from bad faith. Lid 2 asks only whether the
+  person forms the thing "voor zichzelf" and whether the costs justify it.
+- 5:20 lid 1: e is buildings and works, f is plantings. Networks are lid 2.
+- 5:1 lid 1 is qualitative and is not formalised.
+
+**Interpretive choices.**
+
+- *Terms.* A term of a year or of months ends at the end of the
+  corresponding date. It has expired from the next day. A nonexistent date
+  (29 February 2029, 31 April) collapses to the last day of the month. This
+  matches `binnen_het_jaar` (3:125). Terms in days count whole days
+  (`dagnummer`).
+- *5:6 lid 4.* The owner's report is in time if it falls on or before the
+  end date. The finder is owner from the day after.
+- *5:11.* The acquisition is dated at the end of the 5:6 year.
+- *5:1 lid 3.* A genotsrecht has priority over a good-faith possessor for
+  the fruits.
+- *5:14 lid 3.* "of" means either ground suffices. A conflict between the
+  two grounds has no answer (`Strijdig`, `None`).
+- *5:3 and 5:14 together.* 5:3 is modelled as derived ownership along the
+  bestanddeel relation. 5:14 lid 1 then follows (`natrekking_via_5_3`).
+- *5:16 lid 1, several owners.* An input index of the hoofdmateriaal is
+  used; otherwise the result is co-ownership by value.
+- *3:105.* For a possessed zaak, 3:105 gives eigendom (possession "voor
+  zichzelf" is possession as owner).
+- *Single owners only.* 5:1 lid 2 and 5:2 are modelled for single owners
+  only; co-ownership (3:166 ff.) is not.
 
 ## Red-green-refactor cycles
 
