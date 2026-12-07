@@ -13,7 +13,7 @@
     the outcome is computed in one pass. *)
 
 From Stdlib Require Import Bool ZArith.
-From NLLaw Require Import Termijnen Verjaring105.
+From NLLaw Require Import Termijnen Beslis Verjaring105.
 
 Section Wijziging.
 
@@ -43,10 +43,10 @@ Proof.
 Qed.
 
 Lemma persoon_eqb_refl : forall x, persoon_eqb persoon_eq_dec x x = true.
-Proof. intros x. unfold persoon_eqb. destruct (persoon_eq_dec x x); congruence. Qed.
+Proof. intros x. apply eqb_van_refl. Qed.
 
 Lemma persoon_eqb_neq : forall x y, x <> y -> persoon_eqb persoon_eq_dec x y = false.
-Proof. intros x y H. unfold persoon_eqb. destruct (persoon_eq_dec x y); congruence. Qed.
+Proof. intros x y H. apply eqb_van_neq. exact H. Qed.
 
 (** Conservative: on a well-formed casus the amended outcome is always one of
     the outcomes the current text already allows.  The amendment only

@@ -484,6 +484,8 @@ from the assignment in these points:
   enrichment), not modelled.
 - 5:16 does not distinguish good from bad faith. Lid 2 asks only whether the
   person forms the thing "voor zichzelf" and whether the costs justify it.
+  Cycle 2 ([write-up](docs/cycles/2026-12-07-specificatie-5-16-kwade-trouw.md))
+  shows what that does to 3:86 and proposes an amendment.
 - 5:20 lid 1: e is buildings and works, f is plantings. Networks are lid 2.
 - 5:1 lid 1 is qualitative and is not formalised.
 
@@ -523,11 +525,14 @@ Each cycle is one PR with three commits and a write-up in
    QEX and to agree with the current text where that text is not defective;
    worded as a suggested wetswijziging.
 3. **Refactor**: improve the code without changing any existing statement
-   (`make statements` prints every statement, so a refactor can be diffed).
+   (`make statements` prints every statement; `make statements-diff
+   BASE=<ref>` builds `<ref>` in a temporary worktree and fails if any of
+   its statements changed or disappeared).
 
 | Date | Defect | Files |
 |---|---|---|
 | 2026-12-07 | 3:105 lid 2 and 3:125 lid 2 decide each other: a lost good found by someone else just before acquisitive prescription completes has two self-consistent owners | `Verjaring105.v`, `Verjaring105Wijziging.v`, `Termijnen.v` |
+| 2026-12-07 (2) | 5:16 lid 2 lets a thief's own labour switch off the good-faith test (3:86 lid 1) and the theft protection (3:86 lid 3): a knowing buyer of a statue carved from stolen marble is safe, a knowing buyer of the marble is not. Proposed: no 5:16 lid 2 acquisition for a maker who knew or ought to know the material was stolen. The book-scanning angle (Auteurswet 15o) was examined and is out of scope: scans are not zaken (3:2) | `Specificatie516.v`, `Specificatie516Wijziging.v`, `Beslis.v` |
 
 ## Reproduction
 
@@ -545,15 +550,17 @@ make statements     # scripts/statements.sh: print every statement (diff it acro
 
 `make audit` runs `scripts/audit.sh`. It first checks that every
 `theories/*.v` is listed in `_CoqProject` (a file outside it would be neither
-built nor audited). Then it checks two lists and fails on any
+built nor audited) and that every write-up in `docs/cycles/` is linked from
+its index. Then it checks two lists and fails on any
 `Axioms:` output or if the number of `Closed under the global context` lines
 differs from the number of `Print Assumptions` lines (no fixed threshold):
 
-1. the headline list `theories/Assumptions.v` (111 theorems: 28 income tax,
-   74 possession, 9 from the cycles);
+1. the headline list `theories/Assumptions.v` (199 theorems: 28 income tax,
+   74 possession, 75 ownership, 22 from the cycles);
 2. every `Theorem`, `Lemma` and `Example` in the project, collected
-   automatically (currently 286: 139 theorems, 70 lemmas, 77 examples; the
-   possession slice has 164 of them, the 2026-12-07 cycle 18).
+   automatically (currently 433: 222 theorems, 87 lemmas, 124 examples; the
+   possession slice has 164 of them, the ownership slice 116, each of the two
+   cycles 18, the `Beslis` helper 3).
 
 A clean build takes about 25 s. CI (`.github/workflows/build.yml`) runs the
 same steps in the `rocq/rocq-prover:9.2` container.
@@ -562,7 +569,10 @@ same steps in the `rocq/rocq-prover:9.2` container.
 
 `sources/` contains unmodified copies of the official consolidated XML of the
 Wet inkomstenbelasting 2001 (BWBR0011353, version 2026-01-01_1) and the Wet
-financiering sociale verzekeringen (BWBR0017745, version 2026-01-01_0), from
+financiering sociale verzekeringen (BWBR0017745, version 2026-01-01_0), of
+Burgerlijk Wetboek Boek 3 and Boek 5 (see the slices), and of the Auteurswet
+(BWBR0001886, version 2026-01-01_0; used only to check the article numbers and
+quotes in the cycle-2 write-up, no Auteurswet article is modelled), from
 the Dutch government's public repository
 <https://repository.officiele-overheidspublicaties.nl/bwb/>. Under art. 11 of
 the Dutch Auteurswet (Copyright Act), statutes are not subject to copyright.

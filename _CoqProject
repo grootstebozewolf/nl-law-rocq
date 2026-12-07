@@ -9,6 +9,7 @@ theories/Examples.v
 theories/Bezit.v
 theories/Vermoedens.v
 theories/Termijnen.v
+theories/Beslis.v
 theories/BezitGevolgen.v
 theories/BezitVoorbeelden.v
 theories/Verjaring105.v
@@ -20,4 +21,6 @@ theories/Vinding.v
 theories/Onroerend.v
 theories/EigendomSamenhang.v
 theories/EigendomVoorbeelden.v
+theories/Specificatie516.v
+theories/Specificatie516Wijziging.v
 theories/Assumptions.v

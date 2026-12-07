@@ -1,6 +1,7 @@
 #!/bin/sh
 # Axiom audit.  Run after `make`.
-#  0. Every theories/*.v is listed in _CoqProject (else it is not checked).
+#  0. Every theories/*.v is listed in _CoqProject (else it is not checked),
+#     and every docs/cycles write-up is linked from docs/cycles/README.md.
 #  1. theories/Assumptions.v (the headline list): every `Print Assumptions`
 #     must print "Closed under the global context".
 #  2. Every Theorem/Lemma/Example/Corollary/Fact/Remark/Proposition in the
@@ -30,6 +31,12 @@ check() { # $1 = .v file with Print Assumptions lines, $2 = label
 #    built nor audited, so a proof there would go unchecked.
 for v in theories/*.v; do
   grep -qx "$v" _CoqProject || { echo "audit: $v is not in _CoqProject"; exit 1; }
+done
+
+# 0b. Every cycle write-up docs/cycles/YYYY-*.md is linked from the index.
+for d in docs/cycles/2*.md; do
+  [ -e "$d" ] || continue
+  grep -qF "($(basename "$d"))" docs/cycles/README.md || { echo "audit: $d is not in docs/cycles/README.md"; exit 1; }
 done
 
 cp theories/Assumptions.v "$work/Headline.v"
