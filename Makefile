@@ -8,10 +8,13 @@ Makefile.rocq: _CoqProject
 	$(ROCQMAKEFILE) -f _CoqProject -o Makefile.rocq
 
 check-admits:
-	@! grep -nE '\b(Admitted|admit|Axiom|Parameter|Conjecture)\b' theories/*.v && echo "no Admitted/admit/Axiom/Parameter"
+	@! grep -nE '\b(Admitted|admit|give_up|Axioms?|Parameters?|Conjectures?|Hypothes[ie]s)\b' theories/*.v && echo "no Admitted/admit/give_up/Axiom(s)/Parameter(s)/Conjecture(s)/Hypothesis"
+
+audit: all
+	sh scripts/audit.sh
 
 clean:
 	@if [ -f Makefile.rocq ]; then $(MAKE) -f Makefile.rocq clean; fi
 	rm -f Makefile.rocq Makefile.rocq.conf .Makefile.rocq.d
 
-.PHONY: all clean check-admits
+.PHONY: all clean check-admits audit

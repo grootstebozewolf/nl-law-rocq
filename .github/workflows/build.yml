@@ -28,7 +28,5 @@ jobs:
         run: make
       - name: Check for Admitted / axioms
         run: make check-admits
-      - name: Axiom audit (Print Assumptions)
-        run: |
-          rocq compile -Q theories NLLaw theories/Assumptions.v | tee assumptions.txt
-          test "$(grep -c 'Closed under the global context' assumptions.txt)" -ge 28
+      - name: Axiom audit (Print Assumptions on every theorem, lemma and example)
+        run: sh scripts/audit.sh

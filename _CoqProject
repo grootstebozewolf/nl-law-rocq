@@ -6,4 +6,8 @@ theories/Combined.v
 theories/Marginal.v
 theories/AOW.v
 theories/Examples.v
+theories/Bezit.v
+theories/Vermoedens.v
+theories/BezitGevolgen.v
+theories/BezitVoorbeelden.v
 theories/Assumptions.v
