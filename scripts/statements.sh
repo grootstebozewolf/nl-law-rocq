@@ -14,7 +14,7 @@ mods=$(sed -n 's#^theories/\(.*\)\.v$#\1#p' _CoqProject | grep -v '^Assumptions$
 f="$work/Statements.v"
 {
   printf 'From NLLaw Require Import'; for m in $mods; do printf ' %s' "$m"; done; printf '.\n'
-  printf 'Set Printing Width 200.\n'
+  printf 'Set Printing Width 100000.\n'
   for m in $mods; do
     grep -oE '^[[:space:]]*(Theorem|Lemma|Example|Corollary|Fact|Remark|Proposition)[[:space:]]+[A-Za-z0-9_]+' "theories/$m.v" \
       | awk -v m="$m" '{print "Check NLLaw." m "." $2 "."}'

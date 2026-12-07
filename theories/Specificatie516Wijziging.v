@@ -20,7 +20,7 @@
     cases are unchanged. *)
 
 From Stdlib Require Import List Bool ZArith.
-From NLLaw Require Import Eigendom Natrekking EigendomVoorbeelden Specificatie516.
+From NLLaw Require Import Beslis Eigendom Natrekking EigendomVoorbeelden Specificatie516.
 Import ListNotations.
 
 Section Wijziging.
@@ -109,9 +109,8 @@ Proof.
   rewrite E, (gewijzigd_vorming_neutraal c (vorming c) Hwf Hkt).
   unfold opeisbaar_huidig, opeisbaar_na, eigenaar_voor_verkoop, alleen_eigenaar,
     beschermd_3_86_lid1; simpl.
-  destruct (persoon_eq_dec (bestolene c) (vormer c)) as [Heq|_].
-  - exfalso. apply Hwf. symmetry. exact Heq.
-  - rewrite Hkg, andb_false_r. reflexivity.
+  rewrite (eqb_van_neq persoon_eq_dec (bestolene c) (vormer c)) by (intros Heq; apply Hwf; symmetry; exact Heq).
+  rewrite Hkg, andb_false_r. reflexivity.
 Qed.
 
 End Wijziging.

@@ -43,15 +43,14 @@
     Everything here is a definition or a theorem; no new assumptions. *)
 
 From Stdlib Require Import Bool ZArith.
-From NLLaw Require Import Termijnen.
+From NLLaw Require Import Termijnen Beslis.
 
 Section Verjaring105.
 
 Context {Persoon : Type}.
 Context (persoon_eq_dec : forall x y : Persoon, {x = y} + {x <> y}).
 
-Definition persoon_eqb (x y : Persoon) : bool :=
-  if persoon_eq_dec x y then true else false.
+Definition persoon_eqb (x y : Persoon) : bool := eqb_van persoon_eq_dec x y.
 
 Record Casus := mkCasus {
   eiser : Persoon;                 (** E: lost possession involuntarily *)

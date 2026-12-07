@@ -41,7 +41,7 @@
     Everything here is a definition, a theorem or an example. *)
 
 From Stdlib Require Import List Bool ZArith.
-From NLLaw Require Import Eigendom Natrekking EigendomVoorbeelden.
+From NLLaw Require Import Beslis Eigendom Natrekking EigendomVoorbeelden.
 Import ListNotations.
 
 Section Specificatie.
@@ -79,7 +79,7 @@ Definition eigenaar_voor_verkoop (c : Casus) : Eigenaarschap Persoon :=
   end.
 
 Definition alleen_eigenaar (p : Persoon) (e : Eigenaarschap Persoon) : bool :=
-  match e with Alleen q => if persoon_eq_dec q p then true else false | _ => false end.
+  match e with Alleen q => eqb_van persoon_eq_dec q p | _ => false end.
 
 Definition beschermd_3_86_lid1 (c : Casus) : bool :=
   negb (om_niet c) && koper_goede_trouw c.
@@ -115,7 +115,7 @@ Theorem huidig_vorming_sluit_3_86_uit : forall c,
 Proof.
   intros c Hwf Hv. unfold opeisbaar_huidig, eigenaar_voor_verkoop. rewrite Hv.
   rewrite (vorming_van_lid2 c Hwf). unfold opeisbaar_na, alleen_eigenaar.
-  destruct (persoon_eq_dec (vormer c) (vormer c)); [reflexivity | contradiction].
+  rewrite eqb_van_refl. reflexivity.
 Qed.
 
 End Specificatie.

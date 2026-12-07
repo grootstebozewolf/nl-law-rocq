@@ -225,3 +225,39 @@ the amendment is the only reasonable fix. The model covers one stolen
 material and one sale. Mixed materials go through the repository's
 existing `vorming_lid1`, which is used here but not separately tested for
 theft. 3:86 lid 2, 3:87, 3:90 lid 2 and criminal law are not modelled.
+
+## Refactor
+
+No existing statement changed: `make statements-diff BASE=<Green commit>`
+reports every statement of the Green commit unchanged.
+
+* **`theories/Beslis.v` (new).** `eqb_van dec x y` turns a decidable
+  equality into a `bool`, with `eqb_van_refl`, `eqb_van_neq` and
+  `eqb_van_true`. `persoon_eqb` (`Verjaring105.v`) and `alleen_eigenaar`
+  (`Specificatie516.v`) now use it, and the proofs that re-did the same
+  `destruct` on `persoon_eq_dec` now cite the lemmas. Other slices keep
+  their own `if persoon_eq_dec ...`; changing `RoerendeZaken.is_alleen`
+  would mean rewriting existing proofs, so it was left alone.
+* **`scripts/statements-diff.sh` / `make statements-diff BASE=<ref>`
+  (new).** Automates the refactor check that cycle 1 did by hand: builds
+  `<ref>` in a temporary detached worktree, prints its statements with the
+  current `statements.sh`, and fails if any of them is changed or missing
+  now (new statements are allowed). The worktree is removed afterwards.
+  `statements.sh` now prints each type on one line (`Printing Width`), so a
+  statement is one record. Tested: weakening `gewijzigd_qex_arbeid` on
+  purpose made it fail and name that theorem.
+* **`scripts/audit.sh`.** Also fails if a write-up in `docs/cycles/` is not
+  linked from `docs/cycles/README.md` (tested: it caught this cycle's
+  write-up before the index was updated).
+
+Not refactored, on purpose: `Verjaring105` and `Specificatie516` both
+define `Casus`, `mkCasus` and `casus_wf`. Renaming either would change
+existing statements, so both keep their names; files that import both get
+the later one, and the theorems refer to their own module's definitions.
+
+## Verification
+
+`make` (clean), `make check-admits`, `make audit` (headline 199/199, all
+433/433 theorems, lemmas and examples closed under the global context) and
+`make statements-diff BASE=<Green commit>` (all 430 statements unchanged,
+433 now) pass.
