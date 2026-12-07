@@ -3,6 +3,7 @@ From NLLaw Require Import Params2026 Box1 Kortingen Combined Marginal AOW Exampl
 From NLLaw Require Import Bezit Vermoedens BezitGevolgen BezitVoorbeelden.
 From NLLaw Require Import Verjaring105 Verjaring105Wijziging.
 From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend EigendomSamenhang EigendomVoorbeelden.
+From NLLaw Require Import Specificatie516.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -199,3 +200,10 @@ Print Assumptions kabel_netbeheerder.
 Print Assumptions hert_bert.
 Print Assumptions kavel_geen_occupatie.
 Print Assumptions dossier_los_beide.
+
+(** ** Cycle 2, 2026-12-07 (docs/cycles/2026-12-07-specificatie-5-16-kwade-trouw.md):
+    5:16 lid 2 launders stolen material past 3:86. *)
+Print Assumptions huidig_vorming_sluit_3_86_uit.
+Print Assumptions qex_5_16_witwassen.
+Print Assumptions qex_5_16_arbeid_beslist.
+Print Assumptions qex_5_16_kwade_koper_beter_af.
