@@ -94,3 +94,45 @@ sues Vera under 3:125.
 * `qex_3_105_lid2_precies_twee`: there is no third outcome.
 * `huidig_niet_eenduidig`: hence the current text is not a function from
   casus to outcome.
+
+## Green: proposed amendment
+
+Suggested wetswijziging: add a third paragraph to art. 3:105 BW.
+
+> **Art. 3:105 lid 3 (nieuw).** Tegenover een binnen het jaar na het
+> bezitsverlies ingestelde rechtsvordering tot terugverkrijging van het bezit
+> kan de verweerder zich, ook voor de toepassing van artikel 125 lid 2, niet
+> beroepen op een verkrijging krachtens lid 1.
+
+Why this choice: it follows the policy the legislator already chose in
+3:103 and 3:105 lid 2 (an involuntary loss that is undone within the year
+does not break the earlier possession), and it keeps the 3:125 lid 2 defence
+for every *other* better right. The alternative (the finder wins) would make
+lid 2's "uit hoofde van een binnen dat jaar ingestelde rechtsvordering"
+almost empty for lost goods; it is a policy choice, not a proof result.
+
+`theories/Verjaring105Wijziging.v` (no axioms, no new assumptions):
+
+* `verdict_125_gewijzigd`: the 3:125 verdict with the 3:105 lid 1
+  acquisition left out of "beter recht"; `uitkomst_gewijzigd` computes the
+  outcome in one pass.
+* `gewijzigd_eenduidig`: under the amendment a casus has exactly one lawful
+  outcome (`consistent_gewijzigd c u <-> u = uitkomst_gewijzigd c`).
+* `gewijzigd_qex_klok`, `gewijzigd_qex_klok_enige`: in the QEX, Tom gets the
+  clock back and acquires; that is the only outcome.
+* `gewijzigd_kiest_huidige_uitkomst`: on every well-formed casus the amended
+  outcome is one the current text already allows (the amendment chooses, it
+  never contradicts the current text).
+* `gewijzigd_gelijk_bij_eenduidig`: where the current text has one answer,
+  the amendment gives that answer.
+* `huidig_dubbelzinnig_precies`: the current text is ambiguous exactly when
+  the claim is brought in time, the defendant has no better right other than
+  3:105, and there was no force or secrecy. So the amendment changes nothing
+  outside that case.
+* Examples `klok_geweld_*`, `klok_te_laat_*`, `klok_beter_recht_*`: force,
+  a late claim, and an independent better right give the same unique answer
+  before and after.
+
+What is *not* claimed: that the amended rule is what a Dutch court would do
+today, or that 3:105 as a whole is modelled (completion date, stuiting,
+3:105 lid 2 recovery outside a lawsuit, and the original owner are not).

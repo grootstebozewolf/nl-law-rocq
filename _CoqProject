@@ -11,4 +11,5 @@ theories/Vermoedens.v
 theories/BezitGevolgen.v
 theories/BezitVoorbeelden.v
 theories/Verjaring105.v
+theories/Verjaring105Wijziging.v
 theories/Assumptions.v
