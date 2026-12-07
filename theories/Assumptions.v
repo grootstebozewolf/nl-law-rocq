@@ -3,7 +3,7 @@ From NLLaw Require Import Params2026 Box1 Kortingen Combined Marginal AOW Exampl
 From NLLaw Require Import Bezit Vermoedens BezitGevolgen BezitVoorbeelden.
 From NLLaw Require Import Verjaring105 Verjaring105Wijziging.
 From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend EigendomSamenhang EigendomVoorbeelden.
-From NLLaw Require Import Specificatie516.
+From NLLaw Require Import Specificatie516 Specificatie516Wijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -207,3 +207,12 @@ Print Assumptions huidig_vorming_sluit_3_86_uit.
 Print Assumptions qex_5_16_witwassen.
 Print Assumptions qex_5_16_arbeid_beslist.
 Print Assumptions qex_5_16_kwade_koper_beter_af.
+Print Assumptions gewijzigd_gelijk_zonder_kwade_trouw.
+Print Assumptions gewijzigd_arbeid_irrelevant.
+Print Assumptions gewijzigd_kwade_trouw_als_geringe_kosten.
+Print Assumptions gewijzigd_gelijk_goede_trouw_vormer.
+Print Assumptions gewijzigd_gelijk_zonder_vorming.
+Print Assumptions gewijzigd_vorming_neutraal.
+Print Assumptions gewijzigd_kwade_koper_niet_beschermd.
+Print Assumptions gewijzigd_qex_witwassen.
+Print Assumptions gewijzigd_qex_arbeid.
