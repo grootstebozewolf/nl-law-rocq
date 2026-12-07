@@ -43,7 +43,7 @@
     Everything here is a definition or a theorem; no new assumptions. *)
 
 From Stdlib Require Import Bool ZArith.
-From NLLaw Require Import BezitGevolgen.
+From NLLaw Require Import Termijnen.
 
 Section Verjaring105.
 
@@ -52,9 +52,6 @@ Context (persoon_eq_dec : forall x y : Persoon, {x = y} + {x <> y}).
 
 Definition persoon_eqb (x y : Persoon) : bool :=
   if persoon_eq_dec x y then true else false.
-
-(** Strictly before: "vóór dat tijdstip". *)
-Definition datum_ltb (d1 d2 : Datum) : bool := negb (datum_leb d2 d1).
 
 Record Casus := mkCasus {
   eiser : Persoon;                 (** E: lost possession involuntarily *)

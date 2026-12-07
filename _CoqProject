@@ -8,6 +8,7 @@ theories/AOW.v
 theories/Examples.v
 theories/Bezit.v
 theories/Vermoedens.v
+theories/Termijnen.v
 theories/BezitGevolgen.v
 theories/BezitVoorbeelden.v
 theories/Verjaring105.v

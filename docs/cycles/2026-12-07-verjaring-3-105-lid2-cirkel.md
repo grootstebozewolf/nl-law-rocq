@@ -65,7 +65,7 @@ case law on this point.
 
 Context: art. 3:314 lid 2 (the owner's claim starts running when a
 non-entitled person became possessor, and a later possessor's possession is a
-"voortzetting" of that state, so the completion date does not move when the
+"voortzetting" of that state, so on our reading the completion date does not move when the
 good changes hands) and art. 3:306 (twenty years).
 
 ## QEX
@@ -136,3 +136,29 @@ almost empty for lost goods; it is a policy choice, not a proof result.
 What is *not* claimed: that the amended rule is what a Dutch court would do
 today, or that 3:105 as a whole is modelled (completion date, stuiting,
 3:105 lid 2 recovery outside a lawsuit, and the original owner are not).
+
+## Refactor
+
+No existing statement changed: `sh scripts/statements.sh` on the Green commit
+and on the Refactor commit prints all 286 statements identically (checked by
+`diff`, no output).
+
+* **`theories/Termijnen.v` (new).** `Datum`, `datum_leb` and
+  `binnen_het_jaar` moved verbatim out of `BezitGevolgen.v`, together with
+  `datum_ltb` from `Verjaring105.v`. The one-year term "binnen het jaar na
+  het bezitsverlies" occurs in 3:103, 3:105 lid 2 and 3:125 lid 1, so the
+  prescription slice should not have to import the 3:120–3:125 consequences
+  to use it. `BezitGevolgen` re-exports `Termijnen`, so its users are
+  unaffected.
+* **`scripts/audit.sh`: soundness check.** The audit now fails if a
+  `theories/*.v` file is missing from `_CoqProject`; such a file is neither
+  built nor audited, so a proof in it would go unchecked. Tested by adding a
+  stray file (audit fails) and removing it.
+* **`scripts/statements.sh` / `make statements` (new).** Prints the statement
+  of every theorem, lemma and example, so future refactors can show by `diff`
+  that nothing they prove changed.
+
+## Verification
+
+`make` (clean), `make check-admits` and `make audit` pass: headline 111/111
+and all 286/286 theorems, lemmas and examples closed under the global context.

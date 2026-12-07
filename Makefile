@@ -13,8 +13,11 @@ check-admits:
 audit: all
 	sh scripts/audit.sh
 
+statements: all
+	sh scripts/statements.sh
+
 clean:
 	@if [ -f Makefile.rocq ]; then $(MAKE) -f Makefile.rocq clean; fi
 	rm -f Makefile.rocq Makefile.rocq.conf .Makefile.rocq.d
 
-.PHONY: all clean check-admits audit
+.PHONY: all clean check-admits audit statements

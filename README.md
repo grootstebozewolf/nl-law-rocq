@@ -6,6 +6,12 @@ Two slices so far:
 2. **Bezit en houderschap** (possession, Burgerlijk Wetboek Boek 3, Titel 5,
    art. 3:107–3:125), see [Slice 2](#slice-2-bezit-en-houderschap-bw-3107-3125).
 
+Plus **red-green-refactor cycles** that treat the statute as a buggy codebase:
+find one defect in the law (Red, a counterexample), propose the smallest
+amendment that fixes it (Green), and clean up the proofs (Refactor). See
+[Red-green-refactor cycles](#red-green-refactor-cycles) and
+[`docs/cycles/`](docs/cycles/README.md).
+
 ## Slice 1: box-1 income tax 2026
 
 A small Rocq formalisation of part of the **Wet inkomstenbelasting 2001**
@@ -253,7 +259,7 @@ it does not test it).
 | 3:122 | rightholder may transfer the good to the possessor instead | partial: only "compensation not owed"; transfer costs and duty to cooperate not modelled | `verschuldigd_3_122`, `overdracht_bevrijdt_3_122` | `BezitGevolgen.v` |
 | 3:123 | right to remove additions, provided the old state is restored | partial (removal only counts with restoration; zaak-only not checked) | `vergoeding_3_123`, `wegnemen_vermindert_vergoeding_3_123`, `wegnemen_zonder_herstel_3_123` | `BezitGevolgen.v` |
 | 3:124 | houder sued by a third person | stub (adjustment for the legal relationship is an arbitrary input) | `vergoeding_houder_3_124` | `BezitGevolgen.v` |
-| 3:125 | possessory actions within the year; better right unless force/secrecy | lid 1–2: the conditions of this article only (acquired possession, later loss, in time, not dismissed under lid 2), not that the claim is granted; lid 3 (tort) not modelled | `voorwaarden_3_125`, `binnen_het_jaar`, `voorwaarden_3_125_vervuld`, `geweld_breekt_beter_recht_3_125_lid2`, `beter_recht_wint_3_125_lid2`, `te_laat_3_125_lid1`, `verlies_voor_verkrijging_3_125_lid1` | `BezitGevolgen.v` |
+| 3:125 | possessory actions within the year; better right unless force/secrecy | lid 1–2: the conditions of this article only (acquired possession, later loss, in time, not dismissed under lid 2), not that the claim is granted; lid 3 (tort) not modelled | `voorwaarden_3_125`, `binnen_het_jaar` (in `Termijnen.v`), `voorwaarden_3_125_vervuld`, `geweld_breekt_beter_recht_3_125_lid2`, `beter_recht_wint_3_125_lid2`, `te_laat_3_125_lid1`, `verlies_voor_verkrijging_3_125_lid1` | `BezitGevolgen.v` |
 
 **Worked examples** (`BezitVoorbeelden.v`, all by computation or by
 instantiating the general theorems; several only illustrate what the
@@ -329,6 +335,25 @@ definitions say):
 - Ownership and other property law (Boek 5, art. 3:84 ff., 3:86, 3:99) are
   out of scope.
 
+## Red-green-refactor cycles
+
+Each cycle is one PR with three commits and a write-up in
+[`docs/cycles/`](docs/cycles/README.md):
+
+1. **Red**: read the statute, find one real defect (a step that fails, a
+   provision that never triggers, or two articles that contradict or decide
+   each other) and pin it down with a counterexample (QEX) under a faithful
+   encoding of the current text.
+2. **Green**: the smallest amended rule that resolves it, proved to handle the
+   QEX and to agree with the current text where that text is not defective;
+   worded as a suggested wetswijziging.
+3. **Refactor**: improve the code without changing any existing statement
+   (`make statements` prints every statement, so a refactor can be diffed).
+
+| Date | Defect | Files |
+|---|---|---|
+| 2026-12-07 | 3:105 lid 2 and 3:125 lid 2 decide each other: a lost good found by someone else just before acquisitive prescription completes has two self-consistent owners | `Verjaring105.v`, `Verjaring105Wijziging.v`, `Termijnen.v` |
+
 ## Reproduction
 
 Requires **Rocq 9.2** (developed with The Rocq Prover 9.2, OCaml 5.3.0; any
@@ -340,17 +365,20 @@ Rocq 9.x with the bundled Stdlib should work). No other libraries are needed.
 make                # generates Makefile.rocq from _CoqProject and builds theories/
 make check-admits   # fails on Admitted/admit/give_up/Axiom(s)/Parameter(s)/Conjecture(s)/Hypothesis
 make audit          # scripts/audit.sh: Print Assumptions on everything
+make statements     # scripts/statements.sh: print every statement (diff it across a refactor)
 ```
 
-`make audit` runs `scripts/audit.sh`, which checks two lists and fails on any
+`make audit` runs `scripts/audit.sh`. It first checks that every
+`theories/*.v` is listed in `_CoqProject` (a file outside it would be neither
+built nor audited). Then it checks two lists and fails on any
 `Axioms:` output or if the number of `Closed under the global context` lines
 differs from the number of `Print Assumptions` lines (no fixed threshold):
 
-1. the headline list `theories/Assumptions.v` (102 theorems: 28 income tax,
-   74 possession);
+1. the headline list `theories/Assumptions.v` (111 theorems: 28 income tax,
+   74 possession, 9 from the cycles);
 2. every `Theorem`, `Lemma` and `Example` in the project, collected
-   automatically (currently 268: 130 theorems, 68 lemmas, 70 examples; the
-   possession slice has 164 of them).
+   automatically (currently 286: 139 theorems, 70 lemmas, 77 examples; the
+   possession slice has 164 of them, the 2026-12-07 cycle 18).
 
 A clean build takes about 25 s. CI (`.github/workflows/build.yml`) runs the
 same steps in the `rocq/rocq-prover:9.2` container.

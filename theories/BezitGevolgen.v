@@ -12,6 +12,7 @@
     against the bezitter ("ingeroepen", art. 3:121 lid 3): from then on
     art. 3:121 also applies to a bezitter te goeder trouw. *)
 From Stdlib Require Import ZArith Lia.
+From NLLaw Require Export Termijnen.
 Open Scope Z_scope.
 
 (** ** Art. 3:120 - 3:121: fruits, costs and damages *)
@@ -219,25 +220,8 @@ Proof. reflexivity. Qed.
 
 (** ** Art. 3:125: possessory actions *)
 
-(** Calendar dates as (year, month, day), compared lexicographically.
-    Dates are not validated (month 13 is accepted). *)
-Record Datum := mkDatum { jaar : Z; maand : Z; dag : Z }.
-
-Definition datum_leb (d1 d2 : Datum) : bool :=
-  (jaar d1 <? jaar d2)
-  || ((jaar d1 =? jaar d2)
-      && ((maand d1 <? maand d2) || ((maand d1 =? maand d2) && (dag d1 <=? dag d2)))).
-
-(** "binnen het jaar na het verlies of de stoornis": on or after the day
-    of loss and on or before the same calendar date one year later.
-    INTERPRETIVE CHOICE: for a loss on 29 February the last day is
-    28 February (that date does not exist the next year; no statutory
-    rule found).  The weekend/holiday extension of the Algemene
-    termijnenwet is not applied: its art. 4 sub a excludes terms
-    expressed in years. *)
-Definition binnen_het_jaar (verlies instelling : Datum) : bool :=
-  datum_leb verlies instelling
-  && datum_leb instelling (mkDatum (jaar verlies + 1) (maand verlies) (dag verlies)).
+(** [Datum], [datum_leb] and [binnen_het_jaar] live in [Termijnen]
+    (re-exported above), shared with 3:103/3:105. *)
 
 (** Lid 1 and 2: the conditions THIS ARTICLE sets for a possessory action:
     (i) the claimant had acquired possession, (ii) the loss came after

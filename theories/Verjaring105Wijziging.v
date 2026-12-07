@@ -13,7 +13,7 @@
     the outcome is computed in one pass. *)
 
 From Stdlib Require Import Bool ZArith.
-From NLLaw Require Import BezitGevolgen Verjaring105.
+From NLLaw Require Import Termijnen Verjaring105.
 
 Section Wijziging.
 
