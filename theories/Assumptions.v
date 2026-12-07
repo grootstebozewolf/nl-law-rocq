@@ -1,6 +1,7 @@
 (** * Assumption audit: every headline theorem is closed under the global context. *)
 From NLLaw Require Import Params2026 Box1 Kortingen Combined Marginal AOW Examples.
 From NLLaw Require Import Bezit Vermoedens BezitGevolgen BezitVoorbeelden.
+From NLLaw Require Import Verjaring105 Verjaring105Wijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -108,3 +109,15 @@ Print Assumptions erfgenaam_in_keten.
 Print Assumptions erfgenaam_houder_van_bezitter.
 Print Assumptions woning_vermoeden_blijft.
 Print Assumptions termijn_29_februari.
+
+(** ** Cycle 2026-12-07 (docs/cycles/2026-12-07-verjaring-3-105-lid2-cirkel.md):
+    3:105 lid 2 and 3:125 lid 2 decide each other. *)
+Print Assumptions qex_3_105_lid2_twee_uitkomsten.
+Print Assumptions qex_3_105_lid2_precies_twee.
+Print Assumptions huidig_niet_eenduidig.
+Print Assumptions gewijzigd_eenduidig.
+Print Assumptions gewijzigd_kiest_huidige_uitkomst.
+Print Assumptions gewijzigd_gelijk_bij_eenduidig.
+Print Assumptions huidig_dubbelzinnig_precies.
+Print Assumptions gewijzigd_qex_klok.
+Print Assumptions gewijzigd_qex_klok_enige.
