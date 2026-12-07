@@ -13,4 +13,11 @@ theories/BezitGevolgen.v
 theories/BezitVoorbeelden.v
 theories/Verjaring105.v
 theories/Verjaring105Wijziging.v
+theories/Eigendom.v
+theories/Natrekking.v
+theories/RoerendeZaken.v
+theories/Vinding.v
+theories/Onroerend.v
+theories/EigendomSamenhang.v
+theories/EigendomVoorbeelden.v
 theories/Assumptions.v

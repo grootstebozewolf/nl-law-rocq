@@ -2,6 +2,7 @@
 From NLLaw Require Import Params2026 Box1 Kortingen Combined Marginal AOW Examples.
 From NLLaw Require Import Bezit Vermoedens BezitGevolgen BezitVoorbeelden.
 From NLLaw Require Import Verjaring105 Verjaring105Wijziging.
+From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend EigendomSamenhang EigendomVoorbeelden.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -121,3 +122,80 @@ Print Assumptions gewijzigd_gelijk_bij_eenduidig.
 Print Assumptions huidig_dubbelzinnig_precies.
 Print Assumptions gewijzigd_qex_klok.
 Print Assumptions gewijzigd_qex_klok_enige.
+
+(** ** Slice 3: eigendom, BW 5:1 - 5:24. *)
+Print Assumptions verstreken_monotoon.
+Print Assumptions datum_leb_trans.
+Print Assumptions binnen_het_jaar_verstreken.
+Print Assumptions jaar_na_29_februari.
+Print Assumptions vrij_gebruik_uniek_5_1_lid2.
+Print Assumptions gebruik_begrensd_5_1_lid2.
+Print Assumptions vruchten_bezitter_te_goeder_trouw_3_120_5_1.
+Print Assumptions vruchten_kwade_trouw_eigenaar_5_1_lid3.
+Print Assumptions opeisen_ook_van_houder_5_2.
+Print Assumptions eigenaar_vindt_wederpartij_5_2.
+Print Assumptions geen_opeising_bij_recht_5_2.
+Print Assumptions alleen_eigenaar_eist_op_5_2.
+Print Assumptions bestanddeel_volgt_5_3.
+Print Assumptions bestanddeel_transitief_5_3.
+Print Assumptions wet_anders_5_3.
+Print Assumptions eig_5_3_stabiel.
+Print Assumptions natrekking_via_5_3.
+Print Assumptions occupatie_5_4.
+Print Assumptions geen_eigendom_door_inbezitneming_van_andermans_zaak.
+Print Assumptions geen_occupatie_onroerend_5_4.
+Print Assumptions vinder_niet_binnen_jaar_5_6_lid1.
+Print Assumptions vinder_wordt_eigenaar_5_6_lid1.
+Print Assumptions vinder_blijft_eigenaar_5_6.
+Print Assumptions geen_melding_geen_eigendom_5_6.
+Print Assumptions trage_aangifte_geen_eigendom_5_6.
+Print Assumptions rechthebbende_tijdig_5_6_lid4.
+Print Assumptions lid2_sluit_lid1_uit_5_6.
+Print Assumptions niet_kostbaar_drie_maanden_5_6_lid2.
+Print Assumptions vinder_of_burgemeester_5_6.
+Print Assumptions geen_beloning_na_afgifte_5_7.
+Print Assumptions beloning_vereist_plichten_5_10_lid2.
+Print Assumptions dier_twee_weken_5_8_lid3.
+Print Assumptions tijdig_betaald_5_10.
+Print Assumptions vinder_tijdig_5_11.
+Print Assumptions schat_gelijke_delen_5_13_lid1.
+Print Assumptions schat_eigen_grond_5_13_lid1.
+Print Assumptions schat_geen_derde_5_13.
+Print Assumptions waarde_alleen_niet_strijdig.
+Print Assumptions strijdige_gronden_5_14_lid3.
+Print Assumptions hoofdzaak_eigenaar_5_14_lid1.
+Print Assumptions waarde_bepaalt_hoofdzaak_5_14_lid3.
+Print Assumptions mede_eigendom_5_14_lid2.
+Print Assumptions geen_derde_5_14.
+Print Assumptions zelfde_eigenaar_5_14.
+Print Assumptions vorming_voor_zichzelf_5_16_lid2.
+Print Assumptions geringe_kosten_5_16_lid2.
+Print Assumptions eigen_materiaal_5_16_lid1.
+Print Assumptions prijsgeven_met_oogmerk_5_18.
+Print Assumptions prijsgeven_zonder_oogmerk_5_18.
+Print Assumptions prijsgeven_door_niet_eigenaar_5_18.
+Print Assumptions prijsgeven_dan_occupatie.
+Print Assumptions tam_dier_niet_verwilderd_5_19_lid1.
+Print Assumptions wild_dier_achtervolgd_5_19_lid2.
+Print Assumptions dier_verloren_dan_occupatie.
+Print Assumptions onroerend_nooit_onbeheerd_5_24.
+Print Assumptions andere_eigenaar_5_24.
+Print Assumptions geen_occupatie_onroerend_5_4_5_24.
+Print Assumptions opeising_weerlegt_3_119_5_2.
+Print Assumptions vermoeden_blokkeert_opeising_3_119_5_2.
+Print Assumptions opeising_juist_5_2.
+Print Assumptions verkrijger_3_105_heeft_5_1.
+Print Assumptions eigenaar_klok_onbepaald_huidig.
+Print Assumptions eigenaar_bepaald_gewijzigd.
+Print Assumptions klok_tom_geen_revindicatie.
+Print Assumptions portemonnee_eigenaar.
+Print Assumptions portemonnee_schrikkel_grens.
+Print Assumptions wiel_5_3.
+Print Assumptions wiel_geen_revindicatie.
+Print Assumptions wijn_strijdig.
+Print Assumptions beeld_dief_eigenaar.
+Print Assumptions boom_frank.
+Print Assumptions kabel_netbeheerder.
+Print Assumptions hert_bert.
+Print Assumptions kavel_geen_occupatie.
+Print Assumptions dossier_los_beide.
