@@ -17,7 +17,7 @@
     say when a presumption also matches the actual legal state: only under
     an explicit completeness assumption on the dossier, and for the right
     (art. 3:119) only up to double negation unless rightholdership is
-    decidable.  [Voorbeelden.v] shows a concrete case where the
+    decidable.  [BezitVoorbeelden.v] shows a concrete case where the
     presumption of art. 3:119 holds and the presumed person is NOT the
     rightholder. *)
 From Stdlib Require Import List.
@@ -39,12 +39,14 @@ Record Dossier := mkDossier {
   blijkt_houder_voor_ander : Persoon -> Goed -> Prop;
   (** counter-evidence to art. 3:119 lid 1: p is not the rightholder *)
   tegenbewijs_recht : Persoon -> Goed -> Prop;
-  (** art. 3:119 lid 2: it is established that the wederpartij or his
-      rechtsvoorganger was at some time the rightholder of g *)
-  wederpartij_ooit_rechthebbende : Goed -> Prop;
-  (** art. 3:119 lid 2: p can rely on a later acquisition under a special
-      title for which registration is required *)
-  beroep_op_ingeschreven_verkrijging : Persoon -> Goed -> Prop;
+  (** art. 3:119 lid 2: it is established ("komt vast te staan") that the
+      wederpartij or his rechtsvoorganger was at some time the rightholder
+      of g.  A dossier is one dispute, so there is one wederpartij. *)
+  vastgesteld_wederpartij_ooit_rechthebbende : Goed -> Prop;
+  (** art. 3:119 lid 2: it is established that bezitter p can NOT rely on
+      a later acquisition under a special title for which registration is
+      required.  A positive finding: an empty dossier does not satisfy it. *)
+  vastgesteld_geen_beroep_op_inschrijving : Persoon -> Goed -> Prop;
   (** art. 3:118 lid 3: absence of good faith has been proved *)
   bewezen_geen_goede_trouw : Persoon -> Goed -> Prop
 }.
@@ -83,12 +85,13 @@ Qed.
     Rebuttal: general counter-evidence (lid 1), or for a registergoed the
     specific ground of lid 2: the wederpartij or his predecessor was once
     rightholder and the bezitter cannot rely on a later registered
-    acquisition under a special title.  (Lid 2 is read as an additional
-    ground, not as excluding ordinary counter-evidence.) *)
+    acquisition under a special title; both must be established.  (Lid 2
+    is read as an additional ground, not as excluding ordinary
+    counter-evidence; that is an interpretive choice.) *)
 Definition weerlegging_3_119 (d : Dossier) (p : Persoon) (g : Goed) : Prop :=
   tegenbewijs_recht d p g
-  \/ (registergoed g /\ wederpartij_ooit_rechthebbende d g
-      /\ ~ beroep_op_ingeschreven_verkrijging d p g).
+  \/ (registergoed g /\ vastgesteld_wederpartij_ooit_rechthebbende d g
+      /\ vastgesteld_geen_beroep_op_inschrijving d p g).
 
 Definition vermoed_rechthebbende (d : Dossier) (p : Persoon) (g : Goed) : Prop :=
   vermoed_bezitter d p g /\ ~ weerlegging_3_119 d p g.
@@ -103,17 +106,18 @@ Theorem vermoeden_recht_wijkt_3_119 : forall d p g,
 Proof. intros d p g H [_ Hn]. contradiction. Qed.
 
 Theorem vermoeden_recht_wijkt_registergoed_3_119_lid2 : forall d p g,
-  registergoed g -> wederpartij_ooit_rechthebbende d g ->
-  ~ beroep_op_ingeschreven_verkrijging d p g ->
+  registergoed g -> vastgesteld_wederpartij_ooit_rechthebbende d g ->
+  vastgesteld_geen_beroep_op_inschrijving d p g ->
   ~ vermoed_rechthebbende d p g.
 Proof.
   intros d p g Hr Ho Hb. apply vermoeden_recht_wijkt_3_119. right. auto.
 Qed.
 
-(** A bezitter of a registergoed who can rely on a later registered
-    acquisition is not displaced by lid 2 alone. *)
-Theorem registergoed_beroep_op_inschrijving_3_119_lid2 : forall d p g,
-  beroep_op_ingeschreven_verkrijging d p g -> ~ tegenbewijs_recht d p g ->
+(** As long as it has not been established that the bezitter cannot rely
+    on a later registered acquisition, lid 2 does not displace the
+    presumption (only ordinary counter-evidence can). *)
+Theorem registergoed_lid2_niet_vastgesteld_3_119 : forall d p g,
+  ~ vastgesteld_geen_beroep_op_inschrijving d p g -> ~ tegenbewijs_recht d p g ->
   vermoed_bezitter d p g -> vermoed_rechthebbende d p g.
 Proof.
   intros d p g Hb Ht Hv. split; [exact Hv|].

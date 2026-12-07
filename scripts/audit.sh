@@ -1,0 +1,40 @@
+#!/bin/sh
+# Axiom audit.  Run after `make`.
+#  1. theories/Assumptions.v (the headline list): every `Print Assumptions`
+#     must print "Closed under the global context".
+#  2. Every Theorem/Lemma/Example/Corollary/Fact/Remark/Proposition in the
+#     files of _CoqProject, found automatically: same check.
+# Fails on any "Axioms:" output, or if the number of "Closed" lines differs
+# from the number of `Print Assumptions` lines.  No fixed threshold.
+set -eu
+ROCQ=${ROCQ:-rocq}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+check() { # $1 = .v file with Print Assumptions lines, $2 = label
+  out="$work/$2.out"
+  "$ROCQ" compile -Q theories NLLaw "$1" > "$out" 2>&1 || { cat "$out"; echo "audit: $2 does not compile"; exit 1; }
+  n=$(grep -c '^Print Assumptions' "$1" || true)
+  c=$(grep -c 'Closed under the global context' "$out" || true)
+  if grep -q '^Axioms:' "$out"; then
+    grep -A5 '^Axioms:' "$out"; echo "audit: $2: axioms found"; exit 1
+  fi
+  if [ "$n" -eq 0 ] || [ "$c" -ne "$n" ]; then
+    echo "audit: $2: $c closed out of $n Print Assumptions"; exit 1
+  fi
+  echo "audit: $2: $c/$n closed under the global context"
+}
+
+cp theories/Assumptions.v "$work/Headline.v"
+check "$work/Headline.v" headline
+
+mods=$(sed -n 's#^theories/\(.*\)\.v$#\1#p' _CoqProject | grep -v '^Assumptions$')
+f="$work/AuditAll.v"
+{
+  printf 'From NLLaw Require'; for m in $mods; do printf ' %s' "$m"; done; printf '.\n'
+  for m in $mods; do
+    grep -oE '^[[:space:]]*(Theorem|Lemma|Example|Corollary|Fact|Remark|Proposition)[[:space:]]+[A-Za-z0-9_]+' "theories/$m.v" \
+      | awk -v m="$m" '{print "Print Assumptions NLLaw." m "." $2 "."}'
+  done
+} > "$f"
+check "$f" all

@@ -2,8 +2,7 @@
       art. 3:107 - 3:118 (state model).
 
     Source: the official consolidated XML of the Burgerlijk Wetboek Boek 3
-    (BWBR0005291), version 2025-07-01_0, the latest consolidation on
-    7 December 2026:
+    (BWBR0005291), version 2025-07-01_0, retrieved on 7 December 2026:
     https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005291/2025-07-01_0/xml/BWBR0005291_2025-07-01_0.xml
     (human-readable: https://wetten.overheid.nl/BWBR0005291/2025-07-01 ).
     A copy of the XML and a plain-text extract of art. 3:107-3:125 are in
@@ -34,7 +33,11 @@
       input: see [naar_verkeersopvatting], which takes the qualification
       function as an argument.
     - Art. 3:118 lid 1: whether a new possessor is te goeder trouw is an
-      input ([gt] fields on the events), not computed.
+      input ([gt] fields on the events), not computed.  For a tegenspraak
+      (art. 3:111) the input is narrower: [titel], whether the former
+      houder relies on a title on which he may reasonably consider himself
+      rightholder; without it he is recorded not te goeder trouw
+      ([tegenspraak_zonder_titel_kwade_trouw]).
 
     ** Simplifications
 
@@ -45,8 +48,16 @@
     - Art. 3:114 is modelled for the onmiddellijk bezitter; transfer of
       middellijk bezit goes through art. 3:115 onder c ([LongaManu]).
     - The three 3:115 forms apply only to zaken (the article says "de
-      zaak"); see [soort]. *)
-From Stdlib Require Import List Bool PeanoNat Lia.
+      zaak"); see [soort].
+    - Art. 3:110 ([VerkrijgingVoor]) makes the principal q the bezitter.
+      If q already possesses, the event only has effect when q holds the
+      good himself ([q] is the whole chain); existing holders are never
+      dropped.  If q did not hold the good, the old chain ends: q acquires
+      possession and the old bezitter loses it (art. 3:117 lid 1), stated in
+      [verkrijging_voor_nieuwe_bezitter_3_110].
+    - The legal *title* of a houder (art. 3:111 "onder dezelfde titel") is
+      not modelled, only for whom he holds. *)
+From Stdlib Require Import List Bool PeanoNat.
 Import ListNotations.
 
 (** ** Kinds of goods (art. 3:1: goederen zijn alle zaken en alle
@@ -139,9 +150,14 @@ Inductive Gebeurtenis :=
   | LongaManu (q r : Persoon) (g : Goed) (erkend : bool) (gt : bool)
   (** The direct holder h returns g to q, for whom he held it. *)
   | Teruggave (h q : Persoon) (g : Goed)
-  (** Art. 3:111: a contradiction (tegenspraak) by houder p of the right of
-      the person for whom he holds. *)
-  | Tegenspraak (p : Persoon) (g : Goed) (gt : bool)
+  (** Art. 3:111: a tegenspraak by houder p of the right of q, a person
+      for whom p holds (directly or through others, so also the bezitter).
+      [kenbaar]: the tegenspraak is outwardly clear to q ("zolang niet
+      blijkt"); without it nothing changes.  [titel]: p relies on a title on
+      which he may reasonably consider himself rightholder (art. 3:118
+      lid 1, an input); this is the only way the new possession can be
+      recorded te goeder trouw. *)
+  | Tegenspraak (p q : Persoon) (g : Goed) (kenbaar titel : bool)
   (** Art. 3:117 lid 1: bezitter q manifestly abandons g. *)
   | Prijsgeven (q : Persoon) (g : Goed)
   (** Art. 3:116: n succeeds o under a general title (e.g. inheritance),
@@ -166,6 +182,13 @@ Definition zelfde (a b : option Persoon) : bool :=
   | _, _ => false
   end.
 
+(** [c] is exactly [[p]]: p holds the good himself and nobody else holds. *)
+Definition is_enkel (p : Persoon) (c : list Persoon) : bool :=
+  match c with
+  | [x] => if persoon_eq_dec x p then true else false
+  | _ => false
+  end.
+
 Definition is_zaak (g : Goed) : bool :=
   match soort g with Zaak => true | Vermogensrecht => false end.
 
@@ -174,6 +197,14 @@ Fixpoint tot_en_met (p : Persoon) (c : list Persoon) : list Persoon :=
   match c with
   | [] => []
   | x :: t => if persoon_eq_dec x p then [x] else x :: tot_en_met p t
+  end.
+
+(** Suffix of [c] after the first occurrence of [p]: the persons for whom
+    p holds (directly or through others). *)
+Fixpoint na_persoon (p : Persoon) (c : list Persoon) : list Persoon :=
+  match c with
+  | [] => []
+  | x :: t => if persoon_eq_dec x p then t else na_persoon p t
   end.
 
 (** Replace the chain of [g] by [c].  The good-faith bit is kept when the
@@ -189,22 +220,44 @@ Definition wijzig (s : Toestand) (g : Goed) (c : list Persoon) (gt : bool)
                     then goede_trouw s g else gt)
               else goede_trouw s x).
 
-(** Art. 3:116: the successor n takes o's place in every chain. *)
-Definition opvolg (o n : Persoon) (c : list Persoon) : list Persoon :=
-  nodup persoon_eq_dec
-    (map (fun x => if persoon_eq_dec x o then n else x) c).
+(** Art. 3:116: the successor n takes o's place in every chain.  If n
+    already occurs in the chain, the part between n and o's old place is a
+    loop (n would hold for someone who holds for n) and collapses: the
+    result is the part before the first of n/o, then n, then the part after
+    the last of n/o.  So the person with the factual power keeps it.
+    [treft o n x]: x is o or n. *)
+Definition treft (o n x : Persoon) : bool :=
+  if persoon_eq_dec x o then true else if persoon_eq_dec x n then true else false.
+
+(** Suffix after the last element that is o or n (or the whole list if
+    there is none). *)
+Fixpoint na_treffer (o n : Persoon) (t : list Persoon) : list Persoon :=
+  match t with
+  | [] => []
+  | y :: t' => if existsb (treft o n) t' then na_treffer o n t'
+               else if treft o n y then t' else t
+  end.
+
+Fixpoint opvolg (o n : Persoon) (c : list Persoon) : list Persoon :=
+  match c with
+  | [] => []
+  | x :: t => if treft o n x then n :: na_treffer o n t else x :: opvolg o n t
+  end.
 
 Definition stap (s : Toestand) (e : Gebeurtenis) : Toestand :=
   match e with
   | Inbezitneming p g gt =>
-      (* 3:111: whoever already holds cannot change his title by taking
-         power himself; otherwise 3:113 lid 1 *)
-      if inb p (keten s g) then s else wijzig s g [p] gt
+      (* 3:111: a houder cannot change his title by taking power himself.
+         A bezitter who takes the good back from his houder becomes
+         onmiddellijk bezitter (3:107 lid 2); his good-faith bit stays.
+         Anyone outside the chain: 3:113 lid 1. *)
+      if inb p (keten s g) && negb (is_laatste p (keten s g)) then s
+      else wijzig s g [p] gt
   | LosseMachtsuitoefening _ _ => s
   | Wilsverandering _ _ => s
   | VerkrijgingVoor h q g gt =>
       if persoon_eq_dec h q then s
-      else if negb (inb q (keten s g)) || is_laatste q (keten s g)
+      else if negb (inb q (keten s g)) || is_enkel q (keten s g)
            then wijzig s g [h; q] gt else s
   | FeitelijkeOverdracht q r g gt =>
       match keten s g with
@@ -228,13 +281,14 @@ Definition stap (s : Toestand) (e : Gebeurtenis) : Toestand :=
       match keten s g with
       | h' :: q' :: rest =>
           if persoon_eq_dec h' h then
-            if persoon_eq_dec q' q then wijzig s g (q :: rest) false else s
+            if persoon_eq_dec q' q then wijzig s g (q :: rest) (goede_trouw s g) else s
           else s
       | _ => s
       end
-  | Tegenspraak p g gt =>
-      if inb p (keten s g) && negb (is_laatste p (keten s g))
-      then wijzig s g (tot_en_met p (keten s g)) gt else s
+  | Tegenspraak p q g kenbaar titel =>
+      if kenbaar && inb p (keten s g) && negb (is_laatste p (keten s g))
+         && inb q (na_persoon p (keten s g))
+      then wijzig s g (tot_en_met p (keten s g)) titel else s
   | Prijsgeven q g =>
       match keten s g with
       | [x] => if persoon_eq_dec x q then wijzig s g [] false else s
@@ -284,30 +338,6 @@ Qed.
 
 Lemma laatste_cons_cons : forall x y l, laatste (x :: y :: l) = laatste (y :: l).
 Proof. reflexivity. Qed.
-
-Lemma laatste_map : forall (f : Persoon -> Persoon) l,
-  laatste (map f l) = option_map f (laatste l).
-Proof.
-  intros f. induction l as [|a l IH]; [reflexivity|].
-  destruct l as [|b l]; [reflexivity|].
-  change (laatste (map f (b :: l)) = option_map f (laatste (b :: l))).
-  exact IH.
-Qed.
-
-Lemma laatste_nodup : forall l, laatste (nodup persoon_eq_dec l) = laatste l.
-Proof.
-  induction l as [|a l IH]; [reflexivity|].
-  simpl nodup. destruct (in_dec persoon_eq_dec a l) as [Hin|Hnin].
-  - rewrite IH. destruct l; [destruct Hin|reflexivity].
-  - destruct l as [|b l]; [reflexivity|].
-    assert (Hne : nodup persoon_eq_dec (b :: l) <> []).
-    { intros E. assert (In b (nodup persoon_eq_dec (b :: l))) as Hb
-        by (apply nodup_In; left; reflexivity).
-      rewrite E in Hb. destruct Hb. }
-    change (laatste (a :: b :: l)) with (laatste (b :: l)).
-    rewrite <- IH. destruct (nodup persoon_eq_dec (b :: l)) as [|c l0]; [contradiction|].
-    reflexivity.
-Qed.
 
 Lemma tot_en_met_prefix : forall p c, exists suf, c = tot_en_met p c ++ suf.
 Proof.
@@ -373,6 +403,219 @@ Proof.
   intros [x|]; simpl; [destruct (persoon_eq_dec x x)|]; congruence.
 Qed.
 
+Lemma NoDup_app_disj : forall (l1 l2 : list Persoon) x,
+  NoDup (l1 ++ l2) -> In x l1 -> In x l2 -> False.
+Proof.
+  induction l1 as [|a l1 IH]; intros l2 x Hd H1 H2; [destruct H1|].
+  inversion Hd as [|? ? Hn Hd']; subst. destruct H1 as [->|H1].
+  - apply Hn. apply in_or_app. right. exact H2.
+  - eapply IH; eassumption.
+Qed.
+
+Lemma laatste_app_ne : forall l1 l2, l2 <> [] -> laatste (l1 ++ l2) = laatste l2.
+Proof.
+  intros l1 l2 H. destruct l2 as [|x l2] using rev_ind; [congruence|].
+  rewrite app_assoc, !laatste_app_single. reflexivity.
+Qed.
+
+Lemma zelfde_true : forall a b, zelfde a b = true -> a = b.
+Proof.
+  intros [x|] [y|]; simpl; try discriminate; try reflexivity.
+  destruct (persoon_eq_dec x y); congruence.
+Qed.
+
+Lemma is_enkel_true : forall p c, is_enkel p c = true <-> c = [p].
+Proof.
+  intros p [|x [|y l]]; simpl; try (split; intros; discriminate).
+  destruct (persoon_eq_dec x p); split; intros; congruence.
+Qed.
+
+Lemma laatste_cons_ne : forall x l, l <> [] -> laatste (x :: l) = laatste l.
+Proof. intros x [|y l] H; [congruence|reflexivity]. Qed.
+
+Lemma NoDup_app_r : forall (l1 l2 : list Persoon), NoDup (l1 ++ l2) -> NoDup l2.
+Proof.
+  induction l1 as [|a l1 IH]; intros l2 H; [exact H|].
+  inversion H; subst. apply IH. assumption.
+Qed.
+
+Lemma tot_en_met_na_persoon : forall p c, c = tot_en_met p c ++ na_persoon p c.
+Proof.
+  intros p. induction c as [|x t IH]; [reflexivity|].
+  simpl. destruct (persoon_eq_dec x p); [reflexivity|]. simpl. rewrite <- IH. reflexivity.
+Qed.
+
+(** *** Lemmas on [opvolg] *)
+
+Lemma treft_false : forall o n y, treft o n y = false <-> y <> o /\ y <> n.
+Proof.
+  intros o n y. unfold treft.
+  destruct (persoon_eq_dec y o), (persoon_eq_dec y n); split; intros H;
+    try discriminate; try (destruct H; contradiction); auto.
+Qed.
+
+Lemma treft_n : forall o n, treft o n n = true.
+Proof.
+  intros o n. unfold treft. destruct (persoon_eq_dec n o); [reflexivity|].
+  destruct (persoon_eq_dec n n); congruence.
+Qed.
+
+Lemma treft_o : forall o n, treft o n o = true.
+Proof. intros o n. unfold treft. destruct (persoon_eq_dec o o); congruence. Qed.
+
+Lemma existsb_false_iff : forall (f : Persoon -> bool) l,
+  existsb f l = false <-> forall x, In x l -> f x = false.
+Proof.
+  intros f l. induction l as [|a l IH]; simpl.
+  - split; [intros _ x []|reflexivity].
+  - rewrite orb_false_iff, IH. split.
+    + intros [Ha Hl] x [<-|Hx]; auto.
+    + intros H. split; auto.
+Qed.
+
+Lemma na_treffer_suffix : forall o n t, exists pre, t = pre ++ na_treffer o n t.
+Proof.
+  intros o n. induction t as [|y t IH]; [exists []; reflexivity|].
+  cbn [na_treffer]. destruct (existsb (treft o n) t).
+  - destruct IH as [pre E]. exists (y :: pre). simpl. rewrite <- E. reflexivity.
+  - destruct (treft o n y); [exists [y]|exists []]; reflexivity.
+Qed.
+
+Lemma na_treffer_vrij : forall o n t y, In y (na_treffer o n t) -> treft o n y = false.
+Proof.
+  intros o n. induction t as [|z t IH]; intros y H; [destruct H|].
+  cbn [na_treffer] in H. destruct (existsb (treft o n) t) eqn:E.
+  - apply IH. exact H.
+  - pose proof (proj1 (existsb_false_iff (treft o n) t) E) as E'. clear E. rename E' into E.
+    destruct (treft o n z) eqn:Z.
+    + apply E. exact H.
+    + destruct H as [<-|H]; [exact Z|apply E; exact H].
+Qed.
+
+Lemma na_treffer_leeg : forall o n t, t <> [] -> na_treffer o n t = [] ->
+  exists z, laatste t = Some z /\ treft o n z = true.
+Proof.
+  intros o n. induction t as [|y t IH]; intros Hne H; [congruence|].
+  cbn [na_treffer] in H. destruct (existsb (treft o n) t) eqn:E.
+  - assert (Ht : t <> []) by (intros ->; discriminate).
+    destruct (IH Ht H) as [z [L Z]]. exists z. split; [|exact Z].
+    rewrite laatste_cons_ne by exact Ht. exact L.
+  - destruct (treft o n y) eqn:Z.
+    + subst t. exists y. split; [reflexivity|exact Z].
+    + discriminate.
+Qed.
+
+Lemma opvolg_treft : forall o n x t, treft o n x = true ->
+  opvolg o n (x :: t) = n :: na_treffer o n t.
+Proof. intros o n x t H. cbn [opvolg]. rewrite H. reflexivity. Qed.
+
+Lemma opvolg_vrij : forall o n x t, treft o n x = false ->
+  opvolg o n (x :: t) = x :: opvolg o n t.
+Proof. intros o n x t H. cbn [opvolg]. rewrite H. reflexivity. Qed.
+
+Lemma opvolg_ne : forall o n c, c <> [] -> opvolg o n c <> [].
+Proof.
+  intros o n [|x t] H; [congruence|].
+  destruct (treft o n x) eqn:X; [rewrite opvolg_treft|rewrite opvolg_vrij]; easy.
+Qed.
+
+(** The last element (the bezitter) is renamed exactly as by "replace o
+    by n". *)
+Lemma laatste_opvolg : forall o n c,
+  laatste (opvolg o n c) =
+  option_map (fun x => if persoon_eq_dec x o then n else x) (laatste c).
+Proof.
+  intros o n.
+  assert (Hf : forall z, treft o n z = true -> (if persoon_eq_dec z o then n else z) = n).
+  { intros z Z. destruct (persoon_eq_dec z o); [reflexivity|].
+    unfold treft in Z. destruct (persoon_eq_dec z o); [contradiction|].
+    destruct (persoon_eq_dec z n) as [->|]; [reflexivity|discriminate]. }
+  assert (Hg : forall z, treft o n z = false -> (if persoon_eq_dec z o then n else z) = z).
+  { intros z Z. apply treft_false in Z as [Zo _].
+    destruct (persoon_eq_dec z o); [contradiction|reflexivity]. }
+  induction c as [|x t IH]; [reflexivity|].
+  destruct (treft o n x) eqn:X.
+  - rewrite opvolg_treft by exact X. destruct t as [|y t'].
+    + simpl. rewrite (Hf x X). reflexivity.
+    + rewrite (laatste_cons_ne x (y :: t')) by discriminate.
+      destruct (na_treffer_suffix o n (y :: t')) as [pre E].
+      destruct (na_treffer o n (y :: t')) as [|w r] eqn:N.
+      * destruct (na_treffer_leeg o n (y :: t')) as [z [L Z]]; [discriminate|exact N|].
+        rewrite L. simpl. rewrite (Hf z Z). reflexivity.
+      * rewrite (laatste_cons_ne n (w :: r)) by discriminate.
+        assert (L : laatste (y :: t') = laatste (w :: r)).
+        { rewrite E at 1. apply laatste_app_ne. discriminate. }
+        rewrite L. destruct (laatste (w :: r)) as [z|] eqn:Lz; [|reflexivity].
+        simpl. rewrite (Hg z); [reflexivity|].
+        apply (na_treffer_vrij o n (y :: t')). rewrite N. apply laatste_In. exact Lz.
+  - rewrite opvolg_vrij by exact X. destruct t as [|y t'].
+    + simpl. rewrite (Hg x X). reflexivity.
+    + rewrite (laatste_cons_ne x (y :: t')) by discriminate.
+      rewrite (laatste_cons_ne x (opvolg o n (y :: t'))) by (apply opvolg_ne; discriminate).
+      exact IH.
+Qed.
+
+Lemma In_opvolg : forall o n c y,
+  In y (opvolg o n c) -> y = n \/ (In y c /\ treft o n y = false).
+Proof.
+  intros o n. induction c as [|x t IH]; intros y H; [destruct H|].
+  destruct (treft o n x) eqn:X.
+  - rewrite opvolg_treft in H by exact X.
+    destruct H as [<-|H]; [left; reflexivity|]. right. split.
+    + right. destruct (na_treffer_suffix o n t) as [pre E]. rewrite E.
+      apply in_or_app. right. exact H.
+    + exact (na_treffer_vrij o n t y H).
+  - rewrite opvolg_vrij in H by exact X.
+    destruct H as [<-|H]; [right; split; [left; reflexivity|exact X]|].
+    destruct (IH y H) as [Hy|[Hy Hf]]; [left; exact Hy|right; split; [right; exact Hy|exact Hf]].
+Qed.
+
+Lemma In_n_opvolg : forall o n c x, In x c -> treft o n x = true -> In n (opvolg o n c).
+Proof.
+  intros o n. induction c as [|y t IH]; intros x Hx X; [destruct Hx|].
+  destruct (treft o n y) eqn:Y.
+  - rewrite opvolg_treft by exact Y. left. reflexivity.
+  - rewrite opvolg_vrij by exact Y. right.
+    destruct Hx as [->|Hx]; [congruence|]. eapply IH; eassumption.
+Qed.
+
+Lemma NoDup_opvolg : forall o n c, NoDup c -> NoDup (opvolg o n c).
+Proof.
+  intros o n. induction c as [|x t IH]; intros Hd; [constructor|].
+  inversion Hd as [|? ? Hx Ht]; subst. destruct (treft o n x) eqn:X.
+  - rewrite opvolg_treft by exact X. constructor.
+    + intros H. pose proof (na_treffer_vrij o n t n H) as Z. rewrite treft_n in Z. discriminate.
+    + destruct (na_treffer_suffix o n t) as [pre E]. rewrite E in Ht.
+      eapply NoDup_app_r. exact Ht.
+  - rewrite opvolg_vrij by exact X. constructor.
+    + intros H. destruct (In_opvolg o n t x H) as [->|[Hin _]].
+      * rewrite treft_n in X. discriminate.
+      * contradiction.
+    + apply IH. exact Ht.
+Qed.
+
+Lemma opvolg_app_vrij : forall o n l1 r, (forall y, In y l1 -> treft o n y = false) ->
+  opvolg o n (l1 ++ r) = l1 ++ opvolg o n r.
+Proof.
+  intros o n l1 r. induction l1 as [|x l1 IH]; intros H; [reflexivity|].
+  simpl app. rewrite opvolg_vrij by (apply H; left; reflexivity).
+  rewrite IH; [reflexivity|]. intros y Hy. apply H. right. exact Hy.
+Qed.
+
+Lemma na_treffer_tot : forall o n l2 b l3,
+  (forall y, In y l3 -> treft o n y = false) -> treft o n b = true ->
+  na_treffer o n (l2 ++ b :: l3) = l3.
+Proof.
+  intros o n l2 b l3 H3 Hb. induction l2 as [|y l2 IH].
+  - simpl app. cbn [na_treffer].
+    assert (E : existsb (treft o n) l3 = false) by (apply (proj2 (existsb_false_iff (treft o n) l3)); exact H3).
+    rewrite E, Hb. reflexivity.
+  - simpl app. cbn [na_treffer].
+    assert (E : existsb (treft o n) (l2 ++ b :: l3) = true).
+    { apply existsb_exists. exists b. split; [apply in_or_app; right; left; reflexivity|exact Hb]. }
+    rewrite E. exact IH.
+Qed.
+
 Lemma keten_wijzig : forall s g c gt x,
   keten (wijzig s g c gt) x = if goed_eq_dec x g then c else keten s x.
 Proof. reflexivity. Qed.
@@ -412,8 +655,8 @@ Proof.
   assert (Hw : forall g c gt, NoDup c -> NoDup (keten (wijzig s g c gt) x)).
   { intros g c gt Hc. rewrite keten_wijzig. destruct (goed_eq_dec x g); auto. }
   destruct e as [p g gt|p g|p g|h q g gt|q r g gt|q r g gt|q r g gt
-                |q r g er gt|h q g|p g gt|q g|o n]; simpl.
-  - destruct (inb p (keten s g)); auto. apply Hw. constructor; [intros []|constructor].
+                |q r g er gt|h q g|p qq g kb gt|q g|o n]; simpl.
+  - destruct (_ && _); auto. apply Hw. constructor; [intros []|constructor].
   - auto.
   - auto.
   - destruct (persoon_eq_dec h q); auto.
@@ -440,7 +683,7 @@ Proof.
     pose proof (Hwf g) as Hd. rewrite E in Hd. eapply NoDup_app_l. exact Hd.
   - destruct (keten s g) as [|y [|z l]] eqn:E; auto.
     destruct (persoon_eq_dec y q); auto. apply Hw. constructor.
-  - apply NoDup_nodup.
+  - apply NoDup_opvolg. apply Hwf.
 Qed.
 
 Theorem verloop_wf : forall es s, wf s -> wf (verloop s es).
@@ -522,7 +765,7 @@ Qed.
 Definition bezitsverwerving (p : Persoon) (g : Goed) (e : Gebeurtenis) : Prop :=
   match e with
   | Inbezitneming p' g' _ => p' = p /\ g' = g
-  | Tegenspraak p' g' _ => p' = p /\ g' = g
+  | Tegenspraak p' _ g' _ _ => p' = p /\ g' = g
   | VerkrijgingVoor _ q g' _ => q = p /\ g' = g
   | FeitelijkeOverdracht _ r g' _ => r = p /\ g' = g
   | Constitutum _ r g' _ => r = p /\ g' = g
@@ -546,9 +789,9 @@ Theorem bezit_slechts_verkregen_door : forall s e p g,
 Proof.
   intros s e p g Hn Hb. unfold bezit in *.
   destruct e as [p' g' gt|p' g'|p' g'|h q g' gt|q r g' gt|q r g' gt|q r g' gt
-                |q r g' er gt|h q g'|p' g' gt|q g'|o n]; simpl in Hb |- *;
+                |q r g' er gt|h q g'|p' qq g' kb gt|q g'|o n]; simpl in Hb |- *;
     try contradiction.
-  - destruct (inb p' (keten s g')); [contradiction|].
+  - destruct (_ && _); [contradiction|].
     destruct (goed_eq_dec g g') as [->|Hne].
     + rewrite keten_wijzig_eq in Hb. simpl in Hb. split; congruence.
     + rewrite keten_wijzig_neq in Hb by exact Hne. contradiction.
@@ -592,7 +835,7 @@ Proof.
     destruct (goed_eq_dec g g') as [->|Hne].
     + rewrite keten_wijzig_eq in Hb. discriminate.
     + rewrite keten_wijzig_neq in Hb by exact Hne. contradiction.
-  - unfold opvolg in Hb. rewrite laatste_nodup, laatste_map in Hb.
+  - rewrite laatste_opvolg in Hb.
     destruct (laatste (keten s g)) as [x|]; [|discriminate].
     simpl in Hb. destruct (persoon_eq_dec x o); congruence.
 Qed.
@@ -617,7 +860,8 @@ Proof.
   - right. eapply IH; eassumption.
 Qed.
 
-(** ** Art. 3:111: a houder keeps holding for another.
+(** ** Art. 3:111: a houder does not become bezitter in one step except
+    through a titelwijziging event.  (The title itself is not modelled.)
 
     The houder does not become bezitter except through (i) a tegenspraak by
     himself of the other's right, (ii) an act of the person for whom he
@@ -627,24 +871,25 @@ Qed.
     power changes nothing. *)
 Definition titelwijziging (p : Persoon) (g : Goed) (e : Gebeurtenis) : Prop :=
   match e with
-  | Tegenspraak p' g' _ => p' = p /\ g' = g
+  | Tegenspraak p' _ g' _ _ => p' = p /\ g' = g
   | BreviManu _ r g' _ => r = p /\ g' = g
   | Opvolging _ n => n = p
   | _ => False
   end.
 
-Theorem houder_blijft_houder_3_111 : forall s e p g,
+Theorem houder_wordt_bezitter_alleen_door_titelwijziging_3_111 : forall s e p g,
   houder s p g -> bezit (stap s e) p g -> titelwijziging p g e.
 Proof.
   intros s e p g [Hin Hn] Hb. unfold houdt, bezit in *.
   destruct e as [p' g' gt|p' g'|p' g'|h q g' gt|q r g' gt|q r g' gt|q r g' gt
-                |q r g' er gt|h q g'|p' g' gt|q g'|o n]; simpl in Hb |- *;
+                |q r g' er gt|h q g'|p' qq g' kb gt|q g'|o n]; simpl in Hb |- *;
     try contradiction.
-  - destruct (inb p' (keten s g')) eqn:B; [contradiction|].
+  - destruct (_ && _) eqn:B; [contradiction|].
     destruct (goed_eq_dec g g') as [->|Hne].
     + rewrite keten_wijzig_eq in Hb. simpl in Hb. injection Hb as ->.
-      apply negb_true_iff in B. unfold inb in B.
-      destruct (in_dec persoon_eq_dec p (keten s g')); [discriminate|contradiction].
+      apply andb_false_iff in B as [B|B].
+      * apply inb_true in Hin. congruence.
+      * apply negb_false_iff, is_laatste_true in B. contradiction.
     + rewrite keten_wijzig_neq in Hb by exact Hne. contradiction.
   - destruct (persoon_eq_dec h q); [contradiction|].
     destruct (_ || _) eqn:B; [|contradiction].
@@ -653,7 +898,7 @@ Proof.
       apply orb_true_iff in B. destruct B as [B|B].
       * apply negb_true_iff in B. unfold inb in B.
         destruct (in_dec persoon_eq_dec p (keten s g')); [discriminate|contradiction].
-      * apply is_laatste_true in B. contradiction.
+      * apply is_enkel_true in B. exfalso. apply Hn. rewrite B. reflexivity.
     + rewrite keten_wijzig_neq in Hb by exact Hne. contradiction.
   - destruct (keten s g') as [|y [|z l]] eqn:E; try contradiction.
     destruct (persoon_eq_dec y q); [|contradiction].
@@ -692,14 +937,17 @@ Proof.
     destruct (goed_eq_dec g g') as [->|Hne].
     + rewrite keten_wijzig_eq in Hb. discriminate.
     + rewrite keten_wijzig_neq in Hb by exact Hne. contradiction.
-  - unfold opvolg in Hb. rewrite laatste_nodup, laatste_map in Hb.
+  - rewrite laatste_opvolg in Hb.
     destruct (laatste (keten s g)) as [x|]; [|discriminate].
     simpl in Hb. destruct (persoon_eq_dec x o); congruence.
 Qed.
 
-(** p's own unilateral acts (a change of mind, taking power, an isolated
-    exercise of power) leave the state, and hence p's houderschap,
-    unchanged. *)
+(** A houder's own unilateral acts (a change of mind, taking power, an
+    isolated exercise of power) leave the state, and hence his
+    houderschap, unchanged.  This is how the model gives effect to
+    art. 3:111: these events are defined to have no effect for a houder;
+    whether a real act is one of them or a [Tegenspraak] is an input
+    (art. 3:108). *)
 Definition eigen_handeling (p : Persoon) (g : Goed) (e : Gebeurtenis) : Prop :=
   match e with
   | Wilsverandering p' g' => p' = p /\ g' = g
@@ -708,38 +956,43 @@ Definition eigen_handeling (p : Persoon) (g : Goed) (e : Gebeurtenis) : Prop :=
   | _ => False
   end.
 
-Theorem eigen_handeling_verandert_niets : forall s e p g,
-  houdt s p g -> eigen_handeling p g e -> stap s e = s.
+Theorem eigen_handeling_houder_geen_effect : forall s e p g,
+  houder s p g -> eigen_handeling p g e -> stap s e = s.
 Proof.
-  intros s e p g Hin He.
+  intros s e p g [Hin Hn] He.
   destruct e; simpl in He |- *; try contradiction; try reflexivity.
-  destruct He as [-> ->]. unfold houdt in Hin.
-  unfold inb. destruct (in_dec persoon_eq_dec p (keten s g)); [reflexivity|contradiction].
+  destruct He as [-> ->].
+  assert (B : inb p (keten s g) && negb (is_laatste p (keten s g)) = true).
+  { apply andb_true_iff. split; [apply inb_true; exact Hin|].
+    apply negb_true_iff. destruct (is_laatste p (keten s g)) eqn:L; [|reflexivity].
+    apply is_laatste_true in L. contradiction. }
+  rewrite B. reflexivity.
 Qed.
 
-Theorem houder_eigen_wil_3_111 : forall es s p g,
+Theorem houder_eigen_handelingen_geen_effect : forall es s p g,
   houder s p g -> Forall (eigen_handeling p g) es -> verloop s es = s.
 Proof.
   induction es as [|e es IH]; intros s p g Hh Hall; [reflexivity|].
   inversion Hall as [|? ? He Hrest]; subst. simpl.
-  rewrite (eigen_handeling_verandert_niets s e p g (proj1 Hh) He).
+  rewrite (eigen_handeling_houder_geen_effect s e p g Hh He).
   eapply IH; eassumption.
 Qed.
 
 (** ** Art. 3:110: acquisition through a holder under a legal relationship.
-    h holds directly for q and q becomes middellijk bezitter. *)
+    h holds directly for q and q becomes middellijk bezitter, when q did
+    not hold the good before, or held it himself and alone. *)
 Theorem verkrijging_krachtens_rechtsverhouding_3_110 : forall s h q g gt,
-  h <> q -> (~ In q (keten s g) \/ bezit s q g) ->
+  h <> q -> (~ In q (keten s g) \/ keten s g = [q]) ->
   let s' := stap s (VerkrijgingVoor h q g gt) in
   onmiddellijk_houder s' h g /\ middellijk_bezit s' q g /\ houdt_voor s' h q g.
 Proof.
   intros s h q g gt Hne Hq s'. subst s'. simpl.
   destruct (persoon_eq_dec h q) as [|_]; [contradiction|].
-  assert (B : negb (inb q (keten s g)) || is_laatste q (keten s g) = true).
+  assert (B : negb (inb q (keten s g)) || is_enkel q (keten s g) = true).
   { apply orb_true_iff. destruct Hq as [Hq|Hq].
     - left. apply negb_true_iff. unfold inb.
       destruct (in_dec persoon_eq_dec q (keten s g)); [contradiction|reflexivity].
-    - right. apply is_laatste_true. exact Hq. }
+    - right. apply is_enkel_true. exact Hq. }
   rewrite B. set (s' := wijzig s g [h; q] gt).
   assert (E : keten s' g = [h; q]) by apply keten_wijzig_eq.
   split; [|split].
@@ -751,25 +1004,92 @@ Proof.
   - exists [], []. exact E.
 Qed.
 
-(** ** Art. 3:113 lid 1: inbezitneming by someone who does not yet hold
-    gives onmiddellijk bezit; the former bezitter loses it. *)
+(** If q already possesses, [VerkrijgingVoor] never drops anyone who held
+    the good. *)
+Theorem verkrijging_voor_bezitter_behoudt_houders_3_110 : forall s h q g gt x,
+  bezit s q g -> houdt s x g -> houdt (stap s (VerkrijgingVoor h q g gt)) x g.
+Proof.
+  intros s h q g gt x Hb Hx. simpl.
+  destruct (persoon_eq_dec h q); [exact Hx|].
+  destruct (negb (inb q (keten s g)) || is_enkel q (keten s g)) eqn:B; [|exact Hx].
+  apply orb_true_iff in B as [B|B].
+  - apply negb_true_iff in B. unfold inb in B.
+    destruct (in_dec persoon_eq_dec q (keten s g)) as [|Hn]; [discriminate|].
+    exfalso. apply Hn. apply laatste_In. exact Hb.
+  - apply is_enkel_true in B. unfold houdt in *. rewrite keten_wijzig_eq.
+    rewrite B in Hx. destruct Hx as [<-|[]]. right. left. reflexivity.
+Qed.
+
+(** If q did not hold the good, q acquires possession through h and the
+    whole old chain ends (art. 3:117 lid 1: another acquires possession);
+    only h, if he was in it, still holds. *)
+Theorem verkrijging_voor_nieuwe_bezitter_3_110 : forall s h q g gt,
+  h <> q -> ~ In q (keten s g) ->
+  let s' := stap s (VerkrijgingVoor h q g gt) in
+  keten s' g = [h; q] /\ (forall x, houdt s x g -> x <> h -> ~ houdt s' x g).
+Proof.
+  intros s h q g gt Hne Hq s'. subst s'. simpl.
+  destruct (persoon_eq_dec h q) as [|_]; [contradiction|].
+  assert (B : negb (inb q (keten s g)) || is_enkel q (keten s g) = true).
+  { apply orb_true_iff. left. apply negb_true_iff. unfold inb.
+    destruct (in_dec persoon_eq_dec q (keten s g)); [contradiction|reflexivity]. }
+  rewrite B. split; [apply keten_wijzig_eq|].
+  intros x Hx Hxh. unfold houdt. rewrite keten_wijzig_eq.
+  intros [E|[E|[]]]; [congruence|]. subst x. contradiction.
+Qed.
+
+(** ** Art. 3:113 lid 1: someone who does not yet hold takes factual power:
+    he becomes onmiddellijk bezitter, the good-faith bit is his input, and
+    everyone who held the good before (the former bezitter and his
+    houders) no longer holds it. *)
 Theorem inbezitneming_3_113 : forall s p g gt,
   ~ In p (keten s g) ->
   let s' := stap s (Inbezitneming p g gt) in
-  onmiddellijk_bezit s' p g /\ goede_trouw s' g =
-    (if zelfde (laatste (keten s g)) (Some p) then goede_trouw s g else gt).
+  keten s' g = [p] /\ onmiddellijk_bezit s' p g /\ goede_trouw s' g = gt
+  /\ (forall x, houdt s x g -> ~ houdt s' x g).
 Proof.
-  intros s p g gt Hn s'. subst s'. simpl. unfold inb.
-  destruct (in_dec persoon_eq_dec p (keten s g)); [contradiction|]. split.
+  intros s p g gt Hn s'. subst s'. simpl.
+  assert (B : inb p (keten s g) && negb (is_laatste p (keten s g)) = false).
+  { apply andb_false_iff. left. unfold inb.
+    destruct (in_dec persoon_eq_dec p (keten s g)); [contradiction|reflexivity]. }
+  rewrite B. split; [apply keten_wijzig_eq|]. split; [|split].
   - apply onmiddellijk_bezit_enkel. apply keten_wijzig_eq.
-  - simpl. destruct (goed_eq_dec g g); [reflexivity|congruence].
+  - simpl. destruct (goed_eq_dec g g) as [_|]; [|congruence].
+    destruct (zelfde (laatste (keten s g)) (Some p)) eqn:Z; [|reflexivity].
+    apply zelfde_true in Z. exfalso. apply Hn. apply laatste_In. exact Z.
+  - intros x Hx. unfold houdt. rewrite keten_wijzig_eq. intros [<-|[]]. contradiction.
 Qed.
 
-(** Art. 3:113 lid 2: isolated exercises of power do not amount to
-    inbezitneming; nothing changes. *)
-Theorem losse_machtsuitoefening_onvoldoende_3_113_lid2 : forall s p g,
-  stap s (LosseMachtsuitoefening p g) = s.
-Proof. reflexivity. Qed.
+(** Art. 3:107 lid 2 with 3:113: a bezitter who takes the good back from
+    his houder(s) becomes onmiddellijk bezitter; nobody else holds any
+    more; his good-faith bit does not change. *)
+Theorem terugneming_door_bezitter : forall s p g gt,
+  bezit s p g ->
+  let s' := stap s (Inbezitneming p g gt) in
+  keten s' g = [p] /\ onmiddellijk_bezit s' p g /\ goede_trouw s' g = goede_trouw s g
+  /\ (forall x, x <> p -> ~ houdt s' x g).
+Proof.
+  intros s p g gt Hb s'. subst s'. simpl.
+  assert (B : inb p (keten s g) && negb (is_laatste p (keten s g)) = false).
+  { apply andb_false_iff. right. apply negb_false_iff. apply is_laatste_true. exact Hb. }
+  rewrite B. split; [apply keten_wijzig_eq|]. split; [|split].
+  - apply onmiddellijk_bezit_enkel. apply keten_wijzig_eq.
+  - apply gt_wijzig_zelfde. rewrite Hb. reflexivity.
+  - intros x Hx. unfold houdt. rewrite keten_wijzig_eq. intros [E|[]]. congruence.
+Qed.
+
+(** Art. 3:113 lid 2: when the good is in the possession of another,
+    isolated exercises of power do not amount to inbezitneming: the
+    bezitter keeps possession and the actor does not acquire it.  Whether a
+    real act is such an isolated exercise is an input (art. 3:108). *)
+Theorem losse_machtsuitoefening_3_113_lid2 : forall s p q g,
+  bezit s q g -> q <> p ->
+  let s' := stap s (LosseMachtsuitoefening p g) in
+  bezit s' q g /\ ~ bezit s' p g.
+Proof.
+  intros s p q g Hb Hqp s'. subst s'. simpl. split; [exact Hb|].
+  intros Hp. apply Hqp. eapply bezitter_uniek; eassumption.
+Qed.
 
 (** ** Art. 3:114: the onmiddellijk bezitter transfers his power. *)
 Theorem feitelijke_overdracht_3_114 : forall s q r g gt,
@@ -790,7 +1110,7 @@ Qed.
 (** ** Art. 3:115 onder a: constitutum possessorium.  The vervreemder q
     becomes houder for the verkrijger r, who becomes middellijk bezitter;
     the factual holder does not change. *)
-Theorem constitutum_possessorium_3_115a : forall s q r g gt,
+Theorem constitutum_possessorium_3_115_a : forall s q r g gt,
   soort g = Zaak -> bezit s q g -> ~ In r (keten s g) ->
   let s' := stap s (Constitutum q r g gt) in
   middellijk_bezit s' r g /\ houder s' q g /\ houdt_voor s' q r g
@@ -815,25 +1135,10 @@ Proof.
   - rewrite E. destruct l; reflexivity.
 Qed.
 
-Lemma NoDup_app_disj : forall (l1 l2 : list Persoon) x,
-  NoDup (l1 ++ l2) -> In x l1 -> In x l2 -> False.
-Proof.
-  induction l1 as [|a l1 IH]; intros l2 x Hd H1 H2; [destruct H1|].
-  inversion Hd as [|? ? Hn Hd']; subst. destruct H1 as [->|H1].
-  - apply Hn. apply in_or_app. right. exact H2.
-  - eapply IH; eassumption.
-Qed.
-
-Lemma laatste_app_ne : forall l1 l2, l2 <> [] -> laatste (l1 ++ l2) = laatste l2.
-Proof.
-  intros l1 l2 H. destruct l2 as [|x l2] using rev_ind; [congruence|].
-  rewrite app_assoc, !laatste_app_single. reflexivity.
-Qed.
-
 (** ** Art. 3:115 onder b: traditio brevi manu.  The houder r becomes
     bezitter and the vervreemder q no longer holds.  If r was the
     onmiddellijk houder, r becomes onmiddellijk bezitter. *)
-Theorem brevi_manu_3_115b : forall s q r g gt,
+Theorem brevi_manu_3_115_b : forall s q r g gt,
   wf s -> soort g = Zaak -> bezit s q g -> houder s r g ->
   let s' := stap s (BreviManu q r g gt) in
   bezit s' r g /\ ~ houdt s' q g
@@ -867,14 +1172,16 @@ Qed.
 
 (** ** Art. 3:115 onder c: transfer to a third-party holder (longa manu).
     Without acknowledgment by the third person or notification to him,
-    possession does not pass (art. 3:115 onder c, tweede volzin). *)
-Theorem longa_manu_zonder_erkenning_3_115c : forall s q r g gt,
+    possession does not pass (art. 3:115 onder c, tweede volzin).  The one
+    input [erkend] covers both "erkend" and "medegedeeld"; this lemma
+    holds by the definition of [stap]. *)
+Theorem longa_manu_zonder_erkenning_3_115_c : forall s q r g gt,
   stap s (LongaManu q r g false gt) = s.
 Proof. reflexivity. Qed.
 
 (** With acknowledgment or notification, the third person h who held
     for q now holds for r, and r is middellijk bezitter; q no longer holds. *)
-Theorem longa_manu_3_115c : forall s l h q r g gt,
+Theorem longa_manu_3_115_c : forall s l h q r g gt,
   wf s -> soort g = Zaak -> keten s g = l ++ [h; q] -> ~ In r (keten s g) ->
   let s' := stap s (LongaManu q r g true gt) in
   middellijk_bezit s' r g /\ houdt_voor s' h r g /\ ~ houdt s' q g.
@@ -927,8 +1234,7 @@ Theorem opvolging_bezit_3_116 : forall s o n g,
   bezit s' n g /\ goede_trouw s' g = goede_trouw s g.
 Proof.
   intros s o n g Hb s'. subst s'. split; [|reflexivity].
-  unfold bezit in *. simpl. unfold opvolg.
-  rewrite laatste_nodup, laatste_map, Hb. simpl.
+  unfold bezit in *. simpl. rewrite laatste_opvolg, Hb. simpl.
   destruct (persoon_eq_dec o o); congruence.
 Qed.
 
@@ -936,13 +1242,67 @@ Qed.
 Theorem opvolging_houderschap_3_116 : forall s o n g,
   houder s o g -> ~ In n (keten s g) -> houder (stap s (Opvolging o n)) n g.
 Proof.
-  intros s o n g [Hin Hn] Hnn. unfold houder, houdt. simpl. unfold opvolg. split.
-  - apply nodup_In. apply in_map_iff. exists o. split; [|exact Hin].
-    destruct (persoon_eq_dec o o); congruence.
-  - rewrite laatste_nodup, laatste_map.
+  intros s o n g [Hin Hn] Hnn. unfold houder, houdt. simpl. split.
+  - apply (In_n_opvolg o n (keten s g) o Hin). apply treft_o.
+  - rewrite laatste_opvolg.
     destruct (laatste (keten s g)) as [x|] eqn:E; [|discriminate]. simpl.
     destruct (persoon_eq_dec x o) as [->|Hxo]; [congruence|].
     intros H. injection H as ->. apply Hnn. apply laatste_In. exact E.
+Qed.
+
+(** If the heir n already occurs in the chain (he held for o, or o held
+    for him, directly or through others), the stretch between n and o's
+    old place is a loop and collapses: what was before the first of them
+    stays, then n, then what was after the last of them.  In particular
+    whoever had the factual power keeps it (if l1 = [] that is n). *)
+Theorem opvolging_erfgenaam_in_keten_3_116 : forall s o n g l1 l2 l3,
+  wf s -> o <> n ->
+  (keten s g = l1 ++ n :: l2 ++ o :: l3 \/ keten s g = l1 ++ o :: l2 ++ n :: l3) ->
+  keten (stap s (Opvolging o n)) g = l1 ++ n :: l3.
+Proof.
+  intros s o n g l1 l2 l3 Hwf Hon Hc. simpl. pose proof (Hwf g) as Hd.
+  assert (Hv : forall l, (forall y, In y l -> y <> o /\ y <> n) ->
+            forall y, In y l -> treft o n y = false)
+    by (intros l H y Hy; apply treft_false; auto).
+  destruct Hc as [E|E]; rewrite E in Hd |- *.
+  - rewrite opvolg_app_vrij.
+    + rewrite opvolg_treft by apply treft_n.
+      rewrite na_treffer_tot; [reflexivity| |apply treft_o].
+      apply Hv. intros y Hy. split; intros ->.
+      * apply (NoDup_remove_2 (l1 ++ n :: l2) l3 o); [rewrite <- app_assoc; exact Hd|].
+        apply in_or_app. right. exact Hy.
+      * apply (NoDup_remove_2 l1 (l2 ++ o :: l3) n Hd).
+        apply in_or_app. right. apply in_or_app. right. right. exact Hy.
+    + apply Hv. intros y Hy. split; intros ->.
+      * apply (NoDup_app_disj l1 _ o Hd Hy). right. apply in_or_app. right. left. reflexivity.
+      * apply (NoDup_app_disj l1 _ n Hd Hy). left. reflexivity.
+  - rewrite opvolg_app_vrij.
+    + rewrite opvolg_treft by apply treft_o.
+      rewrite na_treffer_tot; [reflexivity| |apply treft_n].
+      apply Hv. intros y Hy. split; intros ->.
+      * apply (NoDup_remove_2 l1 (l2 ++ n :: l3) o Hd).
+        apply in_or_app. right. apply in_or_app. right. right. exact Hy.
+      * apply (NoDup_remove_2 (l1 ++ o :: l2) l3 n); [rewrite <- app_assoc; exact Hd|].
+        apply in_or_app. right. exact Hy.
+    + apply Hv. intros y Hy. split; intros ->.
+      * apply (NoDup_app_disj l1 _ o Hd Hy). left. reflexivity.
+      * apply (NoDup_app_disj l1 _ n Hd Hy). right. apply in_or_app. right. left. reflexivity.
+Qed.
+
+(** The heir of the bezitter who was himself a houder of the good becomes
+    its bezitter; his houderschap ends (bezit and houderschap merge). *)
+Theorem opvolging_houder_erft_van_bezitter_3_116 : forall s o n g,
+  houder s n g -> bezit s o g -> o <> n ->
+  let s' := stap s (Opvolging o n) in bezit s' n g /\ ~ houder s' n g /\ ~ houdt s' o g.
+Proof.
+  intros s o n g [Hin _] Hb Hon s'. subst s'. split; [|split].
+  - unfold bezit in *. simpl. rewrite laatste_opvolg, Hb. simpl.
+    destruct (persoon_eq_dec o o); congruence.
+  - intros [_ H]. apply H. simpl. rewrite laatste_opvolg, Hb. simpl.
+    destruct (persoon_eq_dec o o); congruence.
+  - unfold houdt. simpl. intros H. destruct (In_opvolg o n _ o H) as [E|[_ T]].
+    + contradiction.
+    + rewrite treft_o in T. discriminate.
 Qed.
 
 (** The heir of a houder who is himself the bezitter (e.g. the owner
@@ -953,12 +1313,96 @@ Theorem opvolging_vermenging : forall s o n g,
   let s' := stap s (Opvolging o n) in bezit s' n g /\ ~ houdt s' o g.
 Proof.
   intros s o n g [Hin _] Hb Hon s'. subst s'. split.
-  - unfold bezit in *. simpl. unfold opvolg.
-    rewrite laatste_nodup, laatste_map, Hb. simpl.
+  - unfold bezit in *. simpl. rewrite laatste_opvolg, Hb. simpl.
     destruct (persoon_eq_dec n o); congruence.
-  - unfold houdt. simpl. unfold opvolg. intros H. apply nodup_In in H.
-    apply in_map_iff in H as [x [Ex _]].
-    destruct (persoon_eq_dec x o); congruence.
+  - unfold houdt. simpl. intros H. destruct (In_opvolg o n _ o H) as [E|[_ T]].
+    + contradiction.
+    + rewrite treft_o in T. discriminate.
+Qed.
+
+(** ** Art. 3:111: tegenspraak.  Effective only if it is kenbaar and
+    directed at the right of someone for whom the houder holds; then the
+    houder becomes bezitter, the person contradicted no longer holds, and
+    the good-faith bit is the [titel] input. *)
+Theorem tegenspraak_3_111 : forall s p q g titel,
+  wf s -> houder s p g -> In q (na_persoon p (keten s g)) ->
+  let s' := stap s (Tegenspraak p q g true titel) in
+  bezit s' p g /\ ~ houdt s' q g /\ goede_trouw s' g = titel.
+Proof.
+  intros s p q g titel Hwf [Hin Hn] Hq s'. subst s'. simpl.
+  assert (B : inb p (keten s g) && negb (is_laatste p (keten s g))
+              && inb q (na_persoon p (keten s g)) = true).
+  { apply andb_true_iff. split; [apply andb_true_iff; split|].
+    - apply inb_true. exact Hin.
+    - apply negb_true_iff. destruct (is_laatste p (keten s g)) eqn:L; [|reflexivity].
+      apply is_laatste_true in L. contradiction.
+    - apply inb_true. exact Hq. }
+  rewrite B. split; [|split].
+  - unfold bezit. rewrite keten_wijzig_eq. apply tot_en_met_laatste. exact Hin.
+  - unfold houdt. rewrite keten_wijzig_eq. intros Hq'.
+    pose proof (Hwf g) as Hd. rewrite (tot_en_met_na_persoon p (keten s g)) in Hd.
+    exact (NoDup_app_disj _ _ _ Hd Hq' Hq).
+  - simpl. destruct (goed_eq_dec g g) as [_|]; [|congruence].
+    rewrite tot_en_met_laatste by exact Hin.
+    destruct (zelfde (laatste (keten s g)) (Some p)) eqn:Z; [|reflexivity].
+    apply zelfde_true in Z. contradiction.
+Qed.
+
+(** A tegenspraak that is not kenbaar changes nothing ("zolang niet
+    blijkt"). *)
+Theorem tegenspraak_niet_kenbaar_3_111 : forall s p q g titel,
+  stap s (Tegenspraak p q g false titel) = s.
+Proof. reflexivity. Qed.
+
+(** A tegenspraak not directed at someone for whom p holds changes
+    nothing. *)
+Theorem tegenspraak_niet_gericht_3_111 : forall s p q g k titel,
+  ~ In q (na_persoon p (keten s g)) -> stap s (Tegenspraak p q g k titel) = s.
+Proof.
+  intros s p q g k titel Hq. simpl.
+  assert (B : inb q (na_persoon p (keten s g)) = false).
+  { unfold inb. destruct (in_dec persoon_eq_dec q _); [contradiction|reflexivity]. }
+  rewrite B, andb_false_r. reflexivity.
+Qed.
+
+(** A houder who becomes bezitter by tegenspraak without relying on a
+    title ([titel = false]) is recorded as not te goeder trouw. *)
+Theorem tegenspraak_zonder_titel_kwade_trouw : forall s p q g k,
+  houder s p g -> bezit (stap s (Tegenspraak p q g k false)) p g ->
+  goede_trouw (stap s (Tegenspraak p q g k false)) g = false.
+Proof.
+  intros s p q g k [Hin Hn] Hb. simpl in Hb |- *.
+  destruct (k && inb p (keten s g) && negb (is_laatste p (keten s g))
+            && inb q (na_persoon p (keten s g))).
+  - simpl. destruct (goed_eq_dec g g) as [_|]; [|congruence].
+    rewrite tot_en_met_laatste by exact Hin.
+    destruct (zelfde (laatste (keten s g)) (Some p)) eqn:Z; [|reflexivity].
+    apply zelfde_true in Z. contradiction.
+  - unfold bezit in Hb. contradiction.
+Qed.
+
+(** ** Art. 3:107 lid 4: a houder is onmiddellijk or middellijk houder. *)
+Theorem houder_onmiddellijk_of_middellijk : forall s p g,
+  wf s -> houder s p g -> onmiddellijk_houder s p g \/ middellijk_houder s p g.
+Proof.
+  intros s p g Hwf Hh. pose proof (Hwf g) as Hd. pose proof Hh as Hh'.
+  unfold houder, houdt in Hh'. destruct Hh' as [Hin Hn].
+  destruct (keten s g) as [|x t] eqn:E; [destruct Hin|].
+  destruct (persoon_eq_dec x p) as [->|Hxp].
+  - left. split; [exact Hh|]. rewrite E. reflexivity.
+  - right. split; [exact Hh|].
+    destruct Hin as [->|Hin]; [congruence|].
+    destruct (in_split p t Hin) as [l1 [l2 Et]].
+    destruct l1 as [|a l1'] eqn:El.
+    + exists x. split; [exact Hxp|]. exists [], l2. rewrite E, Et. reflexivity.
+    + assert (Hne : a :: l1' <> []) by discriminate.
+      destruct (exists_last Hne) as [l1'' [h Eh]].
+      assert (Ec : keten s g = (x :: l1'') ++ h :: p :: l2).
+      { rewrite E, Et, Eh, <- app_assoc. reflexivity. }
+      exists h. split.
+      * intros ->. assert (Hd' : NoDup (keten s g)) by (rewrite E; exact Hd).
+        rewrite Ec in Hd'. apply (NoDup_remove_2 _ _ _ Hd'). apply in_or_app. right. left. reflexivity.
+      * exists (x :: l1''), l2. exact Ec.
 Qed.
 
 (** ** Art. 3:117: loss of possession.  A bezitter loses possession only
@@ -973,8 +1417,8 @@ Proof.
   { unfold bezit in Hb.
     assert (Hc : keten s g <> []) by (intros E; rewrite E in Hb; discriminate).
     destruct e as [p' g' gt|p' g'|p' g'|h q' g' gt|q' r g' gt|q' r g' gt|q' r g' gt
-                  |q' r g' er gt|h q' g'|p' g' gt|q' g'|o n]; simpl; try (left; exact Hc).
-    - destruct (inb p' (keten s g')); [left; exact Hc|].
+                  |q' r g' er gt|h q' g'|p' qq g' kb gt|q' g'|o n]; simpl; try (left; exact Hc).
+    - destruct (_ && _); [left; exact Hc|].
       left. rewrite keten_wijzig. destruct (goed_eq_dec g g'); [discriminate|exact Hc].
     - destruct (persoon_eq_dec h q'); [left; exact Hc|].
       destruct (_ || _); [|left; exact Hc].
@@ -1004,22 +1448,21 @@ Proof.
       destruct (goed_eq_dec g g') as [->|Hgg].
       + right. subst. rewrite E in Hb. simpl in Hb. injection Hb as ->. reflexivity.
       + left. rewrite keten_wijzig_neq by exact Hgg. exact Hc.
-    - left. unfold opvolg. intros E.
-      destruct (keten s g) as [|x l] eqn:Ek; [contradiction|].
-      assert (In ((fun y => if persoon_eq_dec y o then n else y) x)
-                 (nodup persoon_eq_dec (map (fun y => if persoon_eq_dec y o then n else y) (x :: l))))
-        as Hx by (apply nodup_In; left; reflexivity).
-      rewrite E in Hx. destruct Hx. }
+    - left. apply opvolg_ne. exact Hc. }
   destruct Hne as [Hne|He]; [|left; exact He].
   right. unfold bezit in *. destruct (laatste (keten (stap s e) g)) as [r|] eqn:L.
   - exists r. split; [congruence|reflexivity].
   - apply laatste_None in L. contradiction.
 Qed.
 
-(** ** Art. 3:118 lid 2: once te goeder trouw, a bezitter is deemed to
-    remain so: as long as the same person is bezitter, the good-faith bit
-    does not change, whatever happens. *)
-Theorem goede_trouw_blijft_3_118_lid2 : forall s e q g,
+(** ** Good-faith bit and art. 3:118 lid 2.
+
+    Model property (a design choice, not the text of lid 2): as long as the
+    same person is bezitter, the good-faith bit does not change at all.  So
+    bad faith also persists; that follows from assessing good faith at the
+    moment of acquisition (lid 1 is an input on the acquiring event), not
+    from lid 2. *)
+Theorem trouw_bit_onveranderd_zelfde_bezitter : forall s e q g,
   bezit s q g -> bezit (stap s e) q g ->
   goede_trouw (stap s e) g = goede_trouw s g.
 Proof.
@@ -1030,26 +1473,44 @@ Proof.
     - apply gt_wijzig_zelfde. rewrite keten_wijzig_eq in E. rewrite E, Hb. reflexivity.
     - apply gt_wijzig_neq. exact Hne. }
   destruct e as [p' g' gt|p' g'|p' g'|h q' g' gt|q' r g' gt|q' r g' gt|q' r g' gt
-                |q' r g' er gt|h q' g'|p' g' gt|q' g'|o n]; simpl in Hb' |- *;
+                |q' r g' er gt|h q' g'|p' qq g' kb gt|q' g'|o n]; simpl in Hb' |- *;
     try reflexivity; breek; try reflexivity; apply Hw; assumption.
 Qed.
 
+(** Art. 3:118 lid 2: "Is een bezitter eenmaal te goeder trouw, dan wordt
+    hij geacht dit te blijven": while q stays bezitter, good faith
+    continues. *)
+Theorem goede_trouw_blijft_3_118_lid2 : forall s e q g,
+  bezit s q g -> goede_trouw s g = true -> bezit (stap s e) q g ->
+  goede_trouw (stap s e) g = true.
+Proof.
+  intros s e q g Hb Ht Hb'. rewrite (trouw_bit_onveranderd_zelfde_bezitter s e q g Hb Hb').
+  exact Ht.
+Qed.
+
 (** Trace form: over any sequence of events during which q stays bezitter
-    after every step, the good-faith bit of q's possession is unchanged. *)
+    after every step. *)
 Fixpoint blijft_bezitter (s : Toestand) (q : Persoon) (g : Goed) (es : list Gebeurtenis) : Prop :=
   match es with
   | [] => True
   | e :: es' => bezit (stap s e) q g /\ blijft_bezitter (stap s e) q g es'
   end.
 
-Theorem goede_trouw_blijft_verloop : forall es s q g,
+Theorem trouw_bit_onveranderd_verloop : forall es s q g,
   bezit s q g -> blijft_bezitter s q g es ->
   goede_trouw (verloop s es) g = goede_trouw s g.
 Proof.
   induction es as [|e es IH]; intros s q g Hb Hbl; [reflexivity|].
   destruct Hbl as [Hb' Hrest]. simpl.
   rewrite (IH (stap s e) q g Hb' Hrest).
-  exact (goede_trouw_blijft_3_118_lid2 s e q g Hb Hb').
+  exact (trouw_bit_onveranderd_zelfde_bezitter s e q g Hb Hb').
+Qed.
+
+Theorem goede_trouw_blijft_verloop_3_118_lid2 : forall es s q g,
+  bezit s q g -> goede_trouw s g = true -> blijft_bezitter s q g es ->
+  goede_trouw (verloop s es) g = true.
+Proof.
+  intros es s q g Hb Ht Hbl. rewrite (trouw_bit_onveranderd_verloop es s q g Hb Hbl). exact Ht.
 Qed.
 
 End Bezit.
