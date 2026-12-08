@@ -242,15 +242,66 @@ Findings of the lint, applied to the wording above:
   "-"/"–" in kolom I and III, so the minimum, like column III, does not
   apply there). No new article, lid or onderdeel is created, and no
   existing reference (art. 2.10 lid 2 "het op basis van het eerste lid
-  bepaalde bedrag", art. 8.1 onder a "eerste regel van de vierde kolom",
+  bepaalde bedrag", art. 8.1 lid 1 onder a "het in de eerste regel van de vierde kolom van
+  de tabel in artikel 2.10, eerste lid, opgenomen percentage",
   art. 10.1 lid 2 "eerste regel van de tweede kolom en [...] tweede regel
   van de eerste kolom") changes meaning: the rows and columns are untouched.
 
-Lint result: **pass** (after the two corrections above). The lint itself was
-re-run against the 2026-02-21_0 XML as a **second reading** of the anchors
-and article/lid structure.
+Lint result: **pass** (after the two corrections above). Re-run with
+`make lint` (targets in `docs/cycles/lint.tsv`).
 
-## Parliamentary history and case law
+## Second reading
+
+A separate pass, after Green, compared every statute quote in this write-up
+and in the two `.v` files, whitespace-normalised, against the official text:
+BWBR0011353 2026-02-21_0 (latest consolidation; not the 2026-01-01_1 copy
+used while drafting) and the Staatsblad HTML for Stb. 2025, 444 and
+Stb. 2000, 215.
+
+* Verbatim: the art. 2.10 lid 1 sentence and table, the art. 2.10a
+  opening words, art. 10.1 lid 1 "en vervolgens de nodig geachte afronding
+  aan te brengen", art. 2.10 lid 2 "het op basis van het eerste lid bepaalde
+  bedrag", art. 10.1 lid 2 "eerste regel van de tweede kolom en in de tweede
+  regel van de eerste kolom van de tabel in artikel 2.10, eerste lid", art.
+  XLVI Belastingplan 2026 (whole article), and the 2001 table row
+  "euro 430 (f 949)".
+* Corrected: the Green draft cited "art. 8.1 onder a"; the provision is
+  art. 8.1 **lid 1** onder a, and its words are "het in de eerste regel van de
+  vierde kolom van de tabel in artikel 2.10, eerste lid, opgenomen
+  percentage". Fixed above.
+* The lint anchors and article/lid structure were re-checked on the
+  2026-02-21_0 XML as well: same result.
+
+Labels after the second reading: the statute quotes, the citations in the
+amendment and the art. XLVI instruction are **second reading**; the
+year-by-year history of column III and the attribution of the 2026 figures
+to Stcrt. 2025, 40487 remain **reading**.
+
+## Refactor
+
+Statements unchanged: `make statements-diff BASE=<Green commit>` reports
+every statement of the Green commit unchanged.
+
+* New module `theories/Tarief.v`: the literal table schema (`tabel3`,
+  `tabel2`), the amended schema (`tabel3_gewijzigd`, `tabel2_gewijzigd`) and
+  the unrounded slice tariffs (`cont3`, `cont2`) live in one place instead of
+  being split over the Red and Green files.
+* Generic theorems `tabel3_gewijzigd_monotoon` / `tabel2_gewijzigd_monotoon`:
+  the amended rule is monotone for **any** table with non-negative rates,
+  ordered limits and (three rows) a row-2 top not below the row-1 top,
+  whatever column III says, rounded or not. The three
+  `tarief_gewijzigd_*_monotoon_2026` theorems are now instances (the side
+  conditions are discharged by computation) instead of separate case
+  splits. This is the robustness argument for the amendment: future
+  indexation with any rounding keeps it monotone.
+* `make lint` with `docs/cycles/lint.tsv` and `scripts/lint-cycles.sh`: the
+  amendment lint of this cycle is recorded as data and re-runnable; future
+  cycles add their targets there. It needs python3 and is not added to CI
+  (CI uses the `rocq/rocq-prover:9.2` image; whether it ships python3 was
+  not checked).
+* `docs/cycles/README.md`: defect-class and provenance columns, earlier rows
+  backfilled (doc-only).
+
 
 Not checked: the explanatory memoranda of the Wet IB 2001 and the
 Belastingplan 2026, the explanation to Stcrt. 2025, 40487, and any case law

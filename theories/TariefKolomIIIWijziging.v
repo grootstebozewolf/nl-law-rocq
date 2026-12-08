@@ -31,18 +31,8 @@
     including its own new minimum) gives the same amount, proved below. *)
 
 From Stdlib Require Import ZArith Lia.
-From NLLaw Require Import Params2026 Box1 Kortingen Combined TariefKolomIII.
+From NLLaw Require Import Params2026 Box1 Kortingen Combined Tarief TariefKolomIII.
 Open Scope Z_scope.
-
-Definition tabel3_gewijzigd (g1 g2 k2 k3 p1 p2 p3 : Z) (y0 : Z) : Z :=
-  let y := clamp0 y0 in
-  if y <=? g1 then p1 * y
-  else if y <=? g2 then Z.max (sc k2 + p2 * (y - g1)) (p1 * g1)
-  else Z.max (sc k3 + p3 * (y - g2)) (sc k2 + p2 * (g2 - g1)).
-
-Definition tabel2_gewijzigd (g1 k2 p1 p2 : Z) (y0 : Z) : Z :=
-  let y := clamp0 y0 in
-  if y <=? g1 then p1 * y else Z.max (sc k2 + p2 * (y - g1)) (p1 * g1).
 
 Definition art_2_10_gewijzigd : Z -> Z :=
   tabel3_gewijzigd b1 b2 colIII_2 colIII_3 r_ib1 r_ib2 r_ib3.
@@ -50,13 +40,6 @@ Definition art_2_10a_gewijzigd : Z -> Z :=
   tabel3_gewijzigd b1_pre46 b2 colIII_2_pre46 colIII_3_pre46 r_ib1 r_ib2 r_ib3.
 Definition art_2_12_gewijzigd : Z -> Z :=
   tabel2_gewijzigd b1_box2 colIII_box2 r_box2_1 r_box2_2.
-
-(** The unrounded slice tariffs (each rate on the slice in its row). *)
-Definition cont3 (g1 g2 p1 p2 p3 : Z) (y0 : Z) : Z :=
-  let y := clamp0 y0 in
-  p1 * Z.min y g1 + p2 * Z.max 0 (Z.min y g2 - g1) + p3 * Z.max 0 (y - g2).
-Definition cont2 (g1 p1 p2 : Z) (y0 : Z) : Z :=
-  let y := clamp0 y0 in p1 * Z.min y g1 + p2 * Z.max 0 (y - g1).
 
 Ltac unfold_tarief :=
   unfold art_2_10_gewijzigd, art_2_10a_gewijzigd, art_2_12_gewijzigd,
@@ -111,15 +94,15 @@ Proof. vm_compute. discriminate. Qed.
 (** ** In general, for the 2026 figures: more income never means less tax. *)
 Theorem tarief_gewijzigd_2_10_monotoon_2026 : forall y1 y2, y1 <= y2 ->
   art_2_10_gewijzigd y1 <= art_2_10_gewijzigd y2.
-Proof. intros; unfold_tarief; lia. Qed.
+Proof. apply tabel3_gewijzigd_monotoon; vm_compute; try split; discriminate. Qed.
 
 Theorem tarief_gewijzigd_2_10a_monotoon_2026 : forall y1 y2, y1 <= y2 ->
   art_2_10a_gewijzigd y1 <= art_2_10a_gewijzigd y2.
-Proof. intros; unfold_tarief; lia. Qed.
+Proof. apply tabel3_gewijzigd_monotoon; vm_compute; try split; discriminate. Qed.
 
 Theorem tarief_gewijzigd_2_12_monotoon_2026 : forall y1 y2, y1 <= y2 ->
   art_2_12_gewijzigd y1 <= art_2_12_gewijzigd y2.
-Proof. intros; unfold_tarief; lia. Qed.
+Proof. apply tabel2_gewijzigd_monotoon; vm_compute; try split; discriminate. Qed.
 
 (** ** Existing behaviour kept: outside the windows just above each
     boundary (2.10: 139 and 70 cent; 2.10a: 256 and 1 cent; 2.12: 172

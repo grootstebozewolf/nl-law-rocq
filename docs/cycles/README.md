@@ -6,11 +6,17 @@ proposes the smallest amendment that resolves it (Green), and improves the
 code without changing any existing statement (Refactor). One PR per cycle,
 three commits. Nothing here is a claim about how courts decide today.
 
-| Date | Articles | Kind of defect | Write-up | PR |
-|---|---|---|---|---|
-| 2026-12-07 | BW 3:105 lid 2, 3:125 lid 2 | circular: two self-consistent outcomes | [2026-12-07-verjaring-3-105-lid2-cirkel.md](2026-12-07-verjaring-3-105-lid2-cirkel.md) | #2 (merged) |
-| 2026-12-07 (2) | BW 5:16 lid 2 vs 3:86 lid 1 and 3 | policy incoherence: a thief's labour switches off the good-faith test and theft protection | [2026-12-07-specificatie-5-16-kwade-trouw.md](2026-12-07-specificatie-5-16-kwade-trouw.md) | #4 |
-| 2026-12-08 | Wet IB 2001 art. 2.10 lid 1, 2.10a lid 1, 2.12 | conflicting figures: column III rounded down, so one euro more income gives less tax | [2026-12-08-tarief-kolom-iii-daling.md](2026-12-08-tarief-kolom-iii-daling.md) | this cycle's PR (stacked on #4) |
+| Date | Articles | Defect class | Defect | Provenance | Write-up | PR |
+|---|---|---|---|---|---|---|
+| 2026-12-07 | BW 3:105 lid 2, 3:125 lid 2 | circular definition | two self-consistent outcomes: each article's condition is the other's result | proved in Rocq (QEX, fix); statute quotes reading; no second reading recorded; literature and case law not checked | [2026-12-07-verjaring-3-105-lid2-cirkel.md](2026-12-07-verjaring-3-105-lid2-cirkel.md) | #2 (merged) |
+| 2026-12-07 (2) | BW 5:16 lid 2 vs 3:86 lid 1 and 3 | policy incoherence | a thief's labour switches off the good-faith test and theft protection | proved in Rocq (QEX, fix); incoherence with 3:86/3:99/3:121 reading; parliamentary history not read | [2026-12-07-specificatie-5-16-kwade-trouw.md](2026-12-07-specificatie-5-16-kwade-trouw.md) | #4 |
+| 2026-12-08 | Wet IB 2001 art. 2.10 lid 1, 2.10a lid 1, 2.12 (and Wet LB 1964 art. 20a, 20b) | conflicting figures | column III rounded down, so one euro more income gives less tax | proved in Rocq (drops, fix); second reading (quotes, citations, lint); reading (column III history 2001-2026, attribution to Stcrt. 2025, 40487) | [2026-12-08-tarief-kolom-iii-daling.md](2026-12-08-tarief-kolom-iii-daling.md) | this cycle's PR (stacked on #4) |
+
+Defect classes: conflicting figures, conflicting rules, circular definition,
+vacuous condition, reference, text, temporal, policy incoherence.
+Provenance labels: **proved in Rocq** (a checked theorem), **reading** (from
+the official text, one pass), **second reading** (checked again by a
+separate re-read against the official text).
 
 Rules every cycle follows:
 
@@ -24,4 +30,7 @@ Rules every cycle follows:
   conditional.
 * Refactor keeps every existing statement: `make statements-diff BASE=<green
   commit>` must report every statement unchanged.
+* A proposed amendment is linted against the official XML: every cited
+  article/lid exists and every anchor is verbatim. Targets go in
+  [`lint.tsv`](lint.tsv); run `make lint` (python3).
 * The audit fails if a write-up here is not linked from this index.

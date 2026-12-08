@@ -23,6 +23,7 @@ theories/EigendomSamenhang.v
 theories/EigendomVoorbeelden.v
 theories/Specificatie516.v
 theories/Specificatie516Wijziging.v
+theories/Tarief.v
 theories/TariefKolomIII.v
 theories/TariefKolomIIIWijziging.v
 theories/Assumptions.v

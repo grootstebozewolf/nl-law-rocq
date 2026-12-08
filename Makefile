@@ -20,8 +20,12 @@ statements: all
 statements-diff: all
 	sh scripts/statements-diff.sh $(BASE)
 
+# lint proposed amendments against the official XML (needs python3)
+lint:
+	sh scripts/lint-cycles.sh
+
 clean:
 	@if [ -f Makefile.rocq ]; then $(MAKE) -f Makefile.rocq clean; fi
 	rm -f Makefile.rocq Makefile.rocq.conf .Makefile.rocq.d
 
-.PHONY: all clean check-admits audit statements statements-diff
+.PHONY: all clean check-admits audit statements statements-diff lint

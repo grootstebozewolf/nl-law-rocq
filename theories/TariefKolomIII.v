@@ -38,21 +38,11 @@
     dip. *)
 
 From Stdlib Require Import ZArith Lia.
-From NLLaw Require Import Params2026 Box1 Kortingen Combined.
+From NLLaw Require Import Params2026 Box1 Kortingen Combined Tarief.
 Open Scope Z_scope.
 
-(** ** The literal schema of the tables, three rows and two rows.
-    [g1], [g2]: column II of rows 1 and 2 (= column I of rows 2 and 3);
-    [k2], [k3]: column III (cents); [p1..p3]: column IV (per 100 000). *)
-Definition tabel3 (g1 g2 k2 k3 p1 p2 p3 : Z) (y0 : Z) : Z :=
-  let y := clamp0 y0 in
-  if y <=? g1 then p1 * y
-  else if y <=? g2 then sc k2 + p2 * (y - g1)
-  else sc k3 + p3 * (y - g2).
-
-Definition tabel2 (g1 k2 p1 p2 : Z) (y0 : Z) : Z :=
-  let y := clamp0 y0 in
-  if y <=? g1 then p1 * y else sc k2 + p2 * (y - g1).
+(** The literal schema of the tables, [tabel3] / [tabel2], is in
+    [Tarief.v] (shared with Green). *)
 
 (** Box 2 figures, art. 2.12, 2026. *)
 Definition b1_box2     : Z := euro 68843.
