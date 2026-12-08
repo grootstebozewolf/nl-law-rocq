@@ -143,6 +143,113 @@ Labels: the drops and their sizes are **proved in Rocq**. The quotes, the
 year-by-year history and the attribution to Stb. 2000, 215, Stb. 2025, 444 and
 Stcrt. 2025, 40487 are **reading**.
 
+## Green: proposed amendment
+
+### Suggested wetswijziging
+
+> **Artikel I.** De Wet inkomstenbelasting 2001 wordt als volgt gewijzigd:
+>
+> A. In de tabel in artikel 2.10, eerste lid, wordt in de kop boven de
+> kolommen III en IV na "dat het in kolom I vermelde bedrag te boven gaat"
+> ingevoegd: ", doch ten minste het bedrag dat de voorgaande regel van de
+> tabel oplevert bij een belastbaar inkomen uit werk en woning gelijk aan
+> het in kolom I vermelde bedrag".
+>
+> B. In de tabel in artikel 2.10a, eerste lid, wordt in de kop boven de
+> kolommen III en IV na "dat het in kolom I vermelde bedrag te boven gaat"
+> ingevoegd: ", doch ten minste het bedrag dat de voorgaande regel van de
+> tabel oplevert bij een belastbaar inkomen uit werk en woning gelijk aan
+> het in kolom I vermelde bedrag".
+>
+> C. In de tabel in artikel 2.12 wordt in de kop boven de kolommen III en
+> IV na "dat het in kolom I vermelde bedrag te boven gaat" ingevoegd:
+> ", doch ten minste het bedrag dat de voorgaande regel van de tabel
+> oplevert bij een belastbaar inkomen uit aanmerkelijk belang gelijk aan het
+> in kolom I vermelde bedrag".
+>
+> **Artikel II.** De Wet op de loonbelasting 1964 wordt als volgt gewijzigd:
+> in de tabellen in artikel 20a, eerste lid, en artikel 20b, eerste lid,
+> wordt in de kop boven de kolommen III en IV na "dat het in kolom I vermelde
+> bedrag te boven gaat" ingevoegd: ", doch ten minste het bedrag dat de
+> voorgaande regel van de tabel oplevert bij een belastbaar loon gelijk aan
+> het in kolom I vermelde bedrag".
+
+Effect: the tables, the figures and the indexation (art. 10.1 IB 2001,
+art. 20a lid 2 / 20b lid 2 LB 1964) stay as they are, and column III may stay
+in whole euros. Just above a boundary, where the rounded row would drop
+below the previous row's top, the tax stays at that top until the row
+catches up (for 2.10: 139 cent above € 38.883, 70 cent above € 78.426). It
+keeps working whatever rounding a future indexation applies.
+
+Alternative considered and not proposed: print column III in cents, rounded
+**up** (€ 3.149,53). That also removes the drop, but it changes the tax of
+every taxpayer above the first boundary and has to be redone correctly every
+year; the minimum above changes nothing outside the windows.
+
+### What is proved (`theories/TariefKolomIIIWijziging.v`, all **proved in Rocq**)
+
+* QEX resolved: `tarief_gewijzigd_qex_2_10` (Bram owes at least what Anna
+  owes; `tarief_gewijzigd_qex_2_10_gelijk`: exactly the same, and Anna's
+  tax is unchanged), `tarief_gewijzigd_qex_2_10_netto` (also after
+  premium and credits), `tarief_gewijzigd_qex_2_10a`, `tarief_gewijzigd_qex_2_12`.
+* More income never means less tax, for the 2026 figures:
+  `tarief_gewijzigd_2_10_monotoon_2026`, `..._2_10a_...`, `..._2_12_...`.
+  (Names say 2026: monotonicity is proved for these figures, not for every
+  conceivable table.)
+* Existing behaviour kept: outside the windows the amended tax **equals**
+  the current tax (`tarief_gewijzigd_2_10_gelijk_buiten_vensters`,
+  `..._2_10a_...`, `tarief_gewijzigd_2_12_gelijk_buiten_venster`); inside
+  them it differs (`tarief_gewijzigd_2_10_wijkt_af_in_venster`), so the
+  windows are tight.
+* Never below the current rule, for any figures
+  (`tarief_gewijzigd_ge_huidig_3`, `_2`); the extra tax is less than the
+  rounding difference of column III (`..._meer_begrensd`: 52,3 / 96,3 /
+  53,5 cent); and never above the unrounded slice tariff
+  (`..._niet_boven_ongerond`), so the fix cannot overcharge relative to what
+  column III is meant to reproduce.
+* "De voorgaande regel" read with or without that row's own new minimum
+  gives the same amount for 2026 (`tarief_gewijzigd_lezingen_gelijk_2026`).
+
+The Wet LB 1964 part (Artikel II) is **reading** only: its tables carry the
+same figures as art. 2.10 and 2.10a (seen in the XML), but they are not
+modelled.
+
+### Lint against the BWB XML
+
+`scripts/lint_amendment.py` (new; standard-library Python, run locally, not
+in CI). Run on BWBR0011353 2026-01-01_1 (in `sources/`) and 2026-02-21_0
+(the latest consolidation, same result), and on BWBR0002471 2026-10-08_0
+(Wet LB 1964, latest consolidation, added to `sources/`):
+
+| Target | Exists | Anchor "dat het in kolom I vermelde bedrag te boven gaat" | Where |
+|---|---|---|---|
+| IB art. 2.10 lid 1 | yes | verbatim, exactly once | table header cell over kolom III-IV |
+| IB art. 2.10a lid 1 | yes | verbatim, exactly once | same |
+| IB art. 2.12 | yes, **no leden** | verbatim, exactly once | same |
+| LB art. 20a lid 1 | yes | verbatim, exactly once | same |
+| LB art. 20b lid 1 | yes | verbatim, exactly once | same |
+
+Findings of the lint, applied to the wording above:
+
+* The operative sentence is **not body text**: it is the header of the
+  table. A first draft said "second sentence of lid 1"; corrected to "in de
+  kop boven de kolommen III en IV".
+* Art. 2.12 has no numbered leden: "artikel 2.12, eerste lid" would cite a
+  provision that does not exist (`lint_amendment.py ... 2.12 1` fails);
+  cited as "artikel 2.12".
+* Cross-references in the inserted text: "kolom I" exists in every table;
+  every row with an amount in kolom I has a previous row ("regel 1" has
+  "-"/"–" in kolom I and III, so the minimum, like column III, does not
+  apply there). No new article, lid or onderdeel is created, and no
+  existing reference (art. 2.10 lid 2 "het op basis van het eerste lid
+  bepaalde bedrag", art. 8.1 onder a "eerste regel van de vierde kolom",
+  art. 10.1 lid 2 "eerste regel van de tweede kolom en [...] tweede regel
+  van de eerste kolom") changes meaning: the rows and columns are untouched.
+
+Lint result: **pass** (after the two corrections above). The lint itself was
+re-run against the 2026-02-21_0 XML as a **second reading** of the anchors
+and article/lid structure.
+
 ## Parliamentary history and case law
 
 Not checked: the explanatory memoranda of the Wet IB 2001 and the
