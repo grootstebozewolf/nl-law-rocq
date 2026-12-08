@@ -4,6 +4,7 @@ From NLLaw Require Import Bezit Vermoedens BezitGevolgen BezitVoorbeelden.
 From NLLaw Require Import Verjaring105 Verjaring105Wijziging.
 From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend EigendomSamenhang EigendomVoorbeelden.
 From NLLaw Require Import Specificatie516 Specificatie516Wijziging.
+From NLLaw Require Import TariefKolomIII.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -216,3 +217,15 @@ Print Assumptions gewijzigd_vorming_neutraal.
 Print Assumptions gewijzigd_kwade_koper_niet_beschermd.
 Print Assumptions gewijzigd_qex_witwassen.
 Print Assumptions gewijzigd_qex_arbeid.
+
+(** ** Cycle 3, 2026-12-08 (docs/cycles/2026-12-08-tarief-kolom-iii-daling.md):
+    column III of art. 2.10 / 2.10a / 2.12 IB 2001 is rounded down, so the
+    tariff drops at each row boundary. *)
+Print Assumptions art_2_10_is_ib_box1.
+Print Assumptions kolomIII_onder_vorige_regel_2026.
+Print Assumptions qex_2_10_bram_betaalt_minder.
+Print Assumptions qex_2_10_netto_ook_lager.
+Print Assumptions huidig_2_10_daling_na_b1.
+Print Assumptions huidig_2_10_daling_na_b2.
+Print Assumptions qex_2_10a_meer_inkomen_minder_belasting.
+Print Assumptions qex_2_12_meer_inkomen_minder_belasting.

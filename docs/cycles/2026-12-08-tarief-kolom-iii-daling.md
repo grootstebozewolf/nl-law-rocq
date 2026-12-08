@@ -1,0 +1,152 @@
+# Cycle 3 (2026-12-08): one euro more income, less tax (art. 2.10, 2.10a, 2.12 Wet IB 2001)
+
+Stacked on PR #4 (cycle 2, branch `cycle/2026-12-07-specificatie-5-16-kwade-trouw`,
+still open when this cycle started), which is based on `main` after PRs #1-#3.
+
+Picking rule (adopted 2026-12-08): prefer a known income-tax finding of the
+repository turned into a proper Red case. `Box1.v` has recorded since slice 1
+that column III of art. 2.10 is a rounded-down figure ("Finding 1") and that
+the literal tariff is therefore not monotone. No earlier cycle logged it as a
+defect, proposed a fix, or checked where the rounding comes from. That is
+this cycle.
+
+Statute text: Wet IB 2001 (BWBR0011353), official XML version 2026-01-01_1
+in `sources/` (the 2026-02-21_0 consolidation has the same text for these
+articles). History: `sources/IB2001_art2.10-2.12_kolomIII_2002-2026.txt`
+(new in this cycle) has art. 2.10, 2.10a and 2.12 from the first BWB version
+of every year 2002-2026, the original text in Stb. 2000, 215, art. XLVI of
+the Belastingplan 2026 (Stb. 2025, 444) and the 2026 indexation regulation
+(Stcrt. 2025, 40487).
+
+## Read: the defect in plain language
+
+The box-1 table says: in row 2, the tax is "het in kolom III vermelde
+bedrag" (€ 3.149) plus 37,56% of the income above € 38.883. Column III is
+meant to be the tax on the first € 38.883, i.e. 8,10% x 38.883 =
+**€ 3.149,523**. The legislator itself said so for 2026: art. XLVI of the
+Belastingplan 2026 orders that the column III amounts become "de bedragen
+die [...] voortvloeien uit de [...] in de kolommen I en II van die tabellen
+vermelde bedragen en de in kolom IV van die tabel vermelde percentages". The
+printed figure is that amount rounded **down** to whole euros.
+
+So the table drops by 52,3 cent at € 38.883. Anna with a taxable box-1
+income of € 38.883 owes € 3.149,523; Bram with € 38.884 owes € 3.149 +
+0,3756 = € 3.149,3756, **14,74 cent less** for one euro more. The same
+happens at the second boundary (€ 78.426, 35,08 cent drop, visible only
+below one euro of extra income), in art. 2.10a for those born before 1946
+(at € 41.123 the drop is 96,3 cent: € 41.124 and € 41.125 both owe less
+than € 41.123, by 58,74 and 21,18 cent), and in box 2, art. 2.12
+(24,5% x 68.843 = € 16.866,535, printed € 16.866: € 68.844 owes 22,5 cent
+less than € 68.843).
+
+The amounts are small, but it is a step that gives a wrong answer for a
+realistic case: the tariff is presented and legislated as progressive
+(each extra euro taxed at the row's rate) and the legislature's own
+instruction (art. XLVI) says column III follows from columns I, II and IV.
+More income lowering the tax contradicts both.
+
+It is systematic, not a 2026 slip: every year checked (2001 original text,
+and the first version of each year 2002-2026) prints column III rounded down
+where the exact amount has cents (2001: 3,00% x 14.363 = 430,89, printed
+430; 2010: 2,30% x 18.218 = 419,01, printed 419; 2025: 8,17% x 38.441 =
+3.140,63, printed 3.140).
+
+Class: **conflicting figures** (column III against columns I, II and IV of
+the same table).
+
+## Statute
+
+> **Art. 2.10 lid 1 Wet IB 2001.** De belasting op het belastbare inkomen
+> uit werk en woning (afdeling 3.1 respectievelijk afdeling 7.2) wordt
+> bepaald aan de hand van de volgende tabel. Bij een belastbaar inkomen uit
+> werk en woning van meer dan maar niet meer dan bedraagt de belasting het
+> in kolom III vermelde bedrag, vermeerderd met het bedrag dat wordt
+> berekend door het in kolom IV vermelde percentage te nemen van het
+> gedeelte van het belastbare inkomen uit werk en woning dat het in kolom I
+> vermelde bedrag te boven gaat
+>
+> | I | II | III | IV |
+> |---|---|---|---|
+> | - | € 38.883 | – | 8,10% |
+> | € 38.883 | € 78.426 | € 3.149 | 37,56% |
+> | € 78.426 | – | € 18.001 | 49,50% |
+
+Art. 2.10a lid 1 has the same sentence ("In afwijking van artikel 2.10 wordt
+voor de belastingplichtige die geboren is vóór 1 januari 1946 ...") with
+rows (-, € 41.123, –, 8,10%), (€ 41.123, € 78.426, € 3.330, 37,56%),
+(€ 78.426, –, € 17.341, 49,50%). Art. 2.12 (box 2) has the same sentence
+for "belastbaar inkomen uit aanmerkelijk belang" with rows (–, € 68.843, –,
+24,5%), (€ 68.843, –, € 16.866, 31%).
+
+> **Art. XLVI Belastingplan 2026 (Stb. 2025, 444).** Na toepassing van de
+> artikelen I, onderdeel A, en III, onderdeel B, artikel 10.1 van de Wet
+> inkomstenbelasting 2001 en de artikelen 20a, tweede lid, en 20b, tweede
+> lid, van de Wet op de loonbelasting 1964 bij het begin van het
+> kalenderjaar 2026 worden de bedragen in kolom III van de tabellen in de
+> artikelen 2.10, eerste lid, en 2.10a, eerste lid, van de Wet
+> inkomstenbelasting 2001 en in de artikelen 20a, eerste lid, en 20b, eerste
+> lid, van de Wet op de loonbelasting 1964 bij ministeriële regeling
+> gewijzigd in de bedragen die na toepassing van die bepalingen voortvloeien
+> uit de bij het begin van het kalenderjaar 2026 in de kolommen I en II van
+> die tabellen vermelde bedragen en de in kolom IV van die tabel vermelde
+> percentages.
+
+Context: art. 10.1 lid 1 IB 2001 (yearly indexation of "de in de artikelen
+2.10, 2.10a, 2.12 [...] vermelde bedragen [...] en vervolgens de nodig
+geachte afronding aan te brengen") is the general power under which the
+column III amounts are rounded.
+
+## QEX
+
+`theories/TariefKolomIII.v`. `tabel3` / `tabel2` are the literal sentence,
+row chosen by "meer dan [I] maar niet meer dan [II]", exact in units of
+1/100 000 cent; `art_2_10` is proved equal to the existing `Box1.ib_box1`
+(`art_2_10_is_ib_box1`).
+
+* `kolomIII_onder_vorige_regel_2026`: all five column III amounts (2.10 rows
+  2 and 3, 2.10a rows 2 and 3, 2.12 row 2) are below the tax at the top of
+  the previous row.
+* `qex_2_10_bram_betaalt_minder`: Bram (€ 38.884) owes less box-1 tax than
+  Anna (€ 38.883); `qex_2_10_verschil`: 14,74 cent.
+* `qex_2_10_netto_ook_lager`: also after the premie volksverzekeringen
+  (capped at € 38.883) and both heffingskortingen (`Combined.net`).
+* `huidig_2_10_daling_na_b1`, `huidig_2_10_daling_na_b2`: every income
+  1-139 cent above € 38.883, and 1-70 cent above € 78.426, owes less than
+  the boundary income.
+* `qex_2_10a_meer_inkomen_minder_belasting` (58,74 and 21,18 cent) and
+  `qex_2_12_meer_inkomen_minder_belasting` (22,5 cent).
+
+Abstractions: incomes in the QEX are whole euros, so rounding of the income
+does not matter. Art. 2.10 lid 2 / 2.10a lid 2 (grondslagverminderende
+posten) is not modelled; it adds to "het op basis van het eerste lid
+bepaalde bedrag" and so keeps the drop. Whether the final assessment is
+rounded to whole euros (which would hide a drop of cents unless it crosses
+a euro) was **not checked**: the defect is in the amount that art. 2.10 lid 1
+calls "de belasting".
+
+## Amending act behind the wording
+
+* **The sentence** ("het in kolom III vermelde bedrag, vermeerderd met [...]
+  dat het in kolom I vermelde bedrag te boven gaat") is unchanged since the
+  original Wet inkomstenbelasting 2001, **Stb. 2000, 215** (Kamerstukken
+  26727), in force 1 January 2001. The 2001 table already had a rounded-down
+  column III (3,00% x 14.363 = 430,89, printed € 430).
+* **The 2026 figures** € 3.149 / € 18.001 / € 3.330 / € 17.341 / € 16.866
+  were set by the ministerial indexation regulation **Stcrt. 2025, 40487**
+  (24 December 2025, art. I, onderdelen A-C), in force 1 January 2026, under
+  art. 10.1 IB 2001 and art. XLVI of the **Belastingplan 2026, Stb. 2025, 444**
+  (23 December 2025, Kamerstukken 36812), which changed the rates and the
+  limit of the last row. Both are listed in the BWB metadata of art. 2.10 for
+  version 2026-01-01.
+
+Labels: the drops and their sizes are **proved in Rocq**. The quotes, the
+year-by-year history and the attribution to Stb. 2000, 215, Stb. 2025, 444 and
+Stcrt. 2025, 40487 are **reading**.
+
+## Parliamentary history and case law
+
+Not checked: the explanatory memoranda of the Wet IB 2001 and the
+Belastingplan 2026, the explanation to Stcrt. 2025, 40487, and any case law
+on rounding in art. 2.10. I did not look for a stated reason for rounding
+down (the obvious one, that whole euros in the table are easier and never
+overcharge, fits the figures).
