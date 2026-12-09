@@ -50,22 +50,17 @@ Definition ak_a_nieuw : Z := opgerond_naar_boven (ak_a_max * S) ak_b_thr.
 Theorem ak_a_nieuw_is_8325 : ak_a_nieuw = 8325.
 Proof. vm_compute. reflexivity. Qed.
 
-(** The amended credit, art. 8.11 lid 2 with that percentage in onderdeel a. *)
-Definition ak_part_a_nieuw (w : Z) : Z := Z.min (ak_a_nieuw * clamp0 w) (sc ak_a_max).
-Definition ak_part_ab_nieuw (w : Z) : Z :=
-  Z.min (ak_part_a_nieuw w + ak_b * Z.max 0 (w - ak_b_thr)) (sc ak_ab_max).
-Definition ak_part_abc_nieuw (w : Z) : Z :=
-  Z.min (ak_part_ab_nieuw w + ak_c * Z.max 0 (w - ak_c_thr)) (sc ak_abc_max).
-Definition ak_nieuw (w : Z) : Z :=
-  Z.max 0 (ak_part_abc_nieuw w - ak_d * Z.max 0 (w - ak_d_thr)).
+(** The amended credit, art. 8.11 lid 2 with that percentage in onderdeel a:
+    the existing transcription [Kortingen.ak_met] at the amended percentage. *)
+Definition ak_part_a_nieuw (w : Z) : Z := ak_part_a_met ak_a_nieuw w.
+Definition ak_nieuw (w : Z) : Z := ak_met ak_a_nieuw w.
 
 Definition kort_nieuw (y : Z) : Z := ahk y + ak_nieuw y.
 Definition applied_nieuw (y : Z) : Z := Z.min (kort_nieuw y) (levy y).
 Definition net_nieuw (y : Z) : Z := levy y - applied_nieuw y.
 
 Ltac unfold_nieuw :=
-  unfold net_nieuw, applied_nieuw, kort_nieuw, ak_nieuw, ak_part_abc_nieuw,
-    ak_part_ab_nieuw, ak_part_a_nieuw in *;
+  unfold net_nieuw, applied_nieuw, kort_nieuw, ak_nieuw, ak_part_a_nieuw in *;
   try rewrite ak_a_nieuw_is_8325 in *;
   unfold_kort.
 
@@ -144,6 +139,12 @@ Proof.
   replace (y1 + (y2 - y1)) with y2 in G by lia. apply G. lia.
 Qed.
 
+(** One extra cent of income raises the amended credit by at most 32,959
+    cent-thousandths, less than the 35,75% of the levy (b + c is the steepest
+    stretch, since a is at its maximum before b starts). *)
+Lemma ak_nieuw_stap : forall y, 0 <= y -> ak_nieuw (y + 1) <= ak_nieuw y + 35750.
+Proof. intros y Hy; unfold_nieuw; lia. Qed.
+
 Lemma net_nieuw_stap_tot_b1 : forall y, 0 <= y < b1 -> net_nieuw y <= net_nieuw (y + 1).
 Proof.
   intros y Hy.
@@ -151,8 +152,10 @@ Proof.
     by (apply levy_r1; unfold b1, euro in *; lia).
   assert (L2 : levy (y + 1) = r_comb * (y + 1))
     by (apply levy_r1; unfold b1, euro in *; lia).
-  unfold_nieuw. rewrite L1, L2.
-  unfold r_comb, r_ib1, r_prem, r_aow, r_anw, r_wlz, b1; lia.
+  pose proof (ak_nieuw_stap y ltac:(lia)).
+  pose proof (ahk_antitone y (y + 1) ltac:(lia)).
+  unfold net_nieuw, applied_nieuw, kort_nieuw.
+  unfold r_comb, r_ib1, r_prem, r_aow, r_anw, r_wlz in *. lia.
 Qed.
 
 Theorem net_nieuw_monotoon_tot_b1 : forall y1 y2,

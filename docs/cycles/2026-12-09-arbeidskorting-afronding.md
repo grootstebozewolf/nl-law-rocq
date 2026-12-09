@@ -222,6 +222,54 @@ with an existing number. No other provision of the Wet IB 2001 or the Wet LB
 10.7a is "Vervallen"); art. 22d Wet LB 1964 cites art. 10.7 as a whole.
 Lint result: **pass**.
 
+## Second reading
+
+A separate pass, after Green, compared the statute quotes of this write-up and
+of the two `.v` files, whitespace-normalised, with the official text of the
+**latest consolidation**, BWBR0011353 2026-02-21_0 (not the 2026-01-01_1 copy
+used while drafting), and BWBR0002471 2026-10-08_0, and re-read the Stb. texts.
+
+* Verbatim: art. 8.11 lid 2 up to onderdeel c (with € 996, € 11.965, € 5.300),
+  art. 10.7 lid 2, lid 4 and lid 8, art. 22d Wet LB 1964, and the two
+  onderdeel texts of art. 22a lid 2 ("8,324% van dat loon met een maximum van
+  € 996", "voorzover dit bij een tijdvakloon op jaarbasis meer bedraagt dan
+  € 11.965").
+* Verbatim in the Staatsblad texts (zoek.officielebekendmakingen.nl XML):
+  Stb. 2002, 615 onderdeel AC lid 5 and Stb. 2003, 526 onderdeel CC lid 7, as quoted.
+* Corrected during this pass: the first draft attributed lid 8 in its current
+  form to Stb. 2002, 615; that act only has the one-percentage version of
+  2003 (lid 5, "Het volgens het tweede lid berekende percentage"); the
+  three-percentage version is Stb. 2003, 526. Also, art. 10.7a (cited in an
+  intermediate draft as a second arbeidskorting provision) is "Vervallen" and
+  not relevant.
+* The lint anchors and the lid structure were re-run on 2026-02-21_0: same
+  result.
+
+Labels after the second reading: the statute quotes, the citations in the
+amendment and the lid 2 / lid 4 / lid 8 cross-references are **second
+reading**; the per-year printed figures (taken from the first BWB version of
+each year), the history attribution and the Stcrt. 2025, 40487 attribution
+remain **reading**.
+
+## Refactor
+
+Statements unchanged: `make statements-diff BASE=<Green commit>` reports every
+statement of the Green commit unchanged.
+
+* `Kortingen.v`: the clause-by-clause transcription of art. 8.11 lid 2 now
+  takes the percentage of onderdeel a as a parameter (`ak_part_a_met`,
+  `ak_part_ab_met`, `ak_part_abc_met`, `ak_met`); `ak_part_a`, `ak_part_ab`,
+  `ak_part_abc` and `ak` are its instances at the statutory `ak_a`.
+  `ArbeidskortingWijziging.ak_nieuw` is `ak_met ak_a_nieuw`, so the amended
+  rule no longer repeats the four definitions: any further change of one
+  percentage is one more instance.
+* Performance: `net_nieuw_stap_tot_b1` took about 75 s (one `lia` call over
+  the credit, the allowance and the levy at two incomes at once). It is now
+  proved from three small facts (`ak_nieuw_stap`, `ahk_antitone`, the
+  linear levy), and `ArbeidskortingWijziging.v` compiles in about 11 s instead
+  of about 100 s (CI image not measured).
+* `docs/cycles/README.md` row for this cycle updated to the second-reading label.
+
 ## Not checked
 
 Parliamentary history (the explanatory memoranda to Stb. 2002, 615 and

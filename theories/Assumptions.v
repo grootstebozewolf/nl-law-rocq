@@ -271,6 +271,7 @@ Print Assumptions net_nieuw_gelijk_vanaf_41_cent.
 Print Assumptions ak_nieuw_hoogstens_11_97_cent_meer.
 Print Assumptions net_nieuw_hoogstens_11_97_cent_minder.
 Print Assumptions monotoon_uit_stappen.
+Print Assumptions ak_nieuw_stap.
 Print Assumptions net_nieuw_stap_tot_b1.
 Print Assumptions net_nieuw_monotoon_tot_b1.
 Print Assumptions geen_venster_in_enig_jaar_2014_2026.
