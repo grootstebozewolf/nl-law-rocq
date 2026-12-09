@@ -5,6 +5,7 @@ From NLLaw Require Import Verjaring105 Verjaring105Wijziging.
 From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend EigendomSamenhang EigendomVoorbeelden.
 From NLLaw Require Import Specificatie516 Specificatie516Wijziging.
 From NLLaw Require Import TariefKolomIII TariefKolomIIIWijziging.
+From NLLaw Require Import ArbeidskortingVenster.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -243,3 +244,16 @@ Print Assumptions tarief_gewijzigd_2_12_gelijk_buiten_venster.
 Print Assumptions tarief_gewijzigd_2_10_meer_begrensd.
 Print Assumptions tarief_gewijzigd_2_10_niet_boven_ongerond.
 Print Assumptions tarief_gewijzigd_lezingen_gelijk_2026.
+
+(** Cycle 4 (2026-12-09): arbeidskorting maximum of onderdeel a vs threshold of b. *)
+Print Assumptions ak_a_is_10_7_lid_2_afgerond.
+Print Assumptions ak_a_onder_quotient.
+Print Assumptions ak_a_nog_niet_maximaal_bij_drempel.
+Print Assumptions ak_a_maximaal_vanaf_41_cent.
+Print Assumptions qex_fenna_betaalt_minder.
+Print Assumptions qex_verschil.
+Print Assumptions ak_stijgt_sneller_dan_heffing_in_venster.
+Print Assumptions net_in_venster.
+Print Assumptions huidig_net_daling_in_venster.
+Print Assumptions net_niet_monotoon_in_venster.
+Print Assumptions venster_in_vijf_van_dertien_jaren.
