@@ -12,16 +12,27 @@ Definition ahk (v : Z) : Z :=
     [w] = arbeidsinkomen (cents).
     (The second sentence, a floor equal to the wage-tax arbeidskorting
     of art. 22a Wet LB 1964 for w <= € 45.592, is NOT modelled.) *)
-Definition ak_part_a  (w : Z) : Z := Z.min (ak_a * clamp0 w) (sc ak_a_max).
-Definition ak_part_ab (w : Z) : Z :=
-  Z.min (ak_part_a w + ak_b * Z.max 0 (w - ak_b_thr)) (sc ak_ab_max).
-Definition ak_part_abc (w : Z) : Z :=
-  Z.min (ak_part_ab w + ak_c * Z.max 0 (w - ak_c_thr)) (sc ak_abc_max).
-Definition ak (w : Z) : Z :=
-  Z.max 0 (ak_part_abc w - ak_d * Z.max 0 (w - ak_d_thr)).
+(** The same, with the percentage of clause a as a parameter [pa] (per
+    100 000), so that an amendment of that percentage (cycle 4,
+    [ArbeidskortingWijziging]) reuses the transcription instead of copying it.
+    [ak_part_a], [ak_part_ab], [ak_part_abc] and [ak] are the instances at
+    the statutory [ak_a]. *)
+Definition ak_part_a_met (pa w : Z) : Z := Z.min (pa * clamp0 w) (sc ak_a_max).
+Definition ak_part_ab_met (pa w : Z) : Z :=
+  Z.min (ak_part_a_met pa w + ak_b * Z.max 0 (w - ak_b_thr)) (sc ak_ab_max).
+Definition ak_part_abc_met (pa w : Z) : Z :=
+  Z.min (ak_part_ab_met pa w + ak_c * Z.max 0 (w - ak_c_thr)) (sc ak_abc_max).
+Definition ak_met (pa w : Z) : Z :=
+  Z.max 0 (ak_part_abc_met pa w - ak_d * Z.max 0 (w - ak_d_thr)).
+
+Definition ak_part_a  (w : Z) : Z := ak_part_a_met ak_a w.
+Definition ak_part_ab (w : Z) : Z := ak_part_ab_met ak_a w.
+Definition ak_part_abc (w : Z) : Z := ak_part_abc_met ak_a w.
+Definition ak (w : Z) : Z := ak_met ak_a w.
 
 Ltac unfold_kort :=
-  unfold ahk, ak, ak_part_abc, ak_part_ab, ak_part_a, clamp0,
+  unfold ahk, ak, ak_part_abc, ak_part_ab, ak_part_a, ak_met, ak_part_abc_met,
+    ak_part_ab_met, ak_part_a_met, clamp0,
     ahk_max, ahk_thr, ahk_rate, ak_a, ak_a_max, ak_b, ak_b_thr, ak_ab_max,
     ak_c, ak_c_thr, ak_abc_max, ak_d, ak_d_thr, sc, S, euro in *.
 

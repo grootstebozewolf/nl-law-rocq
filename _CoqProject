@@ -26,4 +26,6 @@ theories/Specificatie516Wijziging.v
 theories/Tarief.v
 theories/TariefKolomIII.v
 theories/TariefKolomIIIWijziging.v
+theories/ArbeidskortingVenster.v
+theories/ArbeidskortingWijziging.v
 theories/Assumptions.v
