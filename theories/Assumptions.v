@@ -5,7 +5,7 @@ From NLLaw Require Import Verjaring105 Verjaring105Wijziging.
 From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend EigendomSamenhang EigendomVoorbeelden.
 From NLLaw Require Import Specificatie516 Specificatie516Wijziging.
 From NLLaw Require Import TariefKolomIII TariefKolomIIIWijziging.
-From NLLaw Require Import ArbeidskortingVenster.
+From NLLaw Require Import ArbeidskortingVenster ArbeidskortingWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -257,3 +257,21 @@ Print Assumptions net_in_venster.
 Print Assumptions huidig_net_daling_in_venster.
 Print Assumptions net_niet_monotoon_in_venster.
 Print Assumptions venster_in_vijf_van_dertien_jaren.
+
+(** Cycle 4 Green: art. 10.7 lid 8, percentage of onderdeel a rounded up. *)
+Print Assumptions opgerond_naar_boven_bereikt.
+Print Assumptions opgerond_naar_boven_minimaal.
+Print Assumptions ak_a_nieuw_is_8325.
+Print Assumptions ak_a_nieuw_maximaal_voor_drempel.
+Print Assumptions ak_a_nieuw_maximaal_vanaf_drempel.
+Print Assumptions qex_fenna_betaalt_niet_minder.
+Print Assumptions net_nieuw_venster_niet_dalend.
+Print Assumptions ak_nieuw_gelijk_vanaf_41_cent.
+Print Assumptions net_nieuw_gelijk_vanaf_41_cent.
+Print Assumptions ak_nieuw_hoogstens_11_97_cent_meer.
+Print Assumptions net_nieuw_hoogstens_11_97_cent_minder.
+Print Assumptions monotoon_uit_stappen.
+Print Assumptions net_nieuw_stap_tot_b1.
+Print Assumptions net_nieuw_monotoon_tot_b1.
+Print Assumptions geen_venster_in_enig_jaar_2014_2026.
+Print Assumptions geen_venster_algemeen.

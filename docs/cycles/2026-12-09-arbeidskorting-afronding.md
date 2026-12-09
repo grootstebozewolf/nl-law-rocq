@@ -140,6 +140,88 @@ figures are **proved in Rocq**. The quotes, the printed per-year figures, the
 history of lid 8 and the attribution to Stb. 2002, 615, Stb. 2003, 526 and
 Stcrt. 2025, 40487 are **reading**.
 
+## Green: proposed amendment
+
+### Suggested wetswijziging
+
+> **Artikel I.** Artikel 10.7, achtste lid, van de Wet inkomstenbelasting
+> 2001 wordt als volgt gewijzigd: de zin "De volgens het tweede, derde en
+> vijfde lid berekende percentages worden rekenkundig afgerond op drie
+> decimalen." wordt vervangen door: "De volgens het derde en vijfde lid
+> berekende percentages worden rekenkundig afgerond op drie decimalen. Het
+> volgens het tweede lid berekende percentage wordt naar boven afgerond op
+> drie decimalen."
+>
+> **Artikel II.** Deze wet treedt in werking met ingang van 1 januari van het
+> kalenderjaar dat volgt op de dag van uitgifte van het Staatsblad waarin zij
+> wordt geplaatst. (Het percentage van onderdeel a wordt bij het begin van
+> elk kalenderjaar bij ministeriële regeling vervangen, art. 10.7 lid 1; de
+> figuren van een lopend jaar blijven dus zoals vastgesteld.)
+
+Effect: with the 2026 figures the percentage of art. 8.11 lid 2 onderdeel a
+becomes 8,325% (996 / 11.965 = 8,32428%, rounded up). The maximum of
+onderdeel a is then reached at € 11.963,97, before onderdeel b starts, so the
+two never run together. Wet LB 1964 art. 22a follows through art. 22d
+without its own amendment (reading). The percentages of onderdelen b and c
+(lid 3 and lid 5) stay arithmetically rounded.
+
+Alternatives considered, not proposed: (1) set the threshold of onderdeel b
+at the point where a reaches its maximum (€ 11.965,40): it moves a figure that
+lid 4 derives from the minimum wage; (2) express the maximum as "het bedrag
+waarbij onderdeel a zijn maximum bereikt": circular in the way cycle 1
+describes; (3) round to 4 decimals: shrinks the gap, does not remove it.
+
+### What is proved (`theories/ArbeidskortingWijziging.v`, all **proved in Rocq**)
+
+* General: `opgerond_naar_boven_bereikt` and `opgerond_naar_boven_minimaal`
+  (rounded-up quotient reaches the maximum at the threshold, and is the least
+  whole number that does); `geen_venster_algemeen` for any maximum and threshold.
+* 2026: `ak_a_nieuw_is_8325`; `ak_a_nieuw_maximaal_voor_drempel` (from
+  € 11.963,97) and `..._vanaf_drempel`.
+* QEX resolved: `qex_fenna_betaalt_niet_minder`,
+  `net_nieuw_venster_niet_dalend` (for all 0 to 40 cent above € 11.965).
+* Never more income, less net tax, from 0 up to the first boundary of art.
+  2.10 (€ 38.883): `net_nieuw_monotoon_tot_b1`. (Under the current text this
+  is false: `net_niet_monotoon_in_venster`. Beyond € 38.883 the separate
+  column III defect of cycle 3 applies, not touched here.)
+* Existing behaviour kept: from € 11.965,41 the amended credit and net amount
+  **equal** the current ones (`ak_nieuw_gelijk_vanaf_41_cent`,
+  `net_nieuw_gelijk_vanaf_41_cent`); below, the credit is never lower and at
+  most 11,97 cent higher, the net amount at most 11,97 cent lower
+  (`ak_nieuw_hoogstens_11_97_cent_meer`, `net_nieuw_hoogstens_11_97_cent_minder`).
+  So the fix changes the tax of nobody above € 11.965,40 and of the lowest
+  incomes by at most 11,97 cent (8,325% instead of 8,324%).
+* Other years: with the printed figures 2014-2026 the amended rounding leaves
+  no gap in any year (`geen_venster_in_enig_jaar_2014_2026`); the figures
+  are reading, the verdict computed.
+
+Not proved: the same for Wet LB 1964 art. 22a (reading); the interaction with
+the second sentence of art. 8.11 lid 2 (floor); that lid 3/5 roundings cannot
+create a similar gap in other years (for 2026, the existing
+`Marginal.step_bounds` covers all steps except the known exceptions).
+
+### Lint against the BWB XML
+
+`make lint`, targets in `docs/cycles/lint.tsv` (cycle 2026-12-09), run on
+BWBR0011353 2026-01-01_1 and on 2026-02-21_0 (latest consolidation), and
+BWBR0002471 2026-10-08_0:
+
+| Target | Exists | Anchor | Result |
+|---|---|---|---|
+| IB art. 10.7 lid 8 | yes (lid 8 is the last lid) | "De volgens het tweede, derde en vijfde lid berekende percentages worden rekenkundig afgerond op drie decimalen." verbatim, once | pass |
+| IB art. 10.7 lid 2 | yes | "Het percentage in artikel 8.11, tweede lid, eerste volzin, onderdeel a, wordt berekend" verbatim, once | pass |
+| IB art. 8.11 lid 2 | yes | "8,324% van het arbeidsinkomen met een maximum van € 996" verbatim, once | pass |
+| LB art. 22d | yes, no leden | "krachtens de artikelen 10.1, 10.6b en 10.7 van de Wet inkomstenbelasting 2001" verbatim, once | pass |
+
+Cross-references in the amendment: "tweede, derde en vijfde lid" of art.
+10.7 all exist (lid 2, 3, 5), and the new sentence points at the tweede lid,
+the one that computes the percentage of onderdeel a (checked in the text of lid 2).
+Nothing is inserted as a new article, lid or onderdeel, so nothing can clash
+with an existing number. No other provision of the Wet IB 2001 or the Wet LB
+1964 cites art. 10.7 lid 8 (art. 10.1 lid 1 lists 10.7 only as a figure; art.
+10.7a is "Vervallen"); art. 22d Wet LB 1964 cites art. 10.7 as a whole.
+Lint result: **pass**.
+
 ## Not checked
 
 Parliamentary history (the explanatory memoranda to Stb. 2002, 615 and
