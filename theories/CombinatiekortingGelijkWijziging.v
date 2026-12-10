@@ -19,21 +19,27 @@ From NLLaw Require Import Params2026 CombinatiekortingGelijk.
 Open Scope Z_scope.
 
 (** Onderdeel c, amended: no partner, or an arbeidsinkomen not higher than
-    the partner's. *)
+    the partner's: the instance [Z.le] of [onderdeel_c_met]. *)
 Definition onderdeel_c_nieuw (b : Belastingplichtige) : Prop :=
-  match partner b with
-  | GeenPartner => True
-  | MetPartner pa _ => arbeidsinkomen b <= pa
-  end.
+  onderdeel_c_met Z.le b.
 
 Definition geldt_nieuw (kind : Prop) (b : Belastingplichtige) : Prop :=
-  onderdeel_a b /\ kind /\ onderdeel_c_nieuw b /\ lid3 b.
+  geldt_met Z.le kind b.
+
+(** Widening the comparison of onderdeel c only widens the entitlement
+    (general: any two comparisons). *)
+Lemma geldt_met_mono : forall (v1 v2 : Z -> Z -> Prop) kind b,
+  (forall x y, v1 x y -> v2 x y) -> geldt_met v1 kind b -> geldt_met v2 kind b.
+Proof.
+  intros v1 v2 kind b H [A [K [C L]]]. repeat split; auto.
+  unfold onderdeel_c_met in *. destruct (partner b); [exact I|apply H; exact C].
+Qed.
 
 (** ** The QEX case is resolved: of Anna and Bram (equal arbeidsinkomen,
     Anna the older) exactly Anna has the credit. *)
 Theorem nieuw_anna : forall kind, kind -> geldt_nieuw kind anna.
 Proof.
-  intros kind Hk. unfold geldt_nieuw, onderdeel_a, onderdeel_c_nieuw, lid3,
+  intros kind Hk. unfold geldt_nieuw, geldt_met, onderdeel_a, onderdeel_c_nieuw, onderdeel_c_met, lid3,
     anna, drempel_iack, euro; simpl.
   repeat split; try assumption; lia.
 Qed.
@@ -60,8 +66,8 @@ Theorem behoud_zonder_gelijk_inkomen : forall kind b,
    end) ->
   (geldt_nieuw kind b <-> geldt_huidig kind b).
 Proof.
-  intros kind b H. unfold geldt_nieuw, geldt_huidig, onderdeel_c_nieuw,
-    onderdeel_c.
+  intros kind b H. unfold geldt_nieuw, geldt_huidig, geldt_met,
+    onderdeel_c_nieuw, onderdeel_c, onderdeel_c_met.
   destruct (partner b) as [|pa gp]; [tauto|]. split; intros [A [K [C L]]];
     repeat split; auto; lia.
 Qed.
@@ -70,9 +76,7 @@ Qed.
 Theorem nieuw_verruimt : forall kind b,
   geldt_huidig kind b -> geldt_nieuw kind b.
 Proof.
-  intros kind b [A [K [C L]]]. repeat split; auto.
-  unfold onderdeel_c, onderdeel_c_nieuw in *.
-  destruct (partner b); [exact I|lia].
+  intros kind b H. eapply geldt_met_mono; [|exact H]. intros x y; apply Z.lt_le_incl.
 Qed.
 
 (** And the entitlements it adds are exactly those of a belastingplichtige
@@ -83,13 +87,13 @@ Theorem nieuw_alleen_gelijk_inkomen_erbij : forall kind b,
              geboortedag b <= gp.
 Proof.
   intros kind b [A [K [C L]]] N.
-  unfold onderdeel_c_nieuw in C. unfold lid3 in L.
+  unfold onderdeel_c_nieuw, onderdeel_c_met in C. unfold lid3 in L.
   destruct (partner b) as [|pa gp] eqn:Hp.
-  - exfalso. apply N. unfold geldt_huidig, onderdeel_c, lid3.
+  - exfalso. apply N. unfold geldt_huidig, geldt_met, onderdeel_c, onderdeel_c_met, lid3.
     rewrite Hp. auto.
   - assert (E : arbeidsinkomen b = pa).
     { destruct (Z.eq_dec (arbeidsinkomen b) pa) as [E|Ne]; [exact E|].
-      exfalso. apply N. unfold geldt_huidig, onderdeel_c, lid3.
+      exfalso. apply N. unfold geldt_huidig, geldt_met, onderdeel_c, onderdeel_c_met, lid3.
       rewrite Hp. repeat split; auto. lia. }
     exists gp. split; [rewrite E; reflexivity|]. apply L. exact E.
 Qed.
@@ -113,8 +117,8 @@ Proof.
   { unfold lid3; rewrite Hx. split; intro H; [apply H; exact He|intro; exact H]. }
   assert (Ly : lid3 y <-> geboortedag y <= geboortedag x).
   { unfold lid3; rewrite Hy. split; intro H; [apply H; lia|intro; exact H]. }
-  assert (Cx : onderdeel_c_nieuw x) by (unfold onderdeel_c_nieuw; rewrite Hx; lia).
-  assert (Cy : onderdeel_c_nieuw y) by (unfold onderdeel_c_nieuw; rewrite Hy; lia).
+  assert (Cx : onderdeel_c_nieuw x) by (unfold onderdeel_c_nieuw, onderdeel_c_met; rewrite Hx; lia).
+  assert (Cy : onderdeel_c_nieuw y) by (unfold onderdeel_c_nieuw, onderdeel_c_met; rewrite Hy; lia).
   destruct (Z_lt_ge_dec (geboortedag x) (geboortedag y)) as [Lt|Ge].
   - left. split.
     + repeat split; auto. apply Lx. lia.
@@ -135,9 +139,9 @@ Proof.
   intros kind x y [Hx Hy] He Hg Ha K.
   assert (Ha' : onderdeel_a y) by (unfold onderdeel_a in *; lia).
   split; repeat split; auto.
-  - unfold onderdeel_c_nieuw; rewrite Hx; lia.
+  - unfold onderdeel_c_nieuw, onderdeel_c_met; rewrite Hx; lia.
   - unfold lid3; rewrite Hx; intro; lia.
-  - unfold onderdeel_c_nieuw; rewrite Hy; lia.
+  - unfold onderdeel_c_nieuw, onderdeel_c_met; rewrite Hy; lia.
   - unfold lid3; rewrite Hy; intro; lia.
 Qed.
 
@@ -149,5 +153,5 @@ Theorem hoger_inkomen_geen_korting : forall kind b pa gp,
   ~ geldt_nieuw kind b.
 Proof.
   intros kind b pa gp Hp Hlt [_ [_ [C _]]].
-  unfold onderdeel_c_nieuw in C. rewrite Hp in C. lia.
+  unfold onderdeel_c_nieuw, onderdeel_c_met in C. rewrite Hp in C. lia.
 Qed.

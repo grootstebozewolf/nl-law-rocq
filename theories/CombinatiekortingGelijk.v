@@ -64,13 +64,19 @@ Definition drempel_iack : Z := euro 6239.
 Definition onderdeel_a (b : Belastingplichtige) : Prop :=
   drempel_iack < arbeidsinkomen b.
 
-(** Lid 1 onderdeel c, as printed: no partner, or a LOWER arbeidsinkomen than
-    the partner. *)
-Definition onderdeel_c (b : Belastingplichtige) : Prop :=
+(** Lid 1 onderdeel c with the comparison of the two arbeidsinkomens as a
+    parameter: no partner, or [vgl] (own arbeidsinkomen) (partner's).  The
+    statute prints a LOWER arbeidsinkomen ([Z.lt]); the amended rule of
+    [CombinatiekortingGelijkWijziging] is the instance [Z.le]. *)
+Definition onderdeel_c_met (vgl : Z -> Z -> Prop) (b : Belastingplichtige) : Prop :=
   match partner b with
   | GeenPartner => True
-  | MetPartner pa _ => arbeidsinkomen b < pa
+  | MetPartner pa _ => vgl (arbeidsinkomen b) pa
   end.
+
+(** Onderdeel c as printed: a LOWER arbeidsinkomen than the partner. *)
+Definition onderdeel_c (b : Belastingplichtige) : Prop :=
+  onderdeel_c_met Z.lt b.
 
 (** Lid 3: if the arbeidsinkomens are equal, the credit applies only for the
     oldest (not younger than the partner). *)
@@ -80,10 +86,16 @@ Definition lid3 (b : Belastingplichtige) : Prop :=
   | MetPartner pa gp => arbeidsinkomen b = pa -> geboortedag b <= gp
   end.
 
-(** Art. 8.14a lid 1 with lid 3, as written.  [kind] = onderdeel b and the
-    other provisions of the article, taken as given. *)
+(** Art. 8.14a lid 1 with lid 3 and onderdeel c's comparison as a parameter.
+    [kind] = onderdeel b and the other provisions of the article, taken as
+    given. *)
+Definition geldt_met (vgl : Z -> Z -> Prop) (kind : Prop)
+  (b : Belastingplichtige) : Prop :=
+  onderdeel_a b /\ kind /\ onderdeel_c_met vgl b /\ lid3 b.
+
+(** Art. 8.14a lid 1 with lid 3, as written. *)
 Definition geldt_huidig (kind : Prop) (b : Belastingplichtige) : Prop :=
-  onderdeel_a b /\ kind /\ onderdeel_c b /\ lid3 b.
+  geldt_met Z.lt kind b.
 
 (** Lid 2: the amount, in scaled units (rate per [S]). *)
 Definition iack_bedrag (w : Z) : Z :=
@@ -95,7 +107,7 @@ Definition iack_bedrag (w : Z) : Z :=
 Theorem lid3_is_vacuous : forall kind b,
   geldt_huidig kind b <-> (onderdeel_a b /\ kind /\ onderdeel_c b).
 Proof.
-  intros kind b. unfold geldt_huidig, lid3, onderdeel_c.
+  intros kind b. unfold geldt_huidig, geldt_met, lid3, onderdeel_c, onderdeel_c_met.
   destruct (partner b) as [|pa gp]; intuition lia.
 Qed.
 
@@ -106,7 +118,7 @@ Theorem gelijk_inkomen_geen_korting : forall kind b pa gp,
   ~ geldt_huidig kind b.
 Proof.
   intros kind b pa gp Hp He [_ [_ [Hc _]]].
-  unfold onderdeel_c in Hc. rewrite Hp in Hc. lia.
+  unfold onderdeel_c, onderdeel_c_met in Hc. rewrite Hp in Hc. lia.
 Qed.
 
 (** ** The couple.  Anna (born earlier, day 100) and Bram (day 300) both
@@ -139,7 +151,7 @@ Definition anna_een_cent_minder : Belastingplichtige :=
 Theorem qex_een_cent_verschil : forall kind,
   kind -> geldt_huidig kind anna_een_cent_minder.
 Proof.
-  intros kind Hk. unfold geldt_huidig, onderdeel_a, onderdeel_c, lid3,
+  intros kind Hk. unfold geldt_huidig, geldt_met, onderdeel_a, onderdeel_c_met, lid3,
     anna_een_cent_minder, drempel_iack, euro; simpl.
   repeat split; try assumption; try lia.
 Qed.
