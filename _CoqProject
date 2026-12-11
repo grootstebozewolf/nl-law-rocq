@@ -30,4 +30,5 @@ theories/ArbeidskortingVenster.v
 theories/ArbeidskortingWijziging.v
 theories/CombinatiekortingGelijk.v
 theories/CombinatiekortingGelijkWijziging.v
+theories/JonggehandicaptenOuderenkorting.v
 theories/Assumptions.v
