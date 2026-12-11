@@ -302,3 +302,4 @@ Print Assumptions nieuw_nooit_minder.
 Print Assumptions verschil_alleen_waar_ouderenkorting_lager.
 Print Assumptions nieuw_hoogstens_het_grootste.
 Print Assumptions nieuw_antitoon.
+Print Assumptions totaal_met_mono.

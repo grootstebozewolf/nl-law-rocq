@@ -81,9 +81,21 @@ Definition ouderen_toegekend (p : Persoon) : Z :=
 Definition jongg_toegekend_huidig (p : Persoon) : Z :=
   if jongg_geldt_huidig p then jongg_bedrag else 0.
 
+(** Both credits together, for any rule [j] for the jonggehandicaptenkorting
+    (the current text and the amended rule of
+    [JonggehandicaptenOuderenkortingWijziging] are instances). *)
+Definition totaal_met (j : Persoon -> Z) (p : Persoon) : Z :=
+  ouderen_toegekend p + j p.
+
 (** Both credits together, current text. *)
 Definition totaal_huidig (p : Persoon) : Z :=
-  ouderen_toegekend p + jongg_toegekend_huidig p.
+  totaal_met jongg_toegekend_huidig p.
+
+(** A rule that gives at least as much jonggehandicaptenkorting everywhere
+    gives at least as much credit together. *)
+Lemma totaal_met_mono : forall (j1 j2 : Persoon -> Z) p,
+  j1 p <= j2 p -> totaal_met j1 p <= totaal_met j2 p.
+Proof. intros j1 j2 p H. unfold totaal_met. lia. Qed.
 
 (** ** The QEX: Wanda, verzamelinkomen € 60.000, reaches the AOW age in the
     year in which she still had a Wajong right. *)
@@ -153,7 +165,7 @@ Theorem huidig_minder_dan_jongg_alleen : forall p,
   euro 53628 + 67 <= verzamelinkomen p ->
   totaal_huidig p < jongg_bedrag.
 Proof.
-  intros p Ha Hw Hv. unfold totaal_huidig, ouderen_toegekend, jongg_toegekend_huidig,
+  intros p Ha Hw Hv. unfold totaal_huidig, totaal_met, ouderen_toegekend, jongg_toegekend_huidig,
     jongg_geldt_huidig, ouderen_geldt. rewrite Ha, Hw. simpl.
   pose proof (ouderen_minder_dan_jongg_vanaf _ Hv). lia.
 Qed.
@@ -164,7 +176,7 @@ Theorem huidig_nihil_vanaf : forall p,
   aow_leeftijd p = true -> wajong_recht p = true ->
   euro 59782 <= verzamelinkomen p -> totaal_huidig p = 0.
 Proof.
-  intros p Ha Hw Hv. unfold totaal_huidig, ouderen_toegekend, jongg_toegekend_huidig,
+  intros p Ha Hw Hv. unfold totaal_huidig, totaal_met, ouderen_toegekend, jongg_toegekend_huidig,
     jongg_geldt_huidig, ouderen_geldt. rewrite Ha, Hw. simpl.
   rewrite (ouderen_nihil_vanaf _ Hv). reflexivity.
 Qed.

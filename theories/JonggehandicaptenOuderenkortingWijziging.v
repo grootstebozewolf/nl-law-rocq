@@ -36,7 +36,7 @@ Definition jongg_toegekend_nieuw (p : Persoon) : Z :=
   if jongg_geldt_nieuw p then jongg_bedrag_nieuw p else 0.
 
 Definition totaal_nieuw (p : Persoon) : Z :=
-  ouderen_toegekend p + jongg_toegekend_nieuw p.
+  totaal_met jongg_toegekend_nieuw p.
 
 (** ** The QEX case is resolved: Wanda keeps the € 923. *)
 Theorem nieuw_wanda : totaal_nieuw wanda = jongg_bedrag.
@@ -53,7 +53,7 @@ Theorem nieuw_is_het_grootste : forall p,
   aow_leeftijd p = true -> wajong_recht p = true ->
   totaal_nieuw p = Z.max (ouderenkorting_bedrag (verzamelinkomen p)) jongg_bedrag.
 Proof.
-  intros p Ha Hw. unfold totaal_nieuw, ouderen_toegekend, jongg_toegekend_nieuw,
+  intros p Ha Hw. unfold totaal_nieuw, totaal_met, ouderen_toegekend, jongg_toegekend_nieuw,
     jongg_geldt_nieuw, jongg_bedrag_nieuw, ouderen_geldt. rewrite Ha, Hw. cbn [andb negb]; cbv iota beta.
   lia.
 Qed.
@@ -64,7 +64,7 @@ Qed.
 Theorem behoud_zonder_aow_leeftijd : forall p,
   aow_leeftijd p = false -> totaal_nieuw p = totaal_huidig p.
 Proof.
-  intros p Ha. unfold totaal_nieuw, totaal_huidig, ouderen_toegekend,
+  intros p Ha. unfold totaal_nieuw, totaal_huidig, totaal_met, ouderen_toegekend,
     jongg_toegekend_nieuw, jongg_toegekend_huidig, jongg_geldt_nieuw,
     jongg_geldt_huidig, jongg_bedrag_nieuw, ouderen_geldt. rewrite Ha. cbn [andb negb]; cbv iota beta.
   destruct (wajong_recht p); reflexivity.
@@ -74,7 +74,7 @@ Qed.
 Theorem behoud_zonder_wajong_recht : forall p,
   wajong_recht p = false -> totaal_nieuw p = totaal_huidig p.
 Proof.
-  intros p Hw. unfold totaal_nieuw, totaal_huidig, jongg_toegekend_nieuw,
+  intros p Hw. unfold totaal_nieuw, totaal_huidig, totaal_met, jongg_toegekend_nieuw,
     jongg_toegekend_huidig, jongg_geldt_nieuw, jongg_geldt_huidig. rewrite Hw.
   cbn [andb negb]; cbv iota beta. destruct (ouderen_geldt p); reflexivity.
 Qed.
@@ -89,7 +89,7 @@ Proof.
   intros p H. destruct (aow_leeftijd p) eqn:Ha.
   - destruct (wajong_recht p) eqn:Hw.
     + rewrite nieuw_is_het_grootste by assumption.
-      unfold totaal_huidig, ouderen_toegekend, jongg_toegekend_huidig,
+      unfold totaal_huidig, totaal_met, ouderen_toegekend, jongg_toegekend_huidig,
         jongg_geldt_huidig, ouderen_geldt. rewrite Ha, Hw. cbn [andb negb]; cbv iota beta. lia.
     + apply behoud_zonder_wajong_recht; assumption.
   - apply behoud_zonder_aow_leeftijd; assumption.
@@ -105,8 +105,8 @@ Qed.
 (** The amendment never gives less ... *)
 Theorem nieuw_nooit_minder : forall p, totaal_huidig p <= totaal_nieuw p.
 Proof.
-  intros p. unfold totaal_nieuw, totaal_huidig, jongg_toegekend_nieuw,
-    jongg_toegekend_huidig, jongg_geldt_nieuw, jongg_geldt_huidig,
+  intros p. apply totaal_met_mono. unfold jongg_toegekend_huidig,
+    jongg_toegekend_nieuw, jongg_geldt_huidig, jongg_geldt_nieuw,
     jongg_bedrag_nieuw, ouderen_geldt.
   destruct (aow_leeftijd p); destruct (wajong_recht p); cbn [andb negb]; cbv iota beta; lia.
 Qed.
@@ -132,7 +132,7 @@ Theorem nieuw_hoogstens_het_grootste : forall p,
   totaal_nieuw p <= Z.max (ouderenkorting_bedrag (verzamelinkomen p)) jongg_bedrag.
 Proof.
   intros p. assert (0 <= jongg_bedrag) by (vm_compute; discriminate).
-  unfold totaal_nieuw, ouderen_toegekend, jongg_toegekend_nieuw,
+  unfold totaal_nieuw, totaal_met, ouderen_toegekend, jongg_toegekend_nieuw,
     jongg_geldt_nieuw, jongg_bedrag_nieuw, ouderen_geldt.
   destruct (aow_leeftijd p); destruct (wajong_recht p); cbn [andb negb]; cbv iota beta; lia.
 Qed.
@@ -144,7 +144,7 @@ Theorem nieuw_antitoon : forall p v1 v2,
   totaal_nieuw {| aow_leeftijd := aow_leeftijd p; wajong_recht := wajong_recht p; verzamelinkomen := v2 |}
   <= totaal_nieuw {| aow_leeftijd := aow_leeftijd p; wajong_recht := wajong_recht p; verzamelinkomen := v1 |}.
 Proof.
-  intros p v1 v2 H. unfold totaal_nieuw, ouderen_toegekend, jongg_toegekend_nieuw,
+  intros p v1 v2 H. unfold totaal_nieuw, totaal_met, ouderen_toegekend, jongg_toegekend_nieuw,
     jongg_geldt_nieuw, jongg_bedrag_nieuw, ouderen_geldt, ouderenkorting_bedrag,
     ouderen_max, ouderen_thr, ouderen_rate; cbn [aow_leeftijd wajong_recht verzamelinkomen].
   destruct (aow_leeftijd p); destruct (wajong_recht p); cbn [andb negb]; cbv iota beta; lia.
