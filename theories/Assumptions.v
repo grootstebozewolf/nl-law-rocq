@@ -6,7 +6,7 @@ From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend Ei
 From NLLaw Require Import Specificatie516 Specificatie516Wijziging.
 From NLLaw Require Import TariefKolomIII TariefKolomIIIWijziging.
 From NLLaw Require Import ArbeidskortingVenster ArbeidskortingWijziging.
-From NLLaw Require Import JonggehandicaptenOuderenkorting.
+From NLLaw Require Import JonggehandicaptenOuderenkorting JonggehandicaptenOuderenkortingWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -289,3 +289,16 @@ Print Assumptions ouderen_nihil_vanaf.
 Print Assumptions ouderen_positief_tot.
 Print Assumptions huidig_minder_dan_jongg_alleen.
 Print Assumptions huidig_nihil_vanaf.
+
+(** Cycle 6 Green: art. 8.16a, jonggehandicaptenkorting reduced by the ouderenkorting. *)
+Print Assumptions nieuw_wanda.
+Print Assumptions nieuw_wanda_niet_slechter_dan_vorig_jaar.
+Print Assumptions nieuw_is_het_grootste.
+Print Assumptions behoud_zonder_aow_leeftijd.
+Print Assumptions behoud_zonder_wajong_recht.
+Print Assumptions behoud_zolang_ouderenkorting_ten_minste.
+Print Assumptions behoud_tot_53628_66.
+Print Assumptions nieuw_nooit_minder.
+Print Assumptions verschil_alleen_waar_ouderenkorting_lager.
+Print Assumptions nieuw_hoogstens_het_grootste.
+Print Assumptions nieuw_antitoon.
