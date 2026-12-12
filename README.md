@@ -555,6 +555,7 @@ Each cycle is one PR with three commits and a write-up in
 | 2026-12-09 | Art. 8.11 lid 2 onderdelen a and b with art. 10.7 lid 2 and lid 8 Wet IB 2001 (and, via art. 22d, art. 22a Wet LB 1964): the percentage of onderdeel a is derived so that its € 996 maximum is reached exactly at the € 11.965 where onderdeel b starts (996 / 11.965 = 8,32428%) but then rounded arithmetically to 8,324%, so for 40 cent above € 11.965 the credit outgrows the levy and one cent more income gives less net tax (€ 11.965,21 owes less than € 11.965,20); the same happens in 2017 (2,5 euro), 2020, 2022, 2025. Proposed: art. 10.7 lid 8 rounds the lid 2 percentage up (8,325% in 2026); equal to current law from € 11.965,41, at most 11,97 cent difference below, net amount monotone up to € 38.883; linted against the BWB XML | `ArbeidskortingVenster.v`, `ArbeidskortingWijziging.v`, `Kortingen.v` (parametrised `ak_met`) |
 | 2026-12-10 | Art. 8.14a lid 1 onderdeel c with lid 3 Wet IB 2001: onderdeel c needs a strictly lower arbeidsinkomen than the partner, lid 3 gives the combinatiekorting "alleen voor de oudste" when the incomes are equal, but then neither partner passes onderdeel c, so lid 3 can never trigger and a couple with equal arbeidsinkomen gets nothing (€ 3.032 at € 40.000; one cent more for the partner gives it in full). Present since art. 8.14a was inserted (Stb. 2003, 526). Proposed: "een arbeidsinkomen heeft dat niet hoger is dan dat van zijn partner"; equal to current law except for equal incomes; same-age partners with equal income remain unresolved; linted against the BWB XML | `CombinatiekortingGelijk.v`, `CombinatiekortingGelijkWijziging.v` |
 | 2026-12-11 | Art. 8.16a lid 1 with art. 8.17 lid 1 and 2 Wet IB 2001: the jonggehandicaptenkorting does not apply "tenzij voor hem de ouderenkorting geldt"; the ouderenkorting "geldt" by age alone (lid 1) while its amount falls to nihil (lid 2). A Wajong beneficiary in the year of reaching the AOW age loses the € 923 for a smaller ouderenkorting from € 53.628,67 and for nothing from € 59.782 (€ 60.000: nihil, against € 923 the year before). Arose when Stb. 2011, 288 moved the income test from 8.17 lid 1 to lid 2 (in werking 2013-01-01). Proposed: delete the "tenzij" in lid 1, and let lid 2 reduce the jonggehandicaptenkorting by the ouderenkorting, not below nihil (the larger of the two; equal to current law up to € 53.628,66); the loonheffing (Wet LB 22aa, 22b) is unaddressed; linted against the BWB XML | `JonggehandicaptenOuderenkorting.v`, `JonggehandicaptenOuderenkortingWijziging.v` |
+| 2026-12-12 | Art. 1.2 lid 5 with lid 1 Wet IB 2001: unmarried partners stay partners after admission to a care home only after "de in dat onderdeel bedoelde inschrijving" ends, but the inschrijving at the same address is in the aanhef of lid 1 and no onderdeel mentions the partners' inschrijving (onderdeel e: a child's): as written the extension never applies. Added by Stb. 2010, 873 (in werking 2011-01-01). Proposed: "in dat onderdeel" becomes "in dat lid" (two words); linted against the BWB XML | `PartnerOpname.v`, `PartnerOpnameWijziging.v` |
 
 ## Reproduction
 
@@ -578,12 +579,12 @@ its index. Then it checks two lists and fails on any
 `Axioms:` output or if the number of `Closed under the global context` lines
 differs from the number of `Print Assumptions` lines (no fixed threshold):
 
-1. the headline list `theories/Assumptions.v` (271 theorems, 22 of them from
-   cycle 3, 28 from cycle 4, 22 from cycle 6);
+1. the headline list `theories/Assumptions.v` (290 theorems, 22 of them from
+   cycle 3, 28 from cycle 4, 22 from cycle 6, 18 from cycle 7);
 2. every `Theorem`, `Lemma` and `Example` in the project, collected
-   automatically (currently 536; the
+   automatically (currently 556; the
    possession slice has 164 of them, the ownership slice 116, cycles 1 and 2
-   18 each, cycle 3 36 including `Tarief.v`, cycle 4 28, cycle 6 22, the `Beslis` helper 3).
+   18 each, cycle 3 36 including `Tarief.v`, cycle 4 28, cycle 6 22, cycle 7 20, the `Beslis` helper 3).
 
 A clean build takes about 25 s. CI (`.github/workflows/build.yml`) runs the
 same steps in the `rocq/rocq-prover:9.2` container.
@@ -595,7 +596,7 @@ Wet inkomstenbelasting 2001 (BWBR0011353, version 2026-01-01_1) and the Wet
 financiering sociale verzekeringen (BWBR0017745, version 2026-01-01_0), of
 Burgerlijk Wetboek Boek 3 and Boek 5 (see the slices), of the Wet op de
 loonbelasting 1964 (BWBR0002471, version 2026-10-08_0; used only for the
-cycle-3 and cycle-4 amendment lints and the cycle-6 quotes of art. 22aa and 22b), and of the Auteurswet
+cycle-3 and cycle-4 amendment lints and the cycle-6 quotes of art. 22aa and 22b), of the cycle-7 extract `IB2001_art1.2_lid5_partner_2011-2026.txt` (art. 1.2 lid 1 and 5, 2011 and 2026, with the Staatsblad 2010, 873 text), and of the Auteurswet
 (BWBR0001886, version 2026-01-01_0; used only to check the article numbers and
 quotes in the cycle-2 write-up, no Auteurswet article is modelled), from
 the Dutch government's public repository

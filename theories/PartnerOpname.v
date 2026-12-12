@@ -107,16 +107,22 @@ Record Geval : Type := {
   kennisgeving : bool;  (* second sentence: one of them notified the inspecteur *)
 }.
 
-(** Lid 5, first and second sentence, as written: they remain partners after
-    the end of the inschrijving "bedoeld in dat onderdeel" if lid 1 has such
-    an onderdeel (the inschrijving must be one that some onderdeel
-    mentions), and the facts of the case fit.  [wie] says which
-    inschrijvingen count as "bedoeld". *)
-Definition lid5_letterlijk (wie : Ingeschrevene -> bool) (l : Lid1) (g : Geval) : bool :=
-  negb (match referenten wie l with [] => true | _ => false end)
+(** The conditions of lid 5, first and second sentence, once the referent of
+    the inschrijving is known: the list [refs] of parts of lid 1 that the
+    reference "de in ... bedoelde inschrijving" points at must be non-empty,
+    and the facts of the case fit.  The current text and the amended text
+    differ only in how [refs] is found ([lid5_letterlijk] here,
+    [PartnerOpnameWijziging.lid5_nieuw]). *)
+Definition lid5_met (refs : list Deel) (g : Geval) : bool :=
+  negb (match refs with [] => true | _ => false end)
   && opname_in_huis g && medisch_of_ouderdom g
   && inschrijving_beeindigd_door_opname g
   && negb (derde_partner g) && negb (kennisgeving g).
+
+(** Lid 5 as written: the referents are the ONDERDELEN of lid 1 that mention
+    an inschrijving ([wie] says which inschrijvingen count as "bedoeld"). *)
+Definition lid5_letterlijk (wie : Ingeschrevene -> bool) (l : Lid1) (g : Geval) : bool :=
+  lid5_met (referenten wie l) g.
 
 (** Partner after the inschrijving at the same woonadres has ended: by art.
     5a AWR, or by lid 5. *)

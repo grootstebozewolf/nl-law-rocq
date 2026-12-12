@@ -34,10 +34,7 @@ Definition referenten_lid (wie : Ingeschrevene -> bool) (l : Lid1) : list Deel :
 
 (** Lid 5, first and second sentence, with the amended reference. *)
 Definition lid5_nieuw (wie : Ingeschrevene -> bool) (l : Lid1) (g : Geval) : bool :=
-  negb (match referenten_lid wie l with [] => true | _ => false end)
-  && opname_in_huis g && medisch_of_ouderdom g
-  && inschrijving_beeindigd_door_opname g
-  && negb (derde_partner g) && negb (kennisgeving g).
+  lid5_met (referenten_lid wie l) g.
 
 Definition partner_na_einde_inschrijving_nieuw
     (wie : Ingeschrevene -> bool) (l : Lid1) (g : Geval) : bool :=
@@ -83,7 +80,7 @@ Proof.
   unfold partner_na_einde_inschrijving_nieuw, partner_na_einde_inschrijving.
   rewrite lid5_nooit_2026.
   assert (lid5_nieuw is_partner lid1_2026 g = false) as ->.
-  { unfold lid5_nieuw. simpl.
+  { unfold lid5_nieuw, lid5_met. simpl.
     destruct H as [H|[H|[H|[H|H]]]]; rewrite ?H; simpl; rewrite ?andb_false_r; reflexivity. }
   reflexivity.
 Qed.
@@ -120,7 +117,7 @@ Proof.
   unfold partner_na_einde_inschrijving_nieuw.
   apply orb_true_iff in H. apply orb_true_iff.
   destruct H as [H|H]; [left; exact H|right].
-  unfold lid5_letterlijk in H. unfold lid5_nieuw.
+  unfold lid5_letterlijk, lid5_met in H. unfold lid5_nieuw, lid5_met.
   destruct (referenten wie l) as [|r rs] eqn:Er; [simpl in H; discriminate|].
   assert (Hn : referenten_lid wie l <> []).
   { apply referent_blijft. rewrite Er. discriminate. }
