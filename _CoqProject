@@ -32,4 +32,5 @@ theories/CombinatiekortingGelijk.v
 theories/CombinatiekortingGelijkWijziging.v
 theories/JonggehandicaptenOuderenkorting.v
 theories/JonggehandicaptenOuderenkortingWijziging.v
+theories/PartnerOpname.v
 theories/Assumptions.v
