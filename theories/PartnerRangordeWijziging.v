@@ -55,26 +55,24 @@ Definition eerste_onderdeel (s : Scenario) : list Kandidaat :=
 Definition oudsten (lft : Leeftijd) (l : list Kandidaat) : list Kandidaat :=
   filter (fun p => forallb (fun q => Nat.leb (lft q) (lft p)) l) l.
 
-(** Lid 3 amended: the same frame as [gekozen], other tie-break. *)
+(** The amended tie-break: the first onderdeel that holds for anyone, the
+    oldest among them, the aanwijzing among the equally old. *)
+Definition kies_nieuw (lft : Leeftijd) (aanw : Aanwijzing) (s : Scenario)
+  : list Kandidaat :=
+  match oudsten lft (eerste_onderdeel s) with
+  | [p] => [p]
+  | (_ :: _ :: _) as gelijk =>
+      match aanw with
+      | Some a => if in_dec Nat.eq_dec a gelijk then [a] else []
+      | None => []
+      end
+  | [] => []
+  end.
+
+(** Lid 3 amended: the frame of the Red file with the amended tie-break. *)
 Definition gekozen_nieuw (s : Scenario) (lft : Leeftijd) (aanw : Aanwijzing)
   : list Kandidaat :=
-  match totaal s with
-  | _ :: _ :: _ =>
-      match awr_partner s with
-      | Some q => [q]
-      | None =>
-          match oudsten lft (eerste_onderdeel s) with
-          | [p] => [p]
-          | (_ :: _ :: _) as gelijk =>
-              match aanw with
-              | Some a => if in_dec Nat.eq_dec a gelijk then [a] else []
-              | None => []
-              end
-          | [] => []
-          end
-      end
-  | l => l
-  end.
+  lid3_met (kies_nieuw lft aanw) s.
 
 Lemma length_if {X Y : Prop} (d : {X} + {Y}) (v : list Kandidaat) :
   length v <= 1 -> length (if d then v else []) <= 1.
@@ -85,9 +83,10 @@ Proof. intro H. destruct d; cbn [length]; lia. Qed.
 Theorem nieuw_hoogstens_een_partner : forall s lft aanw,
   length (gekozen_nieuw s lft aanw) <= 1.
 Proof.
-  intros s lft aanw. unfold gekozen_nieuw.
+  intros s lft aanw. unfold gekozen_nieuw, lid3_met.
   destruct (totaal s) as [|a [|b t]]; simpl; try lia.
   destruct (awr_partner s); cbv iota; cbn [length]; try lia.
+  unfold kies_nieuw.
   destruct (oudsten lft (eerste_onderdeel s)) as [|p [|p' r]]; cbv iota; cbn [length]; try lia.
   destruct aanw as [a'|]; cbv iota; cbn [length]; try lia.
   apply length_if; cbn [length]; lia.
@@ -97,7 +96,7 @@ Qed.
     onderdeel (c) is the partner, whatever the ages and the aanwijzing. *)
 Theorem nieuw_qex_geen_a : forall lft aanw,
   gekozen_nieuw geval_geen_a lft aanw = [1].
-Proof. intros lft aanw. unfold gekozen_nieuw. cbn. rewrite Nat.leb_refl. reflexivity. Qed.
+Proof. intros lft aanw. unfold gekozen_nieuw, lid3_met, kies_nieuw. cbn. rewrite Nat.leb_refl. reflexivity. Qed.
 
 (** QEX 2 resolved: two in onderdeel a: the older is the partner. *)
 Theorem nieuw_qex_twee_a_oudste :
@@ -120,18 +119,14 @@ Proof. reflexivity. Qed.
 Theorem nieuw_5a_gaat_voor : forall s lft aanw q,
   awr_partner s = Some q -> 2 <= length (totaal s) ->
   gekozen_nieuw s lft aanw = [q].
-Proof.
-  intros s lft aanw q H Hl. unfold gekozen_nieuw.
-  destruct (totaal s) as [|a [|b t]]; simpl in Hl; try lia.
-  rewrite H. reflexivity.
-Qed.
+Proof. intros s lft aanw q H Hl. exact (lid3_met_5a _ s q H Hl). Qed.
 
 (** Unchanged: with at most one candidate nothing differs. *)
 Theorem nieuw_gelijk_bij_hoogstens_een_kandidaat : forall s lft aanw,
   length (totaal s) <= 1 -> gekozen_nieuw s lft aanw = gekozen s.
 Proof.
   intros s lft aanw H. unfold gekozen_nieuw, gekozen.
-  destruct (totaal s) as [|a [|b t]]; simpl in H; try lia; reflexivity.
+  rewrite !lid3_met_hoogstens_een_kandidaat by exact H. reflexivity.
 Qed.
 
 (** Unchanged: wherever lid 3 as written designated exactly one person, the
@@ -139,7 +134,7 @@ Qed.
 Theorem nieuw_behoudt_enige_gekozene : forall s lft aanw p,
   gekozen s = [p] -> gekozen_nieuw s lft aanw = [p].
 Proof.
-  intros s lft aanw p H. unfold gekozen in H. unfold gekozen_nieuw.
+  intros s lft aanw p H. unfold gekozen, lid3_met in H. unfold gekozen_nieuw, lid3_met, kies_nieuw.
   destruct (totaal s) as [|a [|b t]]; try exact H.
   destruct (awr_partner s); [exact H|].
   assert (Hev' : eerste_onderdeel s = [p]).
@@ -151,7 +146,7 @@ Qed.
 Theorem nieuw_kiest_kandidaat : forall s lft aanw p,
   In p (gekozen_nieuw s lft aanw) -> In p (totaal s).
 Proof.
-  intros s lft aanw p. unfold gekozen_nieuw.
+  intros s lft aanw p. unfold gekozen_nieuw, lid3_met.
   destruct (totaal s) as [|a [|b t]] eqn:Ht; [intro H; exact H|intro H; exact H|].
   destruct (awr_partner s) as [q|] eqn:Hq.
   - intros [<-|[]]. unfold totaal in Ht. rewrite Hq in Ht. rewrite <- Ht. left. reflexivity.
@@ -164,6 +159,7 @@ Proof.
       apply filter_In in Hx as [Hx _]. exact Hx. }
     assert (Hold : forall x l, In x (oudsten lft l) -> In x l).
     { intros x l Hx. apply filter_In in Hx as [Hx _]. exact Hx. }
+    unfold kies_nieuw.
     destruct (oudsten lft (eerste_onderdeel s)) as [|p0 [|p1 r]] eqn:Ho.
     + intro H; contradiction.
     + intros [<-|[]]. rewrite <- Ht. apply Hsub. apply Hold. rewrite Ho. left. reflexivity.

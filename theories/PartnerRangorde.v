@@ -72,18 +72,40 @@ Definition totaal (s : Scenario) : list Kandidaat :=
 Definition eerstgenoemd (s : Scenario) : list Kandidaat :=
   filter (fun p => voldoet s p 1) (lid1_partners s).
 
-(** Lid 3, second sentence, as written: with more than one candidate the 5a
-    partner, and if there is none, those in the first-named category.  With
-    at most one candidate the sentence does not apply. *)
-Definition gekozen (s : Scenario) : list Kandidaat :=
+(** The frame of lid 3, second sentence, with the tie-break as a parameter:
+    with more than one candidate the 5a partner goes first, and if there is
+    none, [kies] decides; with at most one candidate the sentence does not
+    apply.  The text as written and the amended text
+    ([PartnerRangordeWijziging.gekozen_nieuw]) differ only in [kies]. *)
+Definition lid3_met (kies : Scenario -> list Kandidaat) (s : Scenario)
+  : list Kandidaat :=
   match totaal s with
   | _ :: _ :: _ =>
       match awr_partner s with
       | Some q => [q]
-      | None => eerstgenoemd s
+      | None => kies s
       end
   | l => l
   end.
+
+(** Lid 3 as written: the tie-break is "de eerstgenoemde categorie". *)
+Definition gekozen (s : Scenario) : list Kandidaat := lid3_met eerstgenoemd s.
+
+(** Shared by every instance of the frame. *)
+Lemma lid3_met_5a : forall kies s q,
+  awr_partner s = Some q -> 2 <= length (totaal s) -> lid3_met kies s = [q].
+Proof.
+  intros kies s q H Hl. unfold lid3_met.
+  destruct (totaal s) as [|a [|b t]]; simpl in Hl; try lia.
+  rewrite H. reflexivity.
+Qed.
+
+Lemma lid3_met_hoogstens_een_kandidaat : forall kies s,
+  length (totaal s) <= 1 -> lid3_met kies s = totaal s.
+Proof.
+  intros kies s H. unfold lid3_met.
+  destruct (totaal s) as [|a [|b t]]; simpl in H; try lia; reflexivity.
+Qed.
 
 (** Consistent outcomes: [S] is the list of partners the taxpayer has.  Both
     readings demand: at most one (first sentence); only candidates; whoever
@@ -183,8 +205,4 @@ Qed.
     which [gekozen] is a single person) the answer is unique and consistent. *)
 Theorem gekozen_5a_gaat_voor : forall s q,
   awr_partner s = Some q -> 2 <= length (totaal s) -> gekozen s = [q].
-Proof.
-  intros s q H Hl. unfold gekozen.
-  destruct (totaal s) as [|a [|b t]]; simpl in Hl; try lia.
-  rewrite H. reflexivity.
-Qed.
+Proof. intros s q H Hl. exact (lid3_met_5a eerstgenoemd s q H Hl). Qed.
