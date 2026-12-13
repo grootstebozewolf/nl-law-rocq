@@ -34,4 +34,5 @@ theories/JonggehandicaptenOuderenkorting.v
 theories/JonggehandicaptenOuderenkortingWijziging.v
 theories/PartnerOpname.v
 theories/PartnerOpnameWijziging.v
+theories/PartnerRangorde.v
 theories/Assumptions.v
