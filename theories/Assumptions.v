@@ -8,7 +8,7 @@ From NLLaw Require Import TariefKolomIII TariefKolomIIIWijziging.
 From NLLaw Require Import ArbeidskortingVenster ArbeidskortingWijziging.
 From NLLaw Require Import JonggehandicaptenOuderenkorting JonggehandicaptenOuderenkortingWijziging.
 From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
-From NLLaw Require Import PartnerRangorde.
+From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -339,3 +339,14 @@ Print Assumptions qex_twee_a_twee_gekozen.
 Print Assumptions qex_twee_a_geen_uitkomst_ruim.
 Print Assumptions qex_twee_a_geen_uitkomst_streng.
 Print Assumptions gekozen_5a_gaat_voor.
+
+(** Cycle 8 Green: art. 1.2 lid 3, complete tie-break (first onderdeel, oldest, aanwijzing). *)
+Print Assumptions nieuw_hoogstens_een_partner.
+Print Assumptions nieuw_qex_geen_a.
+Print Assumptions nieuw_qex_twee_a_oudste.
+Print Assumptions nieuw_qex_twee_a_gelijk_aangewezen.
+Print Assumptions nieuw_qex_twee_a_gelijk_zonder_aanwijzing.
+Print Assumptions nieuw_5a_gaat_voor.
+Print Assumptions nieuw_gelijk_bij_hoogstens_een_kandidaat.
+Print Assumptions nieuw_behoudt_enige_gekozene.
+Print Assumptions nieuw_kiest_kandidaat.
