@@ -1,0 +1,59 @@
+Extracts for cycle 2026-12-10 (art. 8.14a Wet IB 2001, inkomensafhankelijke combinatiekorting, onderdeel c and lid 3).
+Retrieved 2026-12-10 (Europe/Amsterdam). Plain text from the official BWB XML
+(repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml),
+whitespace-normalised, tags removed. Statute texts are not subject to copyright (art. 11 Auteurswet).
+Source of the amending act: Stb. 2003, 526 at zoek.officielebekendmakingen.nl/stb-2003-526.xml.
+
+== Scan: all BWB versions of BWBR0011353 that contain art. 8.14a ==
+Every one of the 733 BWB versions (2002-04-01 .. 2026-02-21_0) was downloaded; the 661 that contain art. 8.14a
+(first: 2004-01-01_0, 'nieuw', bron Stb.2003-526) were checked for two things: (1) the partner comparison of
+the entitlement condition is strict ('minder ... dan zijn partner' 2004-2010, 'een lager arbeidsinkomen heeft dan
+zijn partner' from 2011) and (2) lid 3 ('gelijk is aan dat van zijn partner ... alleen voor de oudste belastingplichtige')
+is present. Result: both hold in all 661 versions. The source (bron) of the version in force at the start of each year:
+  2004-01-01_0: Stb.2003-526 (nieuw)
+  2005-01-01_0: Stcrt.2004-249 (wijziging)
+  2006-01-01_0: Stb.2005-683 (wijziging)
+  2007-01-01_0: Stcrt.2006-252 (wijziging)
+  2008-01-01_0: Stb.2007-562 (wijziging)
+  2009-01-01_0: Stb.2008-565 (wijziging)
+  2010-01-01_0: Stb.2009-609 (wijziging)
+  2011-01-01_0: Stcrt.2010-20600 (wijziging)
+  2012-01-01_0: Stb.2011-639 (wijziging)
+  2014-01-06_0: Stb.2013-316 (wijziging)
+  2015-01-01_0: Stcrt.2014-36639 (wijziging)
+  2016-01-01_0: Stb.2015-538 (wijziging)
+  2017-01-01_0: Stcrt.2016-70381 (wijziging)
+  2018-01-01_0: Stcrt.2017-70975 (wijziging)
+  2019-01-01_0: Stb.2018-504 (wijziging)
+  2020-01-01_0: Stcrt.2019-66707 (wijziging)
+  2021-01-01_0: Stb.2020-540 (wijziging)
+  2022-01-01_0: Stb.2021-651 (wijziging)
+  2023-01-01_0: Stcrt.2022-32674 (wijziging)
+  2024-01-01_0: Stcrt.2023-32714 (wijziging)
+  2025-01-01_0: Stcrt.2024-38492 (wijziging)
+  2026-01-01_0: Stcrt.2025-40487 (wijziging)
+
+== first version: BWBR0011353 version 2004-01-01_0, artikel 8.14a (bron Stb.2003-526) ==
+1 De aanvullende combinatiekorting geldt voor de belastingplichtige indien: a. voor hem de combinatiekorting geldt, en b. hij in het kalenderjaar geen partner heeft, danwel indien hij wel een partner heeft, hij in het kalenderjaar met tegenwoordige arbeid minder aan winst uit een of meer ondernemingen, loon of resultaat uit een of meer werkzaamheden heeft genoten dan zijn partner met tegenwoordige arbeid uit die bronnen heeft genoten.
+2 De aanvullende combinatiekorting bedraagt € 290.
+3 Indien het in het kalenderjaar uit de in het eerste lid bedoelde bronnen genoten inkomen van de belastingplichtige gelijk is aan dat van zijn partner, geldt de aanvullende combinatiekorting alleen voor de oudste belastingplichtige.
+4 Voor de toepassing van dit artikel wordt onder partner mede verstaan een in artikel 3.91, tweede lid, onderdeel b, onder 2° tot en met 5°, bedoelde verbonden persoon.
+
+== version after the rewrite to IACK: BWBR0011353 version 2009-01-01_0, artikel 8.14a (bron Stb.2008-565) ==
+1 De inkomensafhankelijke combinatiekorting geldt voor de belastingplichtige indien: a. hij met tegenwoordige arbeid meer dan € 4619 winst uit een of meer ondernemingen, loon of resultaat uit een of meer werkzaamheden heeft genoten of in aanmerking komt voor de zelfstandigenaftrek; b. in het kalenderjaar ten minste zes maanden tot zijn huishouden een kind behoort dat: 1°. bij de aanvang van het kalenderjaar de leeftijd van 12 jaar niet heeft bereikt en 2°. gedurende die tijd op hetzelfde woonadres als de belastingplichtige staat ingeschreven in de basisadministratie persoonsgegevens, en c. hij in het kalenderjaar geen partner heeft, dan wel indien hij wel een partner heeft, hij in het kalenderjaar met tegenwoordige arbeid minder aan winst uit een of meer ondernemingen, loon of resultaat uit een of meer werkzaamheden heeft genoten dan zijn partner met tegenwoordige arbeid uit die bronnen heeft genoten. Bij ministeriële regeling wordt bepaald in welke gevallen niet behoeft te worden voldaan aan het in onderdeel b, onder 2°, opgenomen vereiste.
+2 De inkomensafhankelijke combinatiekorting bedraagt € 770, vermeerderd met 3,8% van de arbeidskortingsgrondslag, bedoeld in artikel 8.11, tweede lid, eerste volzin, voor zover deze grondslag bij de belastingplichtige meer beloopt dan € 4619, doch niet meer dan € 1765.
+3 Indien het in het kalenderjaar uit de in het eerste lid bedoelde bronnen genoten inkomen van de belastingplichtige gelijk is aan dat van zijn partner, geldt de inkomensafhankelijke combinatiekorting alleen voor de oudste belastingplichtige.
+4 Voor de toepassing van dit artikel wordt onder partner mede verstaan een in artikel 3.91, tweede lid, onderdeel b, onder 2° tot en met 5°, bedoelde verbonden persoon.
+5 Indien uitsluitend als gevolg van het overlijden in het kalenderjaar van de belastingplichtige dan wel van een in het tweede lid, onderdeel b, bedoeld kind niet voldaan wordt aan de in dat lid bedoelde termijn van zes maanden, wordt voor de toepassing van dit artikel met betrekking tot dat jaar wel geacht te zijn voldaan aan die termijn.
+
+== current: BWBR0011353 version 2026-02-21_0, artikel 8.14a (bron Stcrt.2025-40487) ==
+1 De inkomensafhankelijke combinatiekorting geldt voor de belastingplichtige indien: a. hij een arbeidsinkomen heeft dat meer bedraagt dan € 6.239; b. in het kalenderjaar gedurende ten minste zes maanden een kind dat bij de aanvang van het kalenderjaar de leeftijd van 12 jaar niet heeft bereikt tot hetzelfde huishouden als de belastingplichtige behoort; en c. hij in het kalenderjaar geen partner heeft, dan wel indien hij wel een partner heeft, hij in het kalenderjaar een lager arbeidsinkomen heeft dan zijn partner. Indien een kind gedurende het kalenderjaar in de huishoudens van diens beide ouders verblijft (co-ouderschap), wordt het kind voor de toepassing van onderdeel b geacht ten minste zes maanden tot de huishoudens van diens beide ouders te behoren indien hij ten minste 156 dagen van het kalenderjaar in elk van beide huishoudens verblijft. In het jaar van aanvang of beëindiging van co-ouderschap wordt het aantal dagen, genoemd in de tweede zin, naar tijdsgelang herrekend indien ten minste zes maanden sprake is van co-ouderschap.
+2 De inkomensafhankelijke combinatiekorting bedraagt 11,45% van het arbeidsinkomen, voor zover dat bij de belastingplichtige meer beloopt dan € 6.239, doch niet meer dan € 3.032.
+3 Indien het arbeidsinkomen van de belastingplichtige in het kalenderjaar gelijk is aan dat van zijn partner, geldt de inkomensafhankelijke combinatiekorting alleen voor de oudste belastingplichtige.
+4 Indien uitsluitend als gevolg van het overlijden in het kalenderjaar van de belastingplichtige dan wel van een in het eerste lid, onderdeel b, bedoeld kind niet voldaan wordt aan de in dat lid bedoelde termijn van zes maanden, wordt voor de toepassing van dit artikel met betrekking tot dat jaar wel geacht te zijn voldaan aan die termijn.
+5 Voor de toepassing van dit artikel wordt met een partner gelijkgesteld: a. degene die uitsluitend vanwege de toepassing van artikel 1.2, vierde lid, onderdeel b, niet als partner wordt aangemerkt; b. degene die ten minste zes maanden op hetzelfde woonadres als de belastingplichtige verblijft en uitsluitend door het ontbreken van een inschrijving op dit woonadres in de basisregistratie personen niet als partner in de zin van artikel 1.2 wordt aangemerkt.
+
+== Stb. 2003, 526 (wet van 18 december 2003, Belastingplan 2004), artikel I, onderdeel Y ==
+Y. Na artikel 8.14 wordt een artikel ingevoegd, luidende: Artikel 8.14a Aanvullende combinatiekorting 1. De aanvullende combinatiekorting geldt voor de belastingplichtige indien: a. voor hem de combinatiekorting geldt, en b. hij in het kalenderjaar geen partner heeft, danwel indien hij wel een partner heeft, hij in het kalenderjaar met tegenwoordige arbeid minder aan winst uit een of meer ondernemingen, loon of resultaat uit een of meer werkzaamheden heeft genoten dan zijn partner met tegenwoordige arbeid uit die bronnen heeft genoten. 2. De aanvullende combinatiekorting bedraagt € 290. 3. Indien het in het kalenderjaar uit de in het eerste lid bedoelde bronnen genoten inkomen van de belastingplichtige gelijk is aan dat van zijn partner, geldt de aanvullende combinatiekorting alleen voor de oudste belastingplichtige. 4. Voor de toepassing van dit artikel wordt onder partner mede verstaan een in artikel 3.91, tweede lid, onderdeel b, onder 2° tot en met 5°, bedoelde verbonden persoon. 
+
+(Onderdeel A of the same artikel: A. In artikel 1.7a, eerste lid, aanhef, wordt «8.14» vervangen door: 8.14, 8.14a. B. Artik)

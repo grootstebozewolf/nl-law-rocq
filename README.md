@@ -12,10 +12,12 @@ Plus **red-green-refactor cycles** that treat the statute as a buggy codebase:
 find one defect in the law (Red, a counterexample), propose the smallest
 amendment that fixes it (Green), and clean up the proofs (Refactor). See
 [Red-green-refactor cycles](#red-green-refactor-cycles) and
-[`docs/cycles/`](docs/cycles/README.md). Four cycles so far: two in the
+[`docs/cycles/`](docs/cycles/README.md). Five cycles so far: two in the
 Burgerlijk Wetboek (a circular pair 3:105/3:125, and 5:16 against 3:86) and, on
 2026-12-08 and 2026-12-09, the income-tax tables themselves (one euro more
-income, less tax; and a rounding that opens a 40-cent gap in the arbeidskorting).
+income, less tax; and a rounding that opens a 40-cent gap in the arbeidskorting),
+and on 2026-12-10 a vacuous provision (art. 8.14a lid 3: partners with equal
+income get no combinatiekorting).
 
 ## Slice 1: box-1 income tax 2026
 
@@ -548,6 +550,7 @@ Each cycle is one PR with three commits and a write-up in
 | 2026-12-07 (2) | 5:16 lid 2 lets a thief's own labour switch off the good-faith test (3:86 lid 1) and the theft protection (3:86 lid 3): a knowing buyer of a statue carved from stolen marble is safe, a knowing buyer of the marble is not. Proposed: no 5:16 lid 2 acquisition for a maker who knew or ought to know the material was stolen. The book-scanning angle (Auteurswet 15o) was examined and is out of scope: scans are not zaken (3:2) | `Specificatie516.v`, `Specificatie516Wijziging.v`, `Beslis.v` |
 | 2026-12-08 | Column III of art. 2.10 / 2.10a / 2.12 Wet IB 2001 is the previous row's top rounded down to whole euros (since the 2001 original), so the tax drops at each boundary: € 38.884 owes 14,74 cent less box-1 tax than € 38.883 (also net of premium and credits), a pre-1946 taxpayer with € 41.124 owes 58,74 cent less than with € 41.123, box 2 € 68.844 owes 22,5 cent less than € 68.843. Proposed: "doch ten minste het bedrag dat de voorgaande regel van de tabel oplevert bij een [...] inkomen [...] gelijk aan het in kolom I vermelde bedrag" (same in art. 20a/20b Wet LB 1964); equal to current law outside windows of at most € 2,56; linted against the BWB XML | `TariefKolomIII.v`, `TariefKolomIIIWijziging.v`, `Tarief.v` |
 | 2026-12-09 | Art. 8.11 lid 2 onderdelen a and b with art. 10.7 lid 2 and lid 8 Wet IB 2001 (and, via art. 22d, art. 22a Wet LB 1964): the percentage of onderdeel a is derived so that its € 996 maximum is reached exactly at the € 11.965 where onderdeel b starts (996 / 11.965 = 8,32428%) but then rounded arithmetically to 8,324%, so for 40 cent above € 11.965 the credit outgrows the levy and one cent more income gives less net tax (€ 11.965,21 owes less than € 11.965,20); the same happens in 2017 (2,5 euro), 2020, 2022, 2025. Proposed: art. 10.7 lid 8 rounds the lid 2 percentage up (8,325% in 2026); equal to current law from € 11.965,41, at most 11,97 cent difference below, net amount monotone up to € 38.883; linted against the BWB XML | `ArbeidskortingVenster.v`, `ArbeidskortingWijziging.v`, `Kortingen.v` (parametrised `ak_met`) |
+| 2026-12-10 | Art. 8.14a lid 1 onderdeel c with lid 3 Wet IB 2001: onderdeel c needs a strictly lower arbeidsinkomen than the partner, lid 3 gives the combinatiekorting "alleen voor de oudste" when the incomes are equal, but then neither partner passes onderdeel c, so lid 3 can never trigger and a couple with equal arbeidsinkomen gets nothing (€ 3.032 at € 40.000; one cent more for the partner gives it in full). Present since art. 8.14a was inserted (Stb. 2003, 526). Proposed: "een arbeidsinkomen heeft dat niet hoger is dan dat van zijn partner"; equal to current law except for equal incomes; same-age partners with equal income remain unresolved; linted against the BWB XML | `CombinatiekortingGelijk.v`, `CombinatiekortingGelijkWijziging.v` |
 
 ## Reproduction
 

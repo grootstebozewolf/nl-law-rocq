@@ -28,4 +28,6 @@ theories/TariefKolomIII.v
 theories/TariefKolomIIIWijziging.v
 theories/ArbeidskortingVenster.v
 theories/ArbeidskortingWijziging.v
+theories/CombinatiekortingGelijk.v
+theories/CombinatiekortingGelijkWijziging.v
 theories/Assumptions.v
