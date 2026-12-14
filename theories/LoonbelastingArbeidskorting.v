@@ -90,14 +90,20 @@ Ltac unfold_lb :=
 
 (** The reading R1 is the credit of the Wet IB 2001 for a person with
     only wages: the Wet LB and the Wet IB agree if "arbeidsinkomen" is read
-    as the annual loon. *)
+    as the annual loon.  [lb_ak_met_gelijk_ak] is the statement on the
+    functions; [lezing_jaarbasis_is_ak] the one on a [werknemer]. *)
+Lemma lb_ak_met_gelijk_ak : forall w, lb_ak_met w w = ak w.
+Proof. intros w. reflexivity. Qed.
+
 Theorem lezing_jaarbasis_is_ak :
   forall x, lezing_jaarbasis x = ak (loon_jaarbasis x).
-Proof.
-  intros x. unfold lezing_jaarbasis, lb_ak_met, lb_ak_abc_met, ak, ak_met,
-    ak_part_abc_met, ak_part_abc_met.
-  reflexivity.
-Qed.
+Proof. intros x. apply lb_ak_met_gelijk_ak. Qed.
+
+(** The credit never falls when the base of onderdeel c rises: the readings
+    are ordered by their base.  Used instead of unfolding in later proofs. *)
+Lemma lb_ak_mono_grondslag :
+  forall gc1 gc2 w, gc1 <= gc2 -> lb_ak_met gc1 w <= lb_ak_met gc2 w.
+Proof. intros; unfold_lb; lia. Qed.
 
 (** ** The QEX.  Esther is a werknemer with a loon of € 40.000 on annual basis,
     paid monthly (€ 3.333,33 per tijdvak).  Variant 1: no other income.

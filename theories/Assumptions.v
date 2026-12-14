@@ -371,3 +371,7 @@ Print Assumptions nieuw_gelijk_ak_als_arbeidsinkomen_is_loon.
 Print Assumptions nieuw_gelijk_zolang_c_niet_telt.
 Print Assumptions nieuw_tussen_lezingen.
 Print Assumptions nieuw_grenzen.
+
+(** Cycle 9 Refactor: shared lemmas. *)
+Print Assumptions lb_ak_met_gelijk_ak.
+Print Assumptions lb_ak_mono_grondslag.

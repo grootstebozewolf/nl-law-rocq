@@ -161,11 +161,39 @@ Not proved: that the amended text matches the current withholding practice.
 
 ## Second reading
 
-(see the Refactor commit)
+A separate pass after Green, re-fetching the official texts instead of using
+the working copies (BWB XML of BWBR0002471 2026-10-08_0, the latest in the
+version list, byte-identical to `sources/`; BWBR0011353 2026-02-21_0, the latest
+Wet IB consolidation; Stb. 2019, 510 from repository.overheid.nl), and
+checking whitespace-normalised:
+
+* verbatim: art. 22a lid 2 complete (onderdelen a to d, as quoted above); art.
+  8.1 lid 1 aanhef and onderdeel e Wet IB; art. 8.11 lid 2 onderdeel c Wet IB
+  ("1,950% van het arbeidsinkomen voor zover dat meer bedraagt dan € 25.845");
+  art. 22d Wet LB; title and date of Stb. 2019, 510 ("Wet van 18 december
+  2019 [...] (Belastingplan 2020)"); Stb. art. XX aanhef ("Het Belastingplan
+  2019 wordt als volgt gewijzigd"); onderdeel E ("Artikel XV wordt als volgt
+  gewijzigd"), with onderdeel D under 4 and the inserted onderdeel c under 3;
+  the Wet IB insertion of the same onderdeel c (1,601%, € 20.450, € 3.764);
+* "arbeidsinkomen" occurs exactly once in the whole Wet LB consolidation;
+* the lint (`make lint`) re-run on the fresh copy: same result;
+* not re-done: the BWB version comparison 2019 against 2020 (done once, from the
+  version list; the 2019 text of art. 22a lid 2 has three onderdelen).
+
+Corrected during this pass: none. Still **reading**: that the text decides
+nothing between the three bases; the guess that the wording was copied from
+the Wet IB insertion (the two insertions are identical, the cause is not known).
 
 ## Refactor
 
-(see the Refactor commit)
+* `lb_ak_met_gelijk_ak` (new lemma): the diagonal `lb_ak_met w w = ak w` stated
+  once on the functions; `lezing_jaarbasis_is_ak` (statement unchanged) now
+  just applies it instead of repeating an unfolding list.
+* `lb_ak_mono_grondslag` (new lemma): the credit is monotone in the base of
+  onderdeel c; `nieuw_tussen_lezingen` (statement unchanged) is now proved from
+  it in two lines instead of unfolding every constant and calling `lia` twice.
+* Nothing else touched; `make statements-diff BASE=4cc5017` (the Green commit)
+  reports every statement unchanged; the build and `make audit` pass.
 
 ## Not checked
 

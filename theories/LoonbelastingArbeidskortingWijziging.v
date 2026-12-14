@@ -81,7 +81,10 @@ Proof. intros; unfold lb_ak_nieuw; unfold_lb; lia. Qed.
 Theorem nieuw_tussen_lezingen :
   forall gc1 gc2 w, gc1 <= w -> w <= gc2 ->
     lb_ak_met gc1 w <= lb_ak_nieuw w <= lb_ak_met gc2 w.
-Proof. intros; unfold lb_ak_nieuw; unfold_lb; lia. Qed.
+Proof.
+  intros gc1 gc2 w H1 H2. unfold lb_ak_nieuw. split;
+    apply lb_ak_mono_grondslag; assumption.
+Qed.
 
 (** Bounds of the amended credit: not negative, at most € 5.685. *)
 Theorem nieuw_grenzen : forall w, 0 <= lb_ak_nieuw w <= sc ak_abc_max.
