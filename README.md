@@ -12,9 +12,10 @@ Plus **red-green-refactor cycles** that treat the statute as a buggy codebase:
 find one defect in the law (Red, a counterexample), propose the smallest
 amendment that fixes it (Green), and clean up the proofs (Refactor). See
 [Red-green-refactor cycles](#red-green-refactor-cycles) and
-[`docs/cycles/`](docs/cycles/README.md). Three cycles so far: two in the
-Burgerlijk Wetboek (a circular pair 3:105/3:125, and 5:16 against 3:86) and,
-on 2026-12-08, the box-1 tariff itself (one euro more income, less tax).
+[`docs/cycles/`](docs/cycles/README.md). Four cycles so far: two in the
+Burgerlijk Wetboek (a circular pair 3:105/3:125, and 5:16 against 3:86) and, on
+2026-12-08 and 2026-12-09, the income-tax tables themselves (one euro more
+income, less tax; and a rounding that opens a 40-cent gap in the arbeidskorting).
 
 ## Slice 1: box-1 income tax 2026
 
@@ -165,6 +166,12 @@ AHK/AK formulas, and the AOW-age first-bracket rate 17,85%.
    ("€ 996 + 31,009% × (…− € 11.965)") quietly smooths it away, and at
    € 11.965 the statute gives € 995,97 where the table gives € 996
    (`ak_at_11965`).
+   Cycle 4 (2026-12-09) turned this into a Red case: it comes from art. 10.7
+   lid 2 and lid 8 (the percentage of clause a is derived so that clause a
+   reaches € 996 exactly at € 11.965, then rounded *down*), recurs in 2017,
+   2020, 2022 and 2025, and has a proposed fix (round that percentage up):
+   see
+   [`docs/cycles/2026-12-09-arbeidskorting-afronding.md`](docs/cycles/2026-12-09-arbeidskorting-afronding.md).
 4. **AOW-age AHK.** By arts. 8.3–8.6 and art. 12 Wfsv, an AOW-age person keeps
    17,85/35,75 of the credit: € 1.555,32 at low income, while the
    Belastingdienst table shows € 1.556 (`ahk_aow_below_published`). The
@@ -540,6 +547,7 @@ Each cycle is one PR with three commits and a write-up in
 | 2026-12-07 | 3:105 lid 2 and 3:125 lid 2 decide each other: a lost good found by someone else just before acquisitive prescription completes has two self-consistent owners | `Verjaring105.v`, `Verjaring105Wijziging.v`, `Termijnen.v` |
 | 2026-12-07 (2) | 5:16 lid 2 lets a thief's own labour switch off the good-faith test (3:86 lid 1) and the theft protection (3:86 lid 3): a knowing buyer of a statue carved from stolen marble is safe, a knowing buyer of the marble is not. Proposed: no 5:16 lid 2 acquisition for a maker who knew or ought to know the material was stolen. The book-scanning angle (Auteurswet 15o) was examined and is out of scope: scans are not zaken (3:2) | `Specificatie516.v`, `Specificatie516Wijziging.v`, `Beslis.v` |
 | 2026-12-08 | Column III of art. 2.10 / 2.10a / 2.12 Wet IB 2001 is the previous row's top rounded down to whole euros (since the 2001 original), so the tax drops at each boundary: € 38.884 owes 14,74 cent less box-1 tax than € 38.883 (also net of premium and credits), a pre-1946 taxpayer with € 41.124 owes 58,74 cent less than with € 41.123, box 2 € 68.844 owes 22,5 cent less than € 68.843. Proposed: "doch ten minste het bedrag dat de voorgaande regel van de tabel oplevert bij een [...] inkomen [...] gelijk aan het in kolom I vermelde bedrag" (same in art. 20a/20b Wet LB 1964); equal to current law outside windows of at most € 2,56; linted against the BWB XML | `TariefKolomIII.v`, `TariefKolomIIIWijziging.v`, `Tarief.v` |
+| 2026-12-09 | Art. 8.11 lid 2 onderdelen a and b with art. 10.7 lid 2 and lid 8 Wet IB 2001 (and, via art. 22d, art. 22a Wet LB 1964): the percentage of onderdeel a is derived so that its € 996 maximum is reached exactly at the € 11.965 where onderdeel b starts (996 / 11.965 = 8,32428%) but then rounded arithmetically to 8,324%, so for 40 cent above € 11.965 the credit outgrows the levy and one cent more income gives less net tax (€ 11.965,21 owes less than € 11.965,20); the same happens in 2017 (2,5 euro), 2020, 2022, 2025. Proposed: art. 10.7 lid 8 rounds the lid 2 percentage up (8,325% in 2026); equal to current law from € 11.965,41, at most 11,97 cent difference below, net amount monotone up to € 38.883; linted against the BWB XML | `ArbeidskortingVenster.v`, `ArbeidskortingWijziging.v`, `Kortingen.v` (parametrised `ak_met`) |
 
 ## Reproduction
 
@@ -563,12 +571,12 @@ its index. Then it checks two lists and fails on any
 `Axioms:` output or if the number of `Closed under the global context` lines
 differs from the number of `Print Assumptions` lines (no fixed threshold):
 
-1. the headline list `theories/Assumptions.v` (221 theorems, 22 of them from
-   cycle 3);
+1. the headline list `theories/Assumptions.v` (249 theorems, 22 of them from
+   cycle 3, 28 from cycle 4);
 2. every `Theorem`, `Lemma` and `Example` in the project, collected
-   automatically (currently 469: 250 theorems, 90 lemmas, 129 examples; the
+   automatically (currently 497; the
    possession slice has 164 of them, the ownership slice 116, cycles 1 and 2
-   18 each, cycle 3 36 including `Tarief.v`, the `Beslis` helper 3).
+   18 each, cycle 3 36 including `Tarief.v`, cycle 4 28, the `Beslis` helper 3).
 
 A clean build takes about 25 s. CI (`.github/workflows/build.yml`) runs the
 same steps in the `rocq/rocq-prover:9.2` container.
@@ -580,7 +588,7 @@ Wet inkomstenbelasting 2001 (BWBR0011353, version 2026-01-01_1) and the Wet
 financiering sociale verzekeringen (BWBR0017745, version 2026-01-01_0), of
 Burgerlijk Wetboek Boek 3 and Boek 5 (see the slices), of the Wet op de
 loonbelasting 1964 (BWBR0002471, version 2026-10-08_0; used only for the
-cycle-3 amendment lint), and of the Auteurswet
+cycle-3 and cycle-4 amendment lints), and of the Auteurswet
 (BWBR0001886, version 2026-01-01_0; used only to check the article numbers and
 quotes in the cycle-2 write-up, no Auteurswet article is modelled), from
 the Dutch government's public repository
