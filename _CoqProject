@@ -37,4 +37,5 @@ theories/PartnerOpnameWijziging.v
 theories/PartnerRangorde.v
 theories/PartnerRangordeWijziging.v
 theories/LoonbelastingArbeidskorting.v
+theories/LoonbelastingArbeidskortingWijziging.v
 theories/Assumptions.v
