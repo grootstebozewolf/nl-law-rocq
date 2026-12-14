@@ -1,0 +1,7 @@
+# Amendment lint targets, one per line: cycle<TAB>xml<TAB>artikel<TAB>lid (- = none)<TAB>anchor
+# Checked by `make lint` (scripts/lint_amendment.py, needs python3; not run in CI).
+2026-12-08	sources/BWBR0011353_2026-01-01_1.xml	2.10	1	dat het in kolom I vermelde bedrag te boven gaat
+2026-12-08	sources/BWBR0011353_2026-01-01_1.xml	2.10a	1	dat het in kolom I vermelde bedrag te boven gaat
+2026-12-08	sources/BWBR0011353_2026-01-01_1.xml	2.12	-	dat het in kolom I vermelde bedrag te boven gaat
+2026-12-08	sources/BWBR0002471_2026-10-08_0.xml	20a	1	dat het in kolom I vermelde bedrag te boven gaat
+2026-12-08	sources/BWBR0002471_2026-10-08_0.xml	20b	1	dat het in kolom I vermelde bedrag te boven gaat

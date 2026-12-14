@@ -12,7 +12,9 @@ Plus **red-green-refactor cycles** that treat the statute as a buggy codebase:
 find one defect in the law (Red, a counterexample), propose the smallest
 amendment that fixes it (Green), and clean up the proofs (Refactor). See
 [Red-green-refactor cycles](#red-green-refactor-cycles) and
-[`docs/cycles/`](docs/cycles/README.md).
+[`docs/cycles/`](docs/cycles/README.md). Three cycles so far: two in the
+Burgerlijk Wetboek (a circular pair 3:105/3:125, and 5:16 against 3:86) and,
+on 2026-12-08, the box-1 tariff itself (one euro more income, less tax).
 
 ## Slice 1: box-1 income tax 2026
 
@@ -151,6 +153,9 @@ AHK/AK formulas, and the AOW-age first-bracket rate 17,85%.
    b2 to b2+€0,70) are the only ones in the tariff itself.
    Caveat: this is the statute read literally. How the Belastingdienst's
    software rounds in practice was not verified.
+   Cycle 3 (2026-12-08) turned this into a Red case with a proposed fix,
+   covering art. 2.10a and box 2 (art. 2.12) too: see
+   [`docs/cycles/2026-12-08-tarief-kolom-iii-daling.md`](docs/cycles/2026-12-08-tarief-kolom-iii-daling.md).
 3. **A negative marginal rate inside the arbeidskorting.** Clause b starts at
    € 11.965, but clause a only reaches its € 996 cap at € 11.965,40
    (8,324% × 11.965 = € 995,97). For those 40 cents the credit grows at
@@ -523,7 +528,8 @@ Each cycle is one PR with three commits and a write-up in
    encoding of the current text.
 2. **Green**: the smallest amended rule that resolves it, proved to handle the
    QEX and to agree with the current text where that text is not defective;
-   worded as a suggested wetswijziging.
+   worded as a suggested wetswijziging and linted against the official XML
+   (`make lint`: every cited article/lid exists, every anchor is verbatim).
 3. **Refactor**: improve the code without changing any existing statement
    (`make statements` prints every statement; `make statements-diff
    BASE=<ref>` builds `<ref>` in a temporary worktree and fails if any of
@@ -533,6 +539,7 @@ Each cycle is one PR with three commits and a write-up in
 |---|---|---|
 | 2026-12-07 | 3:105 lid 2 and 3:125 lid 2 decide each other: a lost good found by someone else just before acquisitive prescription completes has two self-consistent owners | `Verjaring105.v`, `Verjaring105Wijziging.v`, `Termijnen.v` |
 | 2026-12-07 (2) | 5:16 lid 2 lets a thief's own labour switch off the good-faith test (3:86 lid 1) and the theft protection (3:86 lid 3): a knowing buyer of a statue carved from stolen marble is safe, a knowing buyer of the marble is not. Proposed: no 5:16 lid 2 acquisition for a maker who knew or ought to know the material was stolen. The book-scanning angle (Auteurswet 15o) was examined and is out of scope: scans are not zaken (3:2) | `Specificatie516.v`, `Specificatie516Wijziging.v`, `Beslis.v` |
+| 2026-12-08 | Column III of art. 2.10 / 2.10a / 2.12 Wet IB 2001 is the previous row's top rounded down to whole euros (since the 2001 original), so the tax drops at each boundary: € 38.884 owes 14,74 cent less box-1 tax than € 38.883 (also net of premium and credits), a pre-1946 taxpayer with € 41.124 owes 58,74 cent less than with € 41.123, box 2 € 68.844 owes 22,5 cent less than € 68.843. Proposed: "doch ten minste het bedrag dat de voorgaande regel van de tabel oplevert bij een [...] inkomen [...] gelijk aan het in kolom I vermelde bedrag" (same in art. 20a/20b Wet LB 1964); equal to current law outside windows of at most € 2,56; linted against the BWB XML | `TariefKolomIII.v`, `TariefKolomIIIWijziging.v`, `Tarief.v` |
 
 ## Reproduction
 
@@ -546,6 +553,7 @@ make                # generates Makefile.rocq from _CoqProject and builds theori
 make check-admits   # fails on Admitted/admit/give_up/Axiom(s)/Parameter(s)/Conjecture(s)/Hypothesis
 make audit          # scripts/audit.sh: Print Assumptions on everything
 make statements     # scripts/statements.sh: print every statement (diff it across a refactor)
+make lint           # needs python3: lint proposed amendments against the BWB XML (docs/cycles/lint.tsv)
 ```
 
 `make audit` runs `scripts/audit.sh`. It first checks that every
@@ -555,12 +563,12 @@ its index. Then it checks two lists and fails on any
 `Axioms:` output or if the number of `Closed under the global context` lines
 differs from the number of `Print Assumptions` lines (no fixed threshold):
 
-1. the headline list `theories/Assumptions.v` (199 theorems: 28 income tax,
-   74 possession, 75 ownership, 22 from the cycles);
+1. the headline list `theories/Assumptions.v` (221 theorems, 22 of them from
+   cycle 3);
 2. every `Theorem`, `Lemma` and `Example` in the project, collected
-   automatically (currently 433: 222 theorems, 87 lemmas, 124 examples; the
-   possession slice has 164 of them, the ownership slice 116, each of the two
-   cycles 18, the `Beslis` helper 3).
+   automatically (currently 469: 250 theorems, 90 lemmas, 129 examples; the
+   possession slice has 164 of them, the ownership slice 116, cycles 1 and 2
+   18 each, cycle 3 36 including `Tarief.v`, the `Beslis` helper 3).
 
 A clean build takes about 25 s. CI (`.github/workflows/build.yml`) runs the
 same steps in the `rocq/rocq-prover:9.2` container.
@@ -570,7 +578,9 @@ same steps in the `rocq/rocq-prover:9.2` container.
 `sources/` contains unmodified copies of the official consolidated XML of the
 Wet inkomstenbelasting 2001 (BWBR0011353, version 2026-01-01_1) and the Wet
 financiering sociale verzekeringen (BWBR0017745, version 2026-01-01_0), of
-Burgerlijk Wetboek Boek 3 and Boek 5 (see the slices), and of the Auteurswet
+Burgerlijk Wetboek Boek 3 and Boek 5 (see the slices), of the Wet op de
+loonbelasting 1964 (BWBR0002471, version 2026-10-08_0; used only for the
+cycle-3 amendment lint), and of the Auteurswet
 (BWBR0001886, version 2026-01-01_0; used only to check the article numbers and
 quotes in the cycle-2 write-up, no Auteurswet article is modelled), from
 the Dutch government's public repository
