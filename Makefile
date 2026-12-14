@@ -16,8 +16,12 @@ audit: all
 statements: all
 	sh scripts/statements.sh
 
+# usage: make statements-diff BASE=<ref>
+statements-diff: all
+	sh scripts/statements-diff.sh $(BASE)
+
 clean:
 	@if [ -f Makefile.rocq ]; then $(MAKE) -f Makefile.rocq clean; fi
 	rm -f Makefile.rocq Makefile.rocq.conf .Makefile.rocq.d
 
-.PHONY: all clean check-admits audit statements
+.PHONY: all clean check-admits audit statements statements-diff
