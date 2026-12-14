@@ -9,6 +9,7 @@ From NLLaw Require Import ArbeidskortingVenster ArbeidskortingWijziging.
 From NLLaw Require Import JonggehandicaptenOuderenkorting JonggehandicaptenOuderenkortingWijziging.
 From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
+From NLLaw Require Import LoonbelastingArbeidskorting.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -350,3 +351,14 @@ Print Assumptions nieuw_5a_gaat_voor.
 Print Assumptions nieuw_gelijk_bij_hoogstens_een_kandidaat.
 Print Assumptions nieuw_behoudt_enige_gekozene.
 Print Assumptions nieuw_kiest_kandidaat.
+
+(** Cycle 9 Red: art. 22a lid 2 onderdeel c Wet LB 1964, the undefined base "arbeidsinkomen". *)
+Print Assumptions lezing_jaarbasis_is_ak.
+Print Assumptions qex_jaarbasis.
+Print Assumptions qex_tijdvak.
+Print Assumptions qex_ib.
+Print Assumptions qex_lezingen_verschillen.
+Print Assumptions qex_verschil_variant1.
+Print Assumptions lb_ak_grondslag_spreiding.
+Print Assumptions lb_ak_grondslag_spreiding_hoogstens_385.
+Print Assumptions lb_ak_grondslag_spreiding_bereikt.
