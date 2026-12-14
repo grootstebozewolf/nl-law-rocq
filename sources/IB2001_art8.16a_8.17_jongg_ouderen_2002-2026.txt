@@ -1,0 +1,57 @@
+Extracts for cycle 2026-12-11 (art. 8.16a and 8.17 Wet IB 2001: jonggehandicaptenkorting "tenzij voor hem de ouderenkorting geldt").
+Retrieved 2026-12-11 (Europe/Amsterdam). Plain text from the official BWB XML
+(repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml),
+lid by lid, whitespace-normalised, tags and bron data removed. Statute texts are not subject to copyright (art. 11 Auteurswet).
+Versions examined: the first BWB version of every calendar year 2002-2026 plus every version from 2012-01-01 to 2013-01-15
+and the latest consolidation 2026-02-21_0 (the other versions of BWBR0011353 were not downloaded this cycle).
+Sources of the amending acts: Stb. 2011, 288 and Stb. 2012, 669 at zoek.officielebekendmakingen.nl/stb-<year>-<nr>.xml.
+
+== BWBR0011353 version 2002-04-01_0: first BWB version ==
+artikel 8.16a
+  1 De jonggehandicaptenkorting geldt voor de belastingplichtige die in het kalenderjaar een uitkering geniet op grond van de Wet arbeidsongeschiktheidsvoorziening jonggehandicapten, tenzij voor hem de ouderenkorting geldt.
+  2 De jonggehandicaptenkorting bedraagt € 500.
+artikel 8.17
+  1 De ouderenkorting geldt voor de belastingplichtige die bij het einde van het kalenderjaar, of, indien de belastingplicht in de loop van het jaar is geëindigd, bij het einde van de belastingplicht, de leeftijd van 65 jaar heeft bereikt en die een verzamelinkomen heeft van niet meer dan € 28 563.
+  2 De ouderenkorting bedraagt € 289.
+
+== BWBR0011353 version 2012-10-29_4: last version before the change ==
+artikel 8.16a
+  1 De jonggehandicaptenkorting geldt voor de belastingplichtige die in het kalenderjaar op grond van de Wet werk en arbeidsondersteuning jonggehandicapten recht heeft op toekenning van een uitkering of op arbeidsondersteuning, tenzij voor hem de ouderenkorting geldt.
+  2 De jonggehandicaptenkorting bedraagt € 708.
+artikel 8.17
+  1 De ouderenkorting geldt voor de belastingplichtige die bij het einde van het kalenderjaar, of, indien de belastingplicht in de loop van het jaar is geëindigd, bij het einde van de belastingplicht, de leeftijd van 65 jaar heeft bereikt en die een verzamelinkomen heeft van niet meer dan € 35 450.
+  2 De ouderenkorting bedraagt € 762.
+
+== BWBR0011353 version 2013-01-01_0: first version after the change (bron Stb.2012-669, juncto Stb.2011-288, in werking 2013-01-01) ==
+artikel 8.16a
+  1 De jonggehandicaptenkorting geldt voor de belastingplichtige die in het kalenderjaar op grond van de Wet werk en arbeidsondersteuning jonggehandicapten recht heeft op toekenning van een uitkering of op arbeidsondersteuning, tenzij voor hem de ouderenkorting geldt.
+  2 De jonggehandicaptenkorting bedraagt € 708.
+artikel 8.17
+  1 De ouderenkorting geldt voor de belastingplichtige die bij het einde van het kalenderjaar, of indien de belastingplicht in de loop van het jaar is geëindigd, bij het einde van de belastingplicht, de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet, heeft bereikt.
+  2 De ouderenkorting bedraagt € 1032 indien de belastingplichtige een verzamelinkomen heeft van niet meer dan € 35 450. Indien de belastingplichtige een verzamelinkomen heeft van meer dan € 35 450 bedraagt de ouderenkorting € 150.
+
+== BWBR0011353 version 2025-01-01_0: arbeidsondersteuning added (tenzij unchanged) ==
+artikel 8.16a
+  1 De jonggehandicaptenkorting geldt voor de belastingplichtige die in het kalenderjaar op grond van de Wet arbeidsongeschiktheidsvoorziening jonggehandicapten recht heeft op toekenning van een uitkering of op arbeidsondersteuning, tenzij voor hem de ouderenkorting geldt.
+  2 De jonggehandicaptenkorting bedraagt € 909.
+artikel 8.17
+  1 De ouderenkorting geldt voor de belastingplichtige die bij het einde van het kalenderjaar, of indien de belastingplicht in de loop van het jaar is geëindigd, bij het einde van de belastingplicht, de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet, heeft bereikt.
+  2 De ouderenkorting bedraagt € 2.035, verminderd, doch niet verder dan tot nihil, met 15% van het verzamelinkomen voor zover dat meer bedraagt dan € 45.308.
+
+== BWBR0011353 version 2026-02-21_0: latest consolidation ==
+artikel 8.16a
+  1 De jonggehandicaptenkorting geldt voor de belastingplichtige die in het kalenderjaar op grond van de Wet arbeidsongeschiktheidsvoorziening jonggehandicapten recht heeft op toekenning van een uitkering of op arbeidsondersteuning, tenzij voor hem de ouderenkorting geldt.
+  2 De jonggehandicaptenkorting bedraagt € 923.
+artikel 8.17
+  1 De ouderenkorting geldt voor de belastingplichtige die bij het einde van het kalenderjaar, of indien de belastingplicht in de loop van het jaar is geëindigd, bij het einde van de belastingplicht, de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet, heeft bereikt.
+  2 De ouderenkorting bedraagt € 2.067, verminderd, doch niet verder dan tot nihil, met 15% van het verzamelinkomen voor zover dat meer bedraagt dan € 46.002.
+== stb2011-288.xml ==
+﻿ Staatsblad van het Koninkrijk der Nederlanden Wet van 6 juni 2011 tot wijziging van een aantal wetten ter uniformering van het loonbegrip (Wet uniformering loonbegrip) Wij Beatrix, bij de gratie God
+... ARTIKEL XXX De Wet inkomstenbelasting 2001 wordt als volgt gewijzigd: A In artikel 2.10 wordt de tabel als volgt gewijzigd: 1. Het in kolom I in de tweede regel vermelde bedrag en het in kolom II in de eerste regel vermelde bedrag worden verhoogd met € 700. 2. Het in kolom I in de derde regel vermelde bedrag en het in kolom II in de tweede regel vermelde bedrag worden verlaagd met € 500. 3. Het in kolom I in de vierd
+... G Artikel 8.17 komt te luiden: Artikel 8.17 Ouderenkorting 1. De ouderenkorting geldt voor de belastingplichtige die bij het einde van het kalenderjaar, of indien de belastingplicht in de loop van het jaar is geëindigd, bij het einde van de belastingplicht, de leeftijd van 65 jaar heeft bereikt. 2. De ouderenkorting bedraagt € 884 indien de belastingplichtige een verzamelinkomen heeft van niet meer dan € 34 934. Indien de belastingplichtige een verzamelinkomen heeft van meer dan € 34 934 bedraagt de ouderenkorting 
+== stb2012-669.xml ==
+﻿ Staatsblad van het Koninkrijk der Nederlanden Wet van 20 december 2012 tot wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2013) Wij Beatrix, bij de gratie G
+... R In artikel 8.17, eerste lid, wordt «de leeftijd van 65 jaar» vervangen door: de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet,. S In artikel 9.4, derde lid, onderdeel a, wordt «de leeftijd van 65 jaar» vervangen door: de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet,. ARTIKEL II De Wet inkomstenbelasting 2001 wordt met ingang van 1 januari 2014 als volgt gewijzigd: A In artikel 3.125, eerste lid, onderdeel c, wordt «de
+== Wet op de loonbelasting 1964 (BWBR0002471 2026-10-08_0) art. 22aa, 22b ==
+Artikel 22aa 1 Voor de werknemer die een uitkering geniet op grond van de Wet arbeidsongeschiktheidsvoorziening jonggehandicapten of recht heeft op arbeidsondersteuning op grond van die wet, is de jonggehandicaptenkorting van toepassing. De korting kan tevens worden toegepast ten aanzien van de werknemer die ingevolge de Wet arbeidsongeschiktheidsvoorziening jonggehandicapten recht heeft op een arbeidsongeschiktheidsuitkering, doch welke uitkering ingevolge artikel 1a:4 , 2:40 , 2:46 , 3:8 , 3:8b , 3:50 of 3:51 van die wet niet wordt betaald. 2 De jonggehandicaptenkorting bedraagt € 923.
+Artikel 22b 1 Voor de werknemer die de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet , heeft bereikt, is de ouderenkorting van toepassing. 2 De ouderenkorting bedraagt € 2.067, verminderd, doch niet verder dan tot nihil, met 15% van het tijdvakloon op jaarbasis voor zover dat meer bedraagt dan € 46.002.

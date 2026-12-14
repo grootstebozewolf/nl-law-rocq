@@ -6,6 +6,7 @@ From NLLaw Require Import Eigendom Natrekking RoerendeZaken Vinding Onroerend Ei
 From NLLaw Require Import Specificatie516 Specificatie516Wijziging.
 From NLLaw Require Import TariefKolomIII TariefKolomIIIWijziging.
 From NLLaw Require Import ArbeidskortingVenster ArbeidskortingWijziging.
+From NLLaw Require Import JonggehandicaptenOuderenkorting JonggehandicaptenOuderenkortingWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -276,3 +277,29 @@ Print Assumptions net_nieuw_stap_tot_b1.
 Print Assumptions net_nieuw_monotoon_tot_b1.
 Print Assumptions geen_venster_in_enig_jaar_2014_2026.
 Print Assumptions geen_venster_algemeen.
+
+(** Cycle 6 Red: art. 8.16a lid 1 with art. 8.17, jonggehandicaptenkorting and ouderenkorting. *)
+Print Assumptions qex_ouderenkorting_nihil.
+Print Assumptions qex_wanda_totaal_nihil.
+Print Assumptions qex_wanda_vorig_jaar_krijgt_923.
+Print Assumptions qex_ouder_worden_kost_923.
+Print Assumptions ouderen_ten_minste_jongg_tot.
+Print Assumptions ouderen_minder_dan_jongg_vanaf.
+Print Assumptions ouderen_nihil_vanaf.
+Print Assumptions ouderen_positief_tot.
+Print Assumptions huidig_minder_dan_jongg_alleen.
+Print Assumptions huidig_nihil_vanaf.
+
+(** Cycle 6 Green: art. 8.16a, jonggehandicaptenkorting reduced by the ouderenkorting. *)
+Print Assumptions nieuw_wanda.
+Print Assumptions nieuw_wanda_niet_slechter_dan_vorig_jaar.
+Print Assumptions nieuw_is_het_grootste.
+Print Assumptions behoud_zonder_aow_leeftijd.
+Print Assumptions behoud_zonder_wajong_recht.
+Print Assumptions behoud_zolang_ouderenkorting_ten_minste.
+Print Assumptions behoud_tot_53628_66.
+Print Assumptions nieuw_nooit_minder.
+Print Assumptions verschil_alleen_waar_ouderenkorting_lager.
+Print Assumptions nieuw_hoogstens_het_grootste.
+Print Assumptions nieuw_antitoon.
+Print Assumptions totaal_met_mono.
