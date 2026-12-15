@@ -10,7 +10,7 @@ From NLLaw Require Import JonggehandicaptenOuderenkorting JonggehandicaptenOuder
 From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
-From NLLaw Require Import InvesteringsaftrekCaribisch.
+From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -387,3 +387,14 @@ Print Assumptions vi_tekst_2026_ruimer.
 Print Assumptions vi_tekst_2026_negeert_bosbedrijf.
 Print Assumptions vi_3_51_eerste_lid_2003.
 Print Assumptions vi_3_51_eerste_lid_leeg.
+
+(** Cycle 10 Green: art. 10.10 lid 1, deviation from "onderdeel a, onder 2°" only; "artikel 3.51". *)
+Print Assumptions vi_nieuw_is_2003_2011.
+Print Assumptions vi_nieuw_qex.
+Print Assumptions vi_nieuw_qex_alle_aftrek.
+Print Assumptions vi_nieuw_dta_blijft_weg.
+Print Assumptions vi_nieuw_als_binnenland_zonder_dta.
+Print Assumptions vi_nieuw_bosbedrijf_uitgesloten.
+Print Assumptions vi_nieuw_behoud.
+Print Assumptions vi_nieuw_behoud_kia.
+Print Assumptions vi_nieuw_3_51.

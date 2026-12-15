@@ -178,3 +178,66 @@ Whether the 2012 and 2013 consolidated text was the legal text before Stb.
 The "artikel 3.51, eerste lid" citation dates from Stb. 2003, 526 (Wet van
 18 december 2003, Belastingplan 2004), art. I, onderdeel J, which replaced art.
 3.51 by one paragraph (in force 2004-01-01) without adapting 10.10.
+
+## Proposed amendment (suggested wetswijziging)
+
+> **Artikel I.** Artikel 10.10, eerste lid, van de Wet inkomstenbelasting 2001
+> wordt als volgt gewijzigd:
+>
+> 1. «artikel 3.51, eerste lid,» wordt vervangen door: artikel 3.51,.
+> 2. «artikel 3.45, eerste lid, onderdeel a, en vierde lid, onderdeel a, onder
+>    2°» wordt vervangen door: artikel 3.45, eerste lid, onderdeel a, onder 2°,
+>    en vierde lid, onderdeel a, onder 2°.
+>
+> **Artikel II.** Deze wet treedt in werking met ingang van 1 januari van het
+> kalenderjaar volgend op de bekendmaking.
+
+The lid then reads: "De artikelen 3.40 tot en met 3.47, artikel 3.51, en artikel
+3.52, eerste lid, onderdeel b, zijn in afwijking van artikel 3.45, eerste lid,
+onderdeel a, onder 2°, en vierde lid, onderdeel a, onder 2°, van overeenkomstige
+toepassing op [...]". No transitional rule is proposed: art. 3.51 (which 10.10
+declares applicable) already makes the aftrek follow the rules of the tijdvak of
+the investment, so investments made before the change keep their aftrek.
+Alternative not chosen: also deviating from onder 1° on purpose. That is a
+policy choice the history does not show anyone made.
+
+Rocq: `theories/InvesteringsaftrekCaribischWijziging.v`. `afwijking_nieuw` is the
+amended deviation. Proved: it is the 2003 to 2011 deviation in today's lettering
+(`vi_nieuw_is_2003_2011`); the QEX is resolved, no KIA for Anna's tractor
+(`vi_nieuw_qex`) and no aftrek of any kind (`vi_nieuw_qex_alle_aftrek`); what
+10.10 is for still works, the same tractor outside a bosbedrijf keeps € 14.000
+under both texts (`vi_nieuw_dta_blijft_weg`); for every fact pattern and aftrek a
+Caribbean asset is treated exactly as a domestic asset with the double-taxation
+facts erased (`vi_nieuw_als_binnenland_zonder_dta`), the bosbedrijf exclusion
+holds everywhere again (`vi_nieuw_bosbedrijf_uitgesloten`), and outside the
+defective case the amended rule equals the text in force
+(`vi_nieuw_behoud`, and for the KIA amount `vi_nieuw_behoud_kia`). The
+citation "artikel 3.51" finds its target in the 2003 table and in the table
+since 2004 (`vi_nieuw_3_51`). No Axiom, Parameter, Admitted, admit or give_up
+(`make check-admits`, `make audit`). Not proved: that the
+Belastingdienst applies 10.10 to bosbedrijf assets today (not checked).
+
+### Lint against the BWB XML
+
+`make lint` (lines `2026-12-15` of `lint.tsv`), against
+`sources/BWBR0011353_2026-01-01_1.xml`. This cycle adds an optional sixth
+column to `lint.tsv` (and a fifth argument to `scripts/lint_amendment.py`): a
+path such as `a/2` that must exist as a nested onderdeel ("onderdeel a, onder
+2°") in the lid; a wrong path (tested with `a/3` and `b/2`) fails.
+
+* art. 10.10 exists exactly once; lid 1 exists; the replaced words «artikel
+  3.45, eerste lid, onderdeel a, en vierde lid, onderdeel a, onder 2°» and
+  «artikel 3.51, eerste lid,» each occur verbatim exactly once in lid 1: OK;
+* cited onderdelen exist: art. 3.45 lid 1 onderdeel a onder 2° (the
+  double-taxation exclusion, anchor checked in it), lid 1 onderdeel a onder 1°
+  (bosbedrijf), lid 4 onderdeel a onder 2° (the double-taxation twin): OK;
+* art. 3.51 exists and has no numbered leden (lint with lid `-`), so "artikel
+  3.51" without a lid is unambiguous: OK;
+* cross-references point at the intended provisions: the new wording of the
+  deviation is the wording art. 3.45 lid 5 already uses for the same targets
+  ("het eerste lid, onderdeel a, onder 2°, en het vierde lid, onderdeel a",
+  verbatim in lid 5); art. 3.41 lid 2 (the table cited in the last words) and
+  art. 3.52 lid 1 onderdeel b are untouched and exist: OK;
+* no article, lid or onderdeel is inserted, so no free-number check is needed;
+  the full new text of lid 1 was produced by applying the two replacements to
+  the XML text (script), quoted above.

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """Lint a proposed amendment against official BWB XML.
 
-usage: lint_amendment.py XML ARTIKEL LID ANCHOR
+usage: lint_amendment.py XML ARTIKEL LID ANCHOR [ONDERDEEL]
   ARTIKEL  article number as printed, e.g. 2.10 or 20a
   LID      lid number, or - if the provision is cited without a lid
   ANCHOR   words after which text is inserted (or that are replaced)
+  ONDERDEEL optional path of a cited onderdeel inside that lid, its list
+           numbers joined by '/', e.g. a or a/2 (for "onderdeel a, onder 2°")
 
 Checks, and exits non-zero if any fails:
   * the article exists (exactly one current <artikel> with that <nr>);
   * if LID is a number: that lid exists; if LID is -: the article has no
     numbered leden (so citing it without a lid is unambiguous);
   * ANCHOR occurs verbatim (whitespace-normalised) exactly once in it;
+  * if ONDERDEEL is given: that nested onderdeel exists in the lid (or in
+    the article, for LID -), e.g. a/2 needs an item "a." whose own list has
+    an item "2°.";
 then prints where the anchor sits (body text or table header) and, if the
 provision holds a table, its rows, so that cross-references such as
 "kolom I" or "de voorgaande regel" can be checked against them.
@@ -22,8 +27,28 @@ import xml.etree.ElementTree as ET
 def norm(s): return re.sub(r'\s+', ' ', s).strip()
 def text(e): return norm(''.join(e.itertext()))
 
+def item_nr(li):
+    """'a.' -> 'a', '2°.' -> '2', '1°' -> '1'."""
+    nr = li.find('li.nr')
+    return norm(nr.text or '').rstrip('.').rstrip('°') if nr is not None else None
+
+def find_onderdeel(scope, steps):
+    """The <li> reached by following list numbers [steps] from [scope]
+    (first list level, then the list inside that item, ...), or None."""
+    cur = scope
+    for st in steps:
+        hit = None
+        for lijst in cur.findall('lijst'):
+            for li in lijst.findall('li'):
+                if item_nr(li) == st: hit = li; break
+            if hit is not None: break
+        if hit is None: return None
+        cur = hit
+    return cur
+
 def main():
     xml, art, lid, anchor = sys.argv[1:5]
+    path = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] not in ('', '-') else None
     anchor = norm(anchor)
     root = ET.parse(xml).getroot()
     arts = [a for a in root.iter('artikel')
@@ -47,6 +72,11 @@ def main():
     n = text(scope).count(anchor)
     print(f'  anchor occurrences in scope: {n}')
     if n != 1: ok = False; print('  FAIL: anchor must occur exactly once')
+    if path:
+        if find_onderdeel(scope, path.split('/')) is None:
+            print(f'  FAIL: onderdeel {path} not found'); ok = False
+        else:
+            print(f'  onderdeel {path} exists')
     for al in scope.iter('al'):
         if anchor in text(al):
             inhead = any(al in list(th.iter('al')) for th in scope.iter('thead'))
