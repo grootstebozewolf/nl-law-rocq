@@ -15,7 +15,7 @@
 
     This file proves, on the table of art. 3.45 of [InvesteringsaftrekCaribisch]:
     the QEX is resolved (Anna's forestry tractor gets no investeringsaftrek,
-    as in the Netherlands); the amended deviation is exactly the 2003-2011
+    as in the Netherlands); the amended deviation is exactly the 2002-2011
     deviation in today's lettering; a Caribbean asset is treated exactly as a
     domestic asset with the double-taxation facts erased (so nothing but the
     double-taxation exclusions is switched off); and wherever the asset is
@@ -33,14 +33,15 @@ From NLLaw Require Import InvesteringsaftrekCaribisch.
 (** The amended deviation: "artikel 3.45, eerste lid, onderdeel a, onder 2°,
     en vierde lid, onderdeel a, onder 2°". *)
 Definition afwijking_nieuw : list Plaats :=
-  [ mkPlaats 1 1 (Some 2%nat); mkPlaats 4 1 (Some 2%nat) ].
+  [ mkPlaats 1 1 (Some 2); mkPlaats 4 1 (Some 2) ].
 
-(** It is the 2003-2011 deviation, in today's lettering. *)
+(** It is the 2002-2011 deviation (named 2003_2011 in the Red file), in
+    today's lettering. *)
 Theorem vi_nieuw_is_2003_2011 : afwijking_nieuw = afwijking_2003_2011_hernummerd.
 Proof. reflexivity. Qed.
 
 (** The QEX is resolved: no KIA for Anna's forestry tractor, for no aftrek. *)
-Theorem vi_nieuw_qex : kia_bm afwijking_nieuw anna_tractor 5000000 = 0.
+Theorem vi_nieuw_qex : kia_bm afwijking_nieuw anna_tractor 5000000 = 0%Z.
 Proof. reflexivity. Qed.
 
 Theorem vi_nieuw_qex_alle_aftrek : forall a, uitgesloten afwijking_nieuw a anna_tractor = true.
@@ -66,8 +67,11 @@ Theorem vi_nieuw_als_binnenland_zonder_dta : forall a b,
   caribisch b = true ->
   uitgesloten afwijking_nieuw a b = uitgesloten [] a (zonder_dta b).
 Proof.
-  intros a [b1 b2 b3 b4 b5 b6 b7 b8 b9] H. cbn in H. subst b9.
-  destruct a, b1, b2, b3, b4, b5, b6, b7, b8; reflexivity.
+  intros a b H.
+  beslis_alle K a b (fun a' b' =>
+    implb (caribisch b')
+          (Bool.eqb (uitgesloten afwijking_nieuw a' b') (uitgesloten [] a' (zonder_dta b')))).
+  rewrite H in K. apply Bool.eqb_prop. exact K.
 Qed.
 
 (** The bosbedrijf exclusion holds again everywhere, Caribbean or not. *)
@@ -75,8 +79,10 @@ Theorem vi_nieuw_bosbedrijf_uitgesloten : forall a b,
   bos b = true -> bos_in_winst b = false ->
   uitgesloten afwijking_nieuw a b = true.
 Proof.
-  intros a [b1 b2 b3 b4 b5 b6 b7 b8 b9] H1 H2. cbn in H1, H2. subst b1 b2.
-  destruct a, b3, b4, b5, b6, b7, b8, b9; reflexivity.
+  intros a b H1 H2.
+  beslis_alle K a b (fun a' b' =>
+    implb (bos b' && negb (bos_in_winst b')) (uitgesloten afwijking_nieuw a' b')).
+  rewrite H1, H2 in K. exact K.
 Qed.
 
 (** Behaviour kept: outside the defective case (a Caribbean asset used
@@ -86,9 +92,13 @@ Theorem vi_nieuw_behoud : forall a b,
   (caribisch b = false \/ bos b = false \/ bos_in_winst b = true) ->
   uitgesloten afwijking_nieuw a b = uitgesloten afwijking_2026 a b.
 Proof.
-  intros a [b1 b2 b3 b4 b5 b6 b7 b8 b9] H. cbn in H.
-  destruct a, b1, b2, b3, b4, b5, b6, b7, b8, b9;
-    try reflexivity; destruct H as [H|[H|H]]; discriminate.
+  intros a b H.
+  beslis_alle K a b (fun a' b' =>
+    implb (negb (caribisch b') || negb (bos b') || bos_in_winst b')
+          (Bool.eqb (uitgesloten afwijking_nieuw a' b') (uitgesloten afwijking_2026 a' b'))).
+  apply Bool.eqb_prop.
+  destruct H as [H|[H|H]]; rewrite H in K; cbn [negb orb] in K;
+    rewrite ?orb_true_r in K; exact K.
 Qed.
 
 (** ... and so the same KIA, for every investeringsbedrag. *)

@@ -398,3 +398,8 @@ Print Assumptions vi_nieuw_bosbedrijf_uitgesloten.
 Print Assumptions vi_nieuw_behoud.
 Print Assumptions vi_nieuw_behoud_kia.
 Print Assumptions vi_nieuw_3_51.
+
+(** Cycle 10 Refactor: sound enumeration checker for statements about every asset and aftrek. *)
+Print Assumptions voor_alle_bools_juist.
+Print Assumptions voor_alle_bm_juist.
+Print Assumptions voor_alle_aftrek_juist.

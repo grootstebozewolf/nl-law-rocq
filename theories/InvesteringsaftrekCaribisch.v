@@ -37,9 +37,9 @@
        volgens de regels voor het tijdvak waarin de investering heeft
        plaatsgevonden."
 
-    The defect.  From 2003 to 2011 art. 10.10 lid 1 deviated from "artikel
-    3.45, eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b": the
-    two double-taxation exclusions only, which would otherwise always bar
+    The defect.  From 2002 (oldest BWB version) to 2011 art. 10.10 lid 1
+    deviated from "artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde
+    lid, onderdeel b": the two double-taxation exclusions only, which would otherwise always bar
     the investeringsaftrek for a Caribbean vaste inrichting.  Stb. 2011, 562
     (art. I, onderdeel CC, onder 1) was meant only to renumber "derde lid"
     into "vierde lid" (Kamerstukken II 2010/11, 32 810, nr. 3), but its
@@ -137,18 +137,67 @@ Definition uitgesloten (afw : list Plaats) (a : Aftrek) (b : Bedrijfsmiddel) : b
     onderdeel a, onder 2°". *)
 Definition afwijking_2026 : list Plaats := [ mkPlaats 1 1 None; mkPlaats 4 1 (Some 2) ].
 
-(** Art. 10.10 lid 1 as in force 2003 to 2011: "in afwijking van artikel 3.45,
-    eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b", written in
-    the lettering of today (Stb. 2013, 565 turned lid 1 b into a; the then
+(** Art. 10.10 lid 1 as in force 2002 (oldest BWB version, then lid 2) to
+    2011: "in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°,
+    en derde lid, onderdeel b", written in the lettering of today (Stb. 2013, 565 turned lid 1 b into a; the then
     lid 3 b became lid 4 b in 2010 and lid 4 a 2° in 2014).  The mapping is a
     reading of the version history, see the write-up. *)
 Definition afwijking_2003_2011_hernummerd : list Plaats :=
   [ mkPlaats 1 1 (Some 2); mkPlaats 4 1 (Some 2) ].
 
+(** Deciding a statement for every fact pattern.  [voor_alle_bm P] runs the
+    boolean test [P] on all 2^9 assets and [voor_alle_aftrek] on the three
+    aftrekken; the two lemmas prove these runs sound, so one [vm_compute]
+    replaces a case split into 512 or 1536 goals. *)
+Definition voor_alle_bools (f : bool -> bool) : bool := f true && f false.
+
+Lemma voor_alle_bools_juist : forall f, voor_alle_bools f = true -> forall x, f x = true.
+Proof. intros f H x. apply andb_true_iff in H. destruct x; apply H. Qed.
+
+Definition voor_alle_bm (P : Bedrijfsmiddel -> bool) : bool :=
+  voor_alle_bools (fun b1 => voor_alle_bools (fun b2 => voor_alle_bools (fun b3 =>
+  voor_alle_bools (fun b4 => voor_alle_bools (fun b5 => voor_alle_bools (fun b6 =>
+  voor_alle_bools (fun b7 => voor_alle_bools (fun b8 => voor_alle_bools (fun b9 =>
+    P (mkBm b1 b2 b3 b4 b5 b6 b7 b8 b9)))))))))).
+
+Lemma voor_alle_bm_juist : forall P, voor_alle_bm P = true -> forall b, P b = true.
+Proof.
+  intros P H [b1 b2 b3 b4 b5 b6 b7 b8 b9]. unfold voor_alle_bm in H.
+  apply voor_alle_bools_juist with (x := b1) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b2) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b3) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b4) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b5) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b6) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b7) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b8) in H; cbv beta in H.
+  apply voor_alle_bools_juist with (x := b9) in H; cbv beta in H.
+  exact H.
+Qed.
+
+Definition voor_alle_aftrek (P : Aftrek -> bool) : bool := P KIA && P EIA && P MIA.
+
+Lemma voor_alle_aftrek_juist : forall P, voor_alle_aftrek P = true -> forall a, P a = true.
+Proof.
+  intros P H a. unfold voor_alle_aftrek in H.
+  apply andb_true_iff in H as [H H3]. apply andb_true_iff in H as [H1 H2].
+  destruct a; assumption.
+Qed.
+
+(** [beslis_alle K a b T] checks the boolean test [T] (a function of the
+    aftrek and the asset) for every aftrek and asset by [vm_compute], and
+    leaves its instance for [a] and [b] as hypothesis [K]. *)
+Ltac beslis_alle K a b T :=
+  let H := fresh "H" in
+  assert (H : voor_alle_aftrek (fun a' => voor_alle_bm (fun b' => T a' b')) = true)
+    by (vm_compute; reflexivity);
+  pose proof (voor_alle_bm_juist _ (voor_alle_aftrek_juist _ H a) b) as K;
+  cbv beta in K; clear H.
+
 (** Art. 3.41 lid 2 (2026), kleinschaligheidsinvesteringsaftrek, for an
     investeringsbedrag [i] in cents; the result is in units of 1/10 000 cent
     so that every percentage is exact ([S_kia] units = 1 cent). *)
-Open Scope Z_scope.
+Local Open Scope Z_scope.
 
 Definition S_kia : Z := 10000.
 Definition kia_2026 (i : Z) : Z :=
@@ -184,7 +233,7 @@ Definition tractor_binnenland : Bedrijfsmiddel := {|
 Theorem vi_qex_tekst_2026 : kia_bm afwijking_2026 anna_tractor 5000000 = 1400000 * S_kia.
 Proof. reflexivity. Qed.
 
-(** Under the 2003-2011 text (onder 2° only): nothing, as in the Netherlands. *)
+(** Under the 2002-2011 text (onder 2° only): nothing, as in the Netherlands. *)
 Theorem vi_qex_2003_2011 : kia_bm afwijking_2003_2011_hernummerd anna_tractor 5000000 = 0.
 Proof. reflexivity. Qed.
 
@@ -205,18 +254,26 @@ Theorem vi_verschil_alleen_bosbedrijf : forall a b,
   uitgesloten afwijking_2026 a b <> uitgesloten afwijking_2003_2011_hernummerd a b ->
   caribisch b = true /\ bos b = true /\ bos_in_winst b = false.
 Proof.
-  intros a [b1 b2 b3 b4 b5 b6 b7 b8 b9] H.
-  destruct a, b1, b2, b3, b4, b5, b6, b7, b8, b9; cbn in *;
-    try (split; [reflexivity|split; reflexivity]); exfalso; apply H; reflexivity.
+  intros a b H.
+  beslis_alle K a b (fun a' b' =>
+    implb (negb (Bool.eqb (uitgesloten afwijking_2026 a' b')
+                          (uitgesloten afwijking_2003_2011_hernummerd a' b')))
+          (caribisch b' && bos b' && negb (bos_in_winst b'))).
+  revert H K.
+  destruct (uitgesloten afwijking_2026 a b), (uitgesloten afwijking_2003_2011_hernummerd a b);
+    intros H K; try (exfalso; apply H; reflexivity).
+  all: destruct (caribisch b), (bos b), (bos_in_winst b); try discriminate K; auto.
 Qed.
 
-(** The text in force never excludes more than the 2003-2011 text. *)
+(** The text in force never excludes more than the 2002-2011 text. *)
 Theorem vi_tekst_2026_ruimer : forall a b,
   uitgesloten afwijking_2026 a b = true ->
   uitgesloten afwijking_2003_2011_hernummerd a b = true.
 Proof.
-  intros a [b1 b2 b3 b4 b5 b6 b7 b8 b9] H.
-  destruct a, b1, b2, b3, b4, b5, b6, b7, b8, b9; cbn in *; congruence.
+  intros a b H.
+  beslis_alle K a b (fun a' b' =>
+    implb (uitgesloten afwijking_2026 a' b') (uitgesloten afwijking_2003_2011_hernummerd a' b')).
+  rewrite H in K. exact K.
 Qed.
 
 (** What the text in force does to a Caribbean asset: it is treated like a
@@ -238,8 +295,11 @@ Theorem vi_tekst_2026_negeert_bosbedrijf : forall a b,
   caribisch b = true ->
   uitgesloten afwijking_2026 a b = uitgesloten [] a (zonder_dta_en_bos b).
 Proof.
-  intros a [b1 b2 b3 b4 b5 b6 b7 b8 b9] H. cbn in H. subst b9.
-  destruct a, b1, b2, b3, b4, b5, b6, b7, b8; reflexivity.
+  intros a b H.
+  beslis_alle K a b (fun a' b' =>
+    implb (caribisch b')
+          (Bool.eqb (uitgesloten afwijking_2026 a' b') (uitgesloten [] a' (zonder_dta_en_bos b')))).
+  rewrite H in K. apply Bool.eqb_prop. exact K.
 Qed.
 
 (** The second reference defect: "artikel 3.51, eerste lid".  The numbered

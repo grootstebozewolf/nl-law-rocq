@@ -31,7 +31,7 @@ because the profit of such a vaste inrichting is relieved under a regeling ter
 voorkoming van dubbele belasting. So 10.10 "deviates" from that exclusion, and
 from its twin in lid 4 (assets made available to such an enterprise).
 
-From 2003 to 2011 it said exactly that: "in afwijking van artikel 3.45, eerste
+From 2002 (the oldest BWB version) to 2011 it said exactly that: "in afwijking van artikel 3.45, eerste
 lid, onderdeel b, onder 2°, en derde lid, onderdeel b". Today it says "in
 afwijking van artikel 3.45, eerste lid, onderdeel a, en vierde lid, onderdeel a,
 onder 2°". The "onder 2°" has wandered from lid 1 to lid 4. The deviation now
@@ -104,7 +104,7 @@ its place in the text (lid, onderdeel, "onder" number), the aftrekken it
 applies to and the fact that triggers it. A reference "eerste lid, onderdeel a"
 hits every exclusion of that onderdeel, "vierde lid, onderdeel a, onder 2°" one.
 `afwijking_2026` is the text in force; `afwijking_2003_2011_hernummerd` is the
-2003 to 2011 text in today's lettering.
+2002 to 2011 text in today's lettering (the name says 2003, see the second reading).
 
 Anna, ondernemer resident in the Netherlands, runs a bosbedrijf in a vaste
 inrichting on Bonaire; no verzoek under art. 3.11 lid 2, so its voordelen are
@@ -113,7 +113,7 @@ not winst. The vaste inrichting's profit is relieved from double taxation. In
 bosbedrijf:
 
 * text in force: KIA € 14.000, 28% of € 50.000 (`vi_qex_tekst_2026`);
-* 2003 to 2011 text: € 0 (`vi_qex_2003_2011`), the same as for the same tractor
+* 2002 to 2011 text: € 0 (`vi_qex_2003_2011`), the same as for the same tractor
   in a Dutch bosbedrijf under the text in force (`vi_qex_binnenland`);
 * the bosbedrijf exclusion goes for every aftrek, KIA, EIA and MIA
   (`vi_bos_uitsluiting_vervalt`).
@@ -141,10 +141,15 @@ the two wordings do.
 
 BWB metadata of art. 10.10 and the Staatsblad texts (all in `sources/`):
 
-* **Stb. 2002, 615** (bron of the 2003-01-01 version) put the investeringsaftrek
-  into 10.10 lid 1 with "in afwijking van artikel 3.45, eerste lid, onderdeel b,
-  onder 2°, en derde lid, onderdeel b" (unchanged by Stb. 2003, 527, 2005, 683,
-  2007, 503, 2008, 567, 2010, 363 as far as this phrase goes).
+* The oldest BWB version (2002-04-01_0; article version with bron Stb. 2001,
+  491) already has the investeringsaftrek for the vaste inrichting, then as lid
+  2, "in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde
+  lid, onderdeel b". **Stb. 2002, 615** (Wet van 12 december 2002, Belastingplan
+  2003 Deel I), art. I, onderdeel AE, struck the former lid 1 (new buildings)
+  and renumbered that lid into lid 1 (in force 2003-01-01). The phrase stayed
+  the same through the later versions (Stb. 2003, 527, 2005, 683, 2007, 503,
+  2008, 567, 2010, 363). Who first wrote it (the original Wet IB 2001 or Stb.
+  2001, 491) was not determined.
 * The Fiscale verzamelwet 2010 renumbered lid 3 of art. 3.45 into lid 4
   (retroactively to 1 December 2010) and left the reference in 10.10 alone
   (as the MvT below says; the 2010 act itself was not opened).
@@ -202,7 +207,7 @@ Alternative not chosen: also deviating from onder 1° on purpose. That is a
 policy choice the history does not show anyone made.
 
 Rocq: `theories/InvesteringsaftrekCaribischWijziging.v`. `afwijking_nieuw` is the
-amended deviation. Proved: it is the 2003 to 2011 deviation in today's lettering
+amended deviation. Proved: it is the 2002 to 2011 deviation in today's lettering
 (`vi_nieuw_is_2003_2011`); the QEX is resolved, no KIA for Anna's tractor
 (`vi_nieuw_qex`) and no aftrek of any kind (`vi_nieuw_qex_alle_aftrek`); what
 10.10 is for still works, the same tractor outside a bosbedrijf keeps € 14.000
@@ -241,3 +246,72 @@ path such as `a/2` that must exist as a nested onderdeel ("onderdeel a, onder
 * no article, lid or onderdeel is inserted, so no free-number check is needed;
   the full new text of lid 1 was produced by applying the two replacements to
   the XML text (script), quoted above.
+
+## Second reading
+
+A separate pass after Green, re-fetching the official texts instead of using
+the working copies: BWB XML of BWBR0011353 2026-02-21_0 (latest in the version
+list) and 2026-01-01_1 (byte-identical to `sources/`), the 2011-01-01_0 and
+2012-01-01_0 versions, the Wet Vpb 1969 (BWBR0002672, 2026-01-01_0), and from
+repository.overheid.nl Stb. 2002, 615, Stb. 2003, 526, Stb. 2011, 562, Stb.
+2013, 565 and Kamerstukken II 2010/11, 32 810, nr. 3. Every quote in this
+write-up was checked whitespace-normalised by script against those files:
+
+* verbatim: art. 10.10 lid 1 (complete), art. 3.45 lid 1 (to "b. gronden,"),
+  lid 4 and lid 5, art. 3.11 lid 1, art. 3.51, the 28% row of art. 3.41 lid 2
+  (2026-02-21_0); "in afwijking van artikel 3.45, eerste lid, onderdeel b, onder
+  2°, en derde lid, onderdeel b," (2011-01-01_0); "[...] onderdeel b, en vierde
+  lid, onderdeel b," and the BWB remark "Abusievelijk [...] niet geheel juist
+  is." (2012-01-01_0); titles and dates of Stb. 2003, 526, 2011, 562 and 2013,
+  565; art. I onderdeel CC onder 1 (2011), onderdeel Ka and onderdeel D onder 1
+  (2013), onderdeel J (2003); the two MvT sentences; art. 8 lid 1 Wet Vpb 1969
+  names 10.10;
+* the amendment lint (`make lint`) re-run: same result.
+
+Corrected during this pass: the Red commit dated the "onder 2°" wording from
+2003 (Stb. 2002, 615). Stb. 2002, 615 only renumbered the lid; the wording is
+already in the oldest BWB version, 2002-04-01, as lid 2. The text above and the
+index now say 2002 to 2011. The Rocq name `afwijking_2003_2011_hernummerd` is
+kept (its content, the lettering mapping, is unaffected; renaming would change
+statements). Not re-done: the yearly scan of 2003 to 2026 (done once; the
+changed versions are listed in the extract). Still **reading**: that the
+bosbedrijf extension is unintended (it rests on the MvT of 32 810 and the BWB
+remark, not on a statement by the legislature about onder 1°), and that the
+2012-2013 consolidated text was or was not the legal text.
+
+## Refactor
+
+* `voor_alle_bm`, `voor_alle_aftrek` (new, in `InvesteringsaftrekCaribisch.v`):
+  boolean checks over all 2^9 fact patterns and the three aftrekken, with the
+  soundness lemmas `voor_alle_bools_juist`, `voor_alle_bm_juist`,
+  `voor_alle_aftrek_juist`, and a tactic `beslis_alle` that runs a check by
+  `vm_compute` and returns its instance. The six statements proved by
+  splitting into 512 or 1536 goals (`vi_verschil_alleen_bosbedrijf`,
+  `vi_tekst_2026_ruimer`, `vi_tekst_2026_negeert_bosbedrijf`,
+  `vi_nieuw_als_binnenland_zonder_dta`, `vi_nieuw_bosbedrijf_uitgesloten`,
+  `vi_nieuw_behoud`) now use it. Compile time of the two files on the box: 3,7 s
+  to 0,6 s and 1,5 s to 0,8 s.
+* `Open Scope Z_scope` in the Red file became `Local Open Scope Z_scope`: the
+  scope leaked into every importer (the Green file needed `2%nat` because of
+  it); the workaround is gone, and one `0` in `vi_nieuw_qex` now carries `%Z`
+  (same elaborated statement).
+* Before the push, the scaling constant of the Red file was renamed from `S` to
+  `S_kia` in the (then unpushed) Red and Green commits: `make statements-diff
+  BASE=c08f1d7` showed that a second `S` made three cycle-4 statements print
+  differently (`Params2026.S` shadowed). Not a refactor of pushed code, but
+  recorded here.
+* Nothing else touched. `make statements-diff BASE=2c2dc29` (the Green commit):
+  all 613 statements unchanged (616 now); `make statements-diff BASE=c08f1d7`
+  (the base of this PR): all 595 unchanged. Build, `make check-admits` and
+  `make audit` (347 headline, 616 overall, all closed) pass.
+
+## Not checked
+
+The parliamentary history beyond the MvT of the Fiscale verzamelwet 2011 (32 810,
+nr. 3) and a search for "10.10" in the MvT of the Belastingplan 2014 (33 752, nr.
+3): nota's van wijziging, the original Wet IB 2001 and Stb. 2001, 491, the
+Fiscale verzamelwet 2010 itself, and the Vpb side were not read. No case law, no
+Belastingdienst practice (whether bosbedrijf assets in a Caribbean vaste
+inrichting get the aftrek in practice is not known), and no check whether any
+such enterprise exists. No claim is made about how a court would read the
+2012-2013 text.
