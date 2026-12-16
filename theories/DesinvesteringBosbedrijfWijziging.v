@@ -48,8 +48,29 @@ Definition lid3_d (o : Overgang) : bool :=
   && (bestemming_gewijzigd o || bos_weer_vrijgesteld o).
 
 (** Art. 3.47 lid 3 as amended: onderdelen a to c unchanged, plus d. *)
-Definition gelijkgesteld_nieuw (o : Overgang) : bool :=
-  gelijkgesteld_2026 o || lid3_d o.
+Definition lid3_nieuw : list Gelijkstelling := lid3_2026 ++ [ mkG 4 lid3_d ].
+
+Definition gelijkgesteld_nieuw (o : Overgang) : bool := gelijkgesteld_met lid3_nieuw o.
+
+(** d is the fourth onderdeel, after a to c (in the model: new and free). *)
+Lemma lid3_nieuw_letters : map g_letter lid3_nieuw = [1; 2; 3; 4]%nat.
+Proof. reflexivity. Qed.
+
+Lemma gelijkgesteld_nieuw_eq : forall o,
+  gelijkgesteld_nieuw o = gelijkgesteld_2026 o || lid3_d o.
+Proof.
+  intros o. unfold gelijkgesteld_nieuw, lid3_nieuw. rewrite gelijkgesteld_met_app.
+  f_equal. unfold gelijkgesteld_met. cbn. apply orb_false_r.
+Qed.
+
+(** Under onderdeel d, a change of destination into onder 1° is the same
+    pattern as onderdeel c for onder 2°. *)
+Lemma lid3_d_door_bestemming : forall o,
+  door_bestemming omschrijving_1a1 o = true -> lid3_d o = true.
+Proof.
+  intros o H. unfold door_bestemming in H. apply andb_true_iff in H as [Hb Hg].
+  unfold lid3_d. now rewrite Hg, Hb.
+Qed.
 
 Local Open Scope Z_scope.
 
@@ -74,7 +95,7 @@ Proof. reflexivity. Qed.
 (** The amendment only adds: every current deemed vervreemding stays one. *)
 Theorem dv_nieuw_uitbreiding : forall o,
   gelijkgesteld_2026 o = true -> gelijkgesteld_nieuw o = true.
-Proof. intros o H. unfold gelijkgesteld_nieuw. rewrite H. reflexivity. Qed.
+Proof. intros o H. rewrite gelijkgesteld_nieuw_eq, H. reflexivity. Qed.
 
 (** And it adds nothing outside onder 1°: when the asset does not come to
     fall under onder 1°, the amended rule is the current one. *)
@@ -82,7 +103,7 @@ Theorem dv_nieuw_elders_gelijk : forall o,
   gaat_voldoen omschrijving_1a1 (voor o) (na o) = false ->
   gelijkgesteld_nieuw o = gelijkgesteld_2026 o.
 Proof.
-  intros o H. unfold gelijkgesteld_nieuw, lid3_d. rewrite H.
+  intros o H. rewrite gelijkgesteld_nieuw_eq. unfold lid3_d. rewrite H.
   apply orb_false_r.
 Qed.
 
@@ -101,9 +122,10 @@ Theorem dv_nieuw_1_en_2_gelijk : forall o,
   gaat_voldoen omschrijving_1a1 (voor o) (na o) = true \/ gaat_voldoen omschrijving_1a2 (voor o) (na o) = true ->
   gelijkgesteld_nieuw o = true.
 Proof.
-  intros o Hb [H|H]; unfold gelijkgesteld_nieuw, lid3_d, gelijkgesteld_2026.
-  - rewrite H, Hb. now rewrite !orb_true_r.
-  - rewrite H, Hb. now rewrite !orb_true_r.
+  intros o Hb [H|H]; rewrite gelijkgesteld_nieuw_eq.
+  - rewrite (lid3_d_door_bestemming o) by (unfold door_bestemming; now rewrite Hb, H).
+    apply orb_true_r.
+  - rewrite gelijkgesteld_2026_formule, H, Hb. now rewrite !orb_true_r.
 Qed.
 
 (** An event that leaves every fact of the asset as it was and withdraws

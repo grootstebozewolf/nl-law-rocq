@@ -426,3 +426,10 @@ Print Assumptions dv_nieuw_bijtelling_elders_gelijk.
 Print Assumptions dv_nieuw_1_en_2_gelijk.
 Print Assumptions dv_nieuw_niets_veranderd.
 Print Assumptions dv_nieuw_d_alleen_bij_overgang.
+
+(** Cycle 11 Refactor: art. 3.47 lid 3 as a list of onderdelen; current and amended lid 3 as instances. *)
+Print Assumptions gelijkgesteld_met_app.
+Print Assumptions gelijkgesteld_2026_formule.
+Print Assumptions lid3_nieuw_letters.
+Print Assumptions gelijkgesteld_nieuw_eq.
+Print Assumptions lid3_d_door_bestemming.

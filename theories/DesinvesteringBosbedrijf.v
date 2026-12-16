@@ -101,12 +101,49 @@ Record Overgang : Type := mkOv {
   bestemming_gewijzigd : bool   (* "het wijzigen van de bestemming van een goed" *)
 }.
 
+(** "het wijzigen van de bestemming van een goed zodanig dat dit gaat
+    voldoen aan de omschrijving van [om]": the pattern of lid 3 b and c. *)
+Definition door_bestemming (om : GoedStand -> bool) (o : Overgang) : bool :=
+  bestemming_gewijzigd o && gaat_voldoen om (voor o) (na o).
+
+(** Art. 3.47 lid 3 as DATA: a list of onderdelen, each with its letter
+    (1 = a, 2 = b, ...) and the events it treats as a vervreemding.  An
+    event is a deemed vervreemding if some onderdeel catches it.  The current
+    and the amended lid 3 (Green) are two such lists. *)
+Record Gelijkstelling : Type := mkG { g_letter : nat; g_treft : Overgang -> bool }.
+
+Definition gelijkgesteld_met (lid3 : list Gelijkstelling) (o : Overgang) : bool :=
+  existsb (fun g => g_treft g o) lid3.
+
+Lemma gelijkgesteld_met_app : forall l1 l2 o,
+  gelijkgesteld_met (l1 ++ l2) o = gelijkgesteld_met l1 o || gelijkgesteld_met l2 o.
+Proof. intros. unfold gelijkgesteld_met. apply existsb_app. Qed.
+
 (** Art. 3.47 lid 3 as in force (2014 to 2026 lettering). *)
-Definition gelijkgesteld_2026 (o : Overgang) : bool :=
+Definition lid3_a (o : Overgang) : bool := onttrokken o.
+Definition lid3_b (o : Overgang) : bool :=
+  door_bestemming omschrijving_2a o || door_bestemming omschrijving_4a o.
+Definition lid3_c (o : Overgang) : bool := door_bestemming omschrijving_1a2 o.
+
+Definition lid3_2026 : list Gelijkstelling :=
+  [ mkG 1 lid3_a; mkG 2 lid3_b; mkG 3 lid3_c ].
+
+Definition gelijkgesteld_2026 (o : Overgang) : bool := gelijkgesteld_met lid3_2026 o.
+
+(** The list says what the text says, written out. *)
+Lemma gelijkgesteld_2026_formule : forall o,
+  gelijkgesteld_2026 o =
   onttrokken o
   || (bestemming_gewijzigd o
       && (gaat_voldoen omschrijving_2a (voor o) (na o) || gaat_voldoen omschrijving_4a (voor o) (na o)))
   || (bestemming_gewijzigd o && gaat_voldoen omschrijving_1a2 (voor o) (na o)).
+Proof.
+  intros o. unfold gelijkgesteld_2026, gelijkgesteld_met, lid3_2026, lid3_a, lid3_b,
+    lid3_c, door_bestemming; cbn.
+  destruct (onttrokken o), (bestemming_gewijzigd o), (gaat_voldoen omschrijving_2a (voor o) (na o)),
+    (gaat_voldoen omschrijving_4a (voor o) (na o)), (gaat_voldoen omschrijving_1a2 (voor o) (na o));
+    reflexivity.
+Qed.
 
 Local Open Scope Z_scope.
 

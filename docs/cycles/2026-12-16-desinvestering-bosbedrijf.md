@@ -245,8 +245,75 @@ consolidation 2026-02-21_0 has the same text for art. 3.11, 3.43, 3.45 and
   a, onder 1°" is the bosbedrijf exclusion, "artikel 3.11, eerste lid" the
   exemption itself.
 
-## Not checked (Red)
+## Refactor
 
-The parliamentary history of the Wet IB 2001 (Kamerstukken 26 727) and of art.
-11a Wet IB 1964 was not read; no case law, no Belastingdienst practice, no
-literature beyond a search-result excerpt.
+What changed, without changing any statement (`make statements-diff
+BASE=<Green commit>` and `BASE=dd0d277`, the base of this PR: every statement
+unchanged):
+
+* **Art. 3.47 lid 3 as data.** The Red file wrote lid 3 as one boolean
+  formula and the Green file added onderdeel d by an `||`. Now lid 3 is a list
+  of onderdelen (`Gelijkstelling`: letter and the events it catches) and
+  `gelijkgesteld_met` asks whether some onderdeel catches the event; the
+  current lid 3 is `lid3_2026 = [a; b; c]` and the amended one is
+  `lid3_nieuw = lid3_2026 ++ [d]`, so the amendment is visibly an insertion
+  after onderdeel c (`lid3_nieuw_letters`: letters 1 to 4). The shared pattern
+  of onderdelen b, c and d ("het wijzigen van de bestemming [...] zodanig dat
+  dit gaat voldoen aan de omschrijving van ...") is one definition,
+  `door_bestemming`. Lemmas: `gelijkgesteld_met_app` (a list split in two),
+  `gelijkgesteld_2026_formule` (the list is the written-out text, so the
+  change is proved harmless), `gelijkgesteld_nieuw_eq` (amended = current or
+  d), `lid3_d_door_bestemming` (d covers the bestemming pattern of c, for
+  onder 1°). The Green proofs now go through these lemmas instead of
+  unfolding.
+* **Second-reading tool.** `scripts/check_quotes.py` (`make quotes
+  DOC=<write-up> [XML=<file>]`) checks that every "> **Art. N** ..." quote of
+  a write-up is verbatim in the official XML (fragments split at "[...]", lid
+  and onderdeel markers ignored). Run on this write-up against the
+  2026-01-01_1 copy in `sources/` and a fresh download of 2026-02-21_0: 6 of 6
+  fragments verbatim. Run on yesterday's write-up (cycle 10): 6 of 6 verbatim.
+  Not in CI (needs python3), like `make lint`.
+
+* **Checks.** `make statements-diff` against the Green commit (634
+  statements), the Red commit (625) and the base `dd0d277` (616): all
+  unchanged. Build, `make check-admits`, `make audit` (370 headline, 639
+  overall, all closed) and `make lint` pass. Note for later cycles: before the
+  first push the Red and Green files used the names `Stand` and
+  `onderdeel_a`/`_c`, which already exist in `RoerendeZaken`/`EigendomVoorbeelden`
+  and `CombinatiekortingGelijk`; since `scripts/statements.sh` imports every
+  module and prints names unqualified, that shadowing made statements-diff
+  report other modules' statements as changed. They were renamed
+  (`GoedStand`, `lid3_a` to `lid3_d`) in the unpushed commits; nothing that was
+  ever pushed was renamed.
+
+## Second reading
+
+A separate re-read on 2026-12-16 against freshly downloaded official texts
+(BWBR0011353 2026-02-21_0, the latest consolidation; Stb. 2013, 565 XML and
+Stb. 2000, 215 HTML from zoek.officielebekendmakingen.nl; Wet Vpb 1969
+BWBR0002672 2026-01-01_0):
+
+* the statute quotes of this write-up: verbatim (`make quotes`, see above);
+* art. 3.47 lid 3 onderdeel c in the original text: "[...] artikel 3.45, eerste
+  lid, onderdeel b, onder 2°.", with the bosbedrijf exclusion already in art.
+  3.45 lid 1 onderdeel b onder 1°: confirmed;
+* Stb. 2013, 565 art. I, onderdeel E (relettering of 3.47 lid 3 b and c) and
+  onderdeel D, 1 (3.45 lid 1 onderdeel a vervalt, relettering): confirmed
+  verbatim; in werking 2014-01-01 (art. XXXVII);
+* art. 8 lid 1 Wet Vpb 1969 names art. 3.11 and "3.31 tot en met 3.52": confirmed;
+* the lint of the amendment re-run against the 2026-02-21_0 text (identical
+  for art. 3.11, 3.43, 3.45, 3.47): all pass.
+
+Not re-checked by a second reading: the version history 2002-2026 (read from
+BWB copies downloaded in earlier cycles, one pass) and the claim that the gap
+is unintended (reading).
+
+## Not checked
+
+The parliamentary history was not read: not the Wet IB 2001 (Kamerstukken 26
+727), not art. 11a Wet IB 1964, not the Belastingplan 2014 beyond the
+wijzigingsopdracht itself. No case law was searched beyond one web search
+(which returned only statute texts and a commentary excerpt), no Belastingdienst
+practice (whether inspecteurs already claw back in such cases, e.g. through
+"onttrekken", is not known), no literature beyond the search-result excerpt of
+the Vakstudie. No claim is made about how a court would decide QEX 1 or 2 today.
