@@ -175,6 +175,76 @@ not depend on this: nothing moves.
   correspond to art. 11a lid 2 Wet IB 1964; that text was not read, so whether
   the gap dates from before 2001 is not determined.
 
+## Green: the proposed amendment (`theories/DesinvesteringBosbedrijfWijziging.v`)
+
+Suggested wetswijziging:
+
+> Artikel 3.47, derde lid, van de Wet inkomstenbelasting 2001 wordt als volgt
+> gewijzigd:
+>
+> 1. In onderdeel b wordt «vierde lid, onderdeel a, en» vervangen door:
+>    vierde lid, onderdeel a,.
+> 2. In onderdeel c wordt «onder 2°.» vervangen door: onder 2°, en.
+> 3. Na onderdeel c wordt een onderdeel toegevoegd, luidende:
+>
+>    d. het gaan voldoen van een goed aan de omschrijving van artikel 3.45,
+>    eerste lid, onderdeel a, onder 1°, doordat de bestemming van het goed
+>    wordt gewijzigd of doordat artikel 3.11, eerste lid, weer op de
+>    belastingplichtige van toepassing wordt.
+
+Why this form. Onderdeel d names both ways in which an asset can come to fall
+under onder 1° (its use changes, or the voordelen become exempt again at the
+end of a verzoek under art. 3.11 lid 2); onderdeel c is left as it is, so that
+the minister's power of lid 7 ("het derde lid, onderdeel c") keeps its present
+reach, matching art. 3.45 lid 5, which also covers onder 2° only. Lid 4 (the
+waarde in het economische verkeer as overdrachtsprijs) applies to d without
+change. Art. 3.43 lid 2 (the reverse change as an investment) is not extended;
+whether it should be is a policy question this cycle does not answer.
+
+What is proved (relative to the model of the Red file; the facts and the
+open-textured notions stay inputs):
+
+| Theorem | Statement |
+|---|---|
+| `dv_nieuw_qex_bert` | QEX 1 resolved: Bert's move into the bosbedrijf gives € 11.200, the same as Carla's move abroad |
+| `dv_nieuw_qex_dirk` | QEX 2 resolved: the end of Dirk's verzoek gives € 12.600 (28% of € 45.000) |
+| `dv_nieuw_na_termijn` | after the five years of lid 2 still nothing |
+| `dv_nieuw_uitbreiding` | every current deemed vervreemding stays one |
+| `dv_nieuw_elders_gelijk` | for every event by which the asset does not come to fall under onder 1°, the amended lid 3 is the current one |
+| `dv_nieuw_bijtelling_elders_gelijk` | the same for the bijtelling, for every amount and term |
+| `dv_nieuw_1_en_2_gelijk` | a change of destination into onder 1° or into onder 2° is a deemed vervreemding |
+| `dv_nieuw_niets_veranderd` | an event that changes no fact and withdraws nothing is no vervreemding, amended or current |
+| `dv_nieuw_d_alleen_bij_overgang` | d does not catch an asset that already fell under onder 1° (and so had no aftrek) |
+
+Names: "elders_gelijk" is conditional on the stated hypothesis (not coming
+under onder 1°); nothing is claimed about practice or about the reverse
+direction of art. 3.43 lid 2.
+
+### Lint (against the BWB XML, `make lint`, lines `2026-12-16` in `lint.tsv`)
+
+Checked against `sources/BWBR0011353_2026-01-01_1.xml`; the latest
+consolidation 2026-02-21_0 has the same text for art. 3.11, 3.43, 3.45 and
+3.47 (compared lid by lid). Result: **all pass**.
+
+* art. 3.47 lid 3: «vierde lid, onderdeel a, en» occurs exactly once (in
+  onderdeel b); «onder 2°.» occurs exactly once and onderdeel c exists (it is
+  the end of c); onderdeel d does not exist yet (new and free; the linter now
+  checks inserted onderdelen with a `!` path, e.g. `!d`).
+* art. 3.47 lid 4 (overdrachtsprijs for "het derde lid") and lid 7 («het derde
+  lid, onderdeel c, of het zesde lid», deliberately unchanged) exist verbatim.
+* the cited art. 3.45, eerste lid, onderdeel a, onder 1° exists (path `a/1`),
+  with the words "voor de uitoefening van het bosbedrijf als bedoeld in
+  artikel 3.11, eerste lid, tenzij [...] tot de winst behoren"; art. 3.45 lid 5
+  covers «het eerste lid, onderdeel a, onder 2°, en het vierde lid, onderdeel
+  a,» only.
+* the cited art. 3.11, eerste lid, exists («Tot de winst behoren niet voordelen
+  uit bosbedrijf.»); "weer [...] van toepassing" follows lid 3 («het eerste lid
+  weer van toepassing is») and the verzoek of lid 2 («kan de inspecteur
+  verzoeken om het eerste lid op hem niet van toepassing te doen zijn»).
+* cross-references point where intended: "artikel 3.45, eerste lid, onderdeel
+  a, onder 1°" is the bosbedrijf exclusion, "artikel 3.11, eerste lid" the
+  exemption itself.
+
 ## Not checked (Red)
 
 The parliamentary history of the Wet IB 2001 (Kamerstukken 26 727) and of art.

@@ -11,7 +11,7 @@ From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
-From NLLaw Require Import DesinvesteringBosbedrijf.
+From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -415,3 +415,14 @@ Print Assumptions dv_qex_verzoek_eindigt.
 Print Assumptions dv_lid3_blind_voor_bosbedrijf.
 Print Assumptions dv_alleen_bos_nooit_gelijkgesteld.
 Print Assumptions dv_asymmetrie.
+
+(** Cycle 11 Green: art. 3.47 lid 3, new onderdeel d (onder 1° of art. 3.45 lid 1 a, by a change of destination or the end of a 3.11 lid 2 verzoek). *)
+Print Assumptions dv_nieuw_qex_bert.
+Print Assumptions dv_nieuw_qex_dirk.
+Print Assumptions dv_nieuw_na_termijn.
+Print Assumptions dv_nieuw_uitbreiding.
+Print Assumptions dv_nieuw_elders_gelijk.
+Print Assumptions dv_nieuw_bijtelling_elders_gelijk.
+Print Assumptions dv_nieuw_1_en_2_gelijk.
+Print Assumptions dv_nieuw_niets_veranderd.
+Print Assumptions dv_nieuw_d_alleen_bij_overgang.

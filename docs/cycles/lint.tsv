@@ -1,4 +1,4 @@
-# Amendment lint targets, one per line: cycle<TAB>xml<TAB>artikel<TAB>lid (- = none)<TAB>anchor[<TAB>onderdeel path, e.g. a/2]
+# Amendment lint targets, one per line: cycle<TAB>xml<TAB>artikel<TAB>lid (- = none)<TAB>anchor[<TAB>onderdeel path, e.g. a/2; !d = inserted, must be free]
 # Checked by `make lint` (scripts/lint_amendment.py, needs python3; not run in CI).
 2026-12-08	sources/BWBR0011353_2026-01-01_1.xml	2.10	1	dat het in kolom I vermelde bedrag te boven gaat
 2026-12-08	sources/BWBR0011353_2026-01-01_1.xml	2.10a	1	dat het in kolom I vermelde bedrag te boven gaat
@@ -33,3 +33,13 @@
 2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.45	5	het eerste lid, onderdeel a, onder 2°, en het vierde lid, onderdeel a,
 2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.51	-	De investeringsaftrek en de desinvesteringsbijtelling vinden plaats volgens de regels voor het tijdvak waarin de investering heeft plaatsgevonden.
 2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.41	2	Bij een investeringsbedrag in een kalenderjaar van
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.47	3	vierde lid, onderdeel a, en
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.47	3	onder 2°.	c
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.47	3	Met vervreemding wordt gelijkgesteld:	!d
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.47	4	Voor de toepassing van het derde lid geldt de waarde in het economische verkeer van het goed als overdrachtsprijs.
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.47	7	het derde lid, onderdeel c, of het zesde lid
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.45	1	voor de uitoefening van het bosbedrijf als bedoeld in artikel 3.11, eerste lid, tenzij de voordelen daaruit volgens artikel 3.11, tweede lid, tot de winst behoren	a/1
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.45	5	het eerste lid, onderdeel a, onder 2°, en het vierde lid, onderdeel a,
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.11	1	Tot de winst behoren niet voordelen uit bosbedrijf.
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.11	2	kan de inspecteur verzoeken om het eerste lid op hem niet van toepassing te doen zijn
+2026-12-16	sources/BWBR0011353_2026-01-01_1.xml	3.11	3	het eerste lid weer van toepassing is
