@@ -1,7 +1,8 @@
 #!/bin/sh
 # Axiom audit.  Run after `make`.
 #  0. Every theories/*.v is listed in _CoqProject (else it is not checked),
-#     and every docs/cycles write-up is linked from docs/cycles/README.md.
+#     every docs/cycles write-up is linked from docs/cycles/README.md, and
+#     no two modules declare the same name (scripts/unique-names.sh).
 #  1. theories/Assumptions.v (the headline list): every `Print Assumptions`
 #     must print "Closed under the global context".
 #  2. Every Theorem/Lemma/Example/Corollary/Fact/Remark/Proposition in the
@@ -38,6 +39,9 @@ for d in docs/cycles/2*.md; do
   [ -e "$d" ] || continue
   grep -qF "($(basename "$d"))" docs/cycles/README.md || { echo "audit: $d is not in docs/cycles/README.md"; exit 1; }
 done
+
+# 0c. No two modules declare the same name (see scripts/unique-names.sh).
+sh scripts/unique-names.sh
 
 cp theories/Assumptions.v "$work/Headline.v"
 check "$work/Headline.v" headline

@@ -139,11 +139,12 @@ would claw back everything and the QEX would turn on onderdeel a instead.
 
 * **Stb. 2000, 215** (Wet IB 2001, in werking 2001-01-01), art. 3.47 lid 3 b:
   "artikel 3.45, tweede en derde lid", with lid 2 the KIA exclusion for
-  assets leased to third parties and lid 3 the EIA/MIA exclusion for assets
-  leased to non-residents or relieved enterprises (texts as in the first BWB
-  version, 2002-04-01_0; the Stb. 2000, 215 text of lid 3 b was read in cycle
-  11). The structure of the defect (one onderdeel for both, one percentage in
-  lid 1) is in the original text.
+  assets leased to third parties and lid 3 the EIA exclusion for assets
+  leased to non-residents or relieved enterprises (read in the official HTML
+  of Stb. 2000, 215; in the first BWB version, 2002-04-01_0, lid 3 also names
+  the milieu-investeringsaftrek, with Stb. 2000, 216 as the BWB bron of the
+  article, not read). The structure of the defect (one onderdeel for two
+  per-kind exclusions, one percentage in lid 1) is in the original text.
 * **Stb. 2009, 609** (Belastingplan 2010, in werking 2010-01-01), art. I J:
   «tweede en derde lid» → «tweede lid, onderdeel a, en derde lid»; the MvT
   calls it "technisch van aard", a follow-up of the rewording of art. 3.45 lid 2
@@ -235,6 +236,64 @@ download of 2026-02-21_0 (the latest consolidation). Result: **all pass**.
   "vierde lid, onderdeel a" the EIA/MIA exclusion for assets leased to
   non-residents or relieved enterprises (not lid 4 b, the € 2.500 limit).
 
+## Refactor
+
+What changed, without changing any statement (`make statements-diff
+BASE=<Green commit c1b775a>`, `BASE=<Red commit bb5307b>` and `BASE=9ea7c54`,
+the base of this PR: every statement unchanged, 660 / 649 / 639 statements):
+
+* **Lid 1 as lemmas.** Three generic lemmas on the bijtelling of art. 3.47
+  lid 1, 2 and 4 in `DesinvesteringBosbedrijf.v`, where `bijtelling` is
+  defined: `bijtelling_alles_of_niets` (for a given event the bijtelling is
+  nothing or the whole share: the core of today's defect, now a lemma the
+  Red QEX `pa_qex_elke_lezing` is proved from instead of by unfolding),
+  `bijtelling_regel_ext` (the bijtelling depends on the rule only through its
+  verdict on the event) and `bijtelling_mono_aftrek` (more aftrek, no less
+  bijtelling).
+* **The Green proofs through structure.** `bijtelling_pa_formule` (the amended
+  rule is the current bijtelling with the per-kind aftrek),
+  `aftrek_per_soort_totaal` (where a or c, or both exclusions, apply: the
+  whole aftrek), `aftrek_per_soort_le` (never more than the whole) and
+  `lid3_b_conj_le` (outside onderdeel b the conjunctive reading does not catch
+  the event either). `pn_a_of_c_gelijk`, `pn_beide_gelijk`,
+  `pn_niet_meer_dan_disjunctief` and `pn_zonder_b_gelijk` are now short
+  proofs from these lemmas instead of case splits over the whole definition.
+* **Name guard.** `scripts/unique-names.sh`, run by `make audit` (so in CI),
+  fails if two modules of `_CoqProject` declare the same top-level name
+  (definitions, theorems, records, their constructors and fields). This is the
+  trap cycle 11 fell into before its first push: `scripts/statements.sh`
+  prints names unqualified, so a later module that shadows a name makes
+  statements-diff report other modules' statements as changed. The eight
+  names already declared twice (`Casus`, `mkCasus`, `casus_wf`, `G`, `P`,
+  `beeld`, `gdec`, `pdec`, in case and example files) are grandfathered in
+  `scripts/unique-names.allow`. Tested both ways: passes on the tree (1274
+  names), fails on a copy with a duplicate `bm_van`.
+
+* **Checks.** Build, `make check-admits`, `make audit` (398 headline, 667
+  overall, all closed; unique names pass), `make lint` and `make quotes` on
+  this write-up pass. Compile time of the two new files is under a second.
+
+## Second reading
+
+A separate re-read on 2026-12-17 against freshly downloaded official texts
+(BWBR0011353 2026-02-21_0, the latest consolidation; Stb. 2009, 609, 2010,
+871, 2011, 562, 2013, 565 XML and Stb. 2000, 215 HTML from
+zoek.officielebekendmakingen.nl):
+
+* the statute quotes of this write-up: verbatim (`make quotes`, 5 of 5
+  fragments, against both the copy in `sources/` and 2026-02-21_0);
+* the lint of the amendment against 2026-02-21_0: all pass;
+* Stb. 2000, 215: «gaat voldoen aan de omschrijving van artikel 3.45, tweede en
+  derde lid», with lid 2 (KIA, derden) and lid 3 (EIA, non-residents):
+  confirmed;
+* Stb. 2009, 609 art. I J, Stb. 2010, 871 art. I C, Stb. 2011, 562 art. I K
+  and art. XXVI lid 4 (retroactive to 2010-12-01), Stb. 2013, 565 art. I E 1:
+  each wijzigingsopdracht confirmed verbatim.
+
+Not re-checked by a second reading: the BWB version history (one pass over the
+locally held versions), the claim that KIA and EIA are combined on one asset in
+practice, and the reading that the "en" is a list habit.
+
 ## Provenance of the findings
 
 * **proved in Rocq**: the QEX in both readings and for every reading
@@ -243,14 +302,16 @@ download of 2026-02-21_0 (the latest consolidation). Result: **all pass**.
   where a, c or both exclusions apply, never above the disjunctive reading,
   per kind as art. 3.45 from own use, composes with cycle 11), relative to the
   model above.
-* **reading**: the lint of the amendment (by script against the official XML)
-  and its composition with cycle 11's amendment.
+* **second reading**: statute quotes, the lint against the latest
+  consolidation, the five wijzigingsopdrachten and the original text (see
+  above).
+* **reading**: the composition with cycle 11's amendment (one script run).
 * **reading**: that KIA and EIA are combined on one asset in practice; that
   art. 3.47 lid 1 "investeringsaftrek" means the sum of the kinds (art. 3.40);
-  the version history and attribution; that the "en" is a drafting habit for a
-  list of references rather than a deliberate conjunction.
+  the version history; that the "en" is a drafting habit for a list of
+  references rather than a deliberate conjunction.
 
-## Not checked (so far)
+## Not checked
 
 Parliamentary history: only the two MvT passages above and one passage of the
 MvT Belastingplan 2010 on how the "gelijke percentage" of lid 1 is computed for

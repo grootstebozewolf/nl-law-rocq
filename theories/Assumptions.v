@@ -458,3 +458,12 @@ Print Assumptions pn_beide_gelijk.
 Print Assumptions pn_niet_meer_dan_disjunctief.
 Print Assumptions pn_volgt_3_45_vanuit_eigen_gebruik.
 Print Assumptions pn_met_onderdeel_d.
+
+(** Cycle 12 Refactor: generic lemmas on the bijtelling of art. 3.47 lid 1 (all or nothing, depends on the verdict only, monotone in the aftrek) and the per-kind aftrek. *)
+Print Assumptions bijtelling_alles_of_niets.
+Print Assumptions bijtelling_regel_ext.
+Print Assumptions bijtelling_mono_aftrek.
+Print Assumptions bijtelling_pa_formule.
+Print Assumptions aftrek_per_soort_totaal.
+Print Assumptions aftrek_per_soort_le.
+Print Assumptions lid3_b_conj_le.

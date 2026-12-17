@@ -90,6 +90,42 @@ Theorem pn_na_termijn :
   bijtelling_pa vol_2026 femke_2027 femke_aftrek 5000000 4000000 false = 0.
 Proof. reflexivity. Qed.
 
+(** The amended rule, written as the current bijtelling with the per-kind
+    aftrek: all theorems below go through this and the lemmas on
+    [bijtelling] in [DesinvesteringBosbedrijf]. *)
+Lemma bijtelling_pa_formule : forall o a i w t,
+  bijtelling_pa vol_2026 o a i w t = bijtelling gelijkgesteld_2026 o (aftrek_per_soort vol_2026 o a) i w t.
+Proof. intros. apply bijtelling_regel_ext, gelijkgesteld_pa_2026. Qed.
+
+(** Where a or c applies, or the asset comes under both exclusions, the
+    per-kind aftrek is the whole aftrek. *)
+Lemma aftrek_per_soort_totaal : forall vol o a,
+  gelijkgesteld_met vol o = true
+  \/ (door_bestemming omschrijving_2a o = true /\ door_bestemming omschrijving_4a o = true) ->
+  aftrek_per_soort vol o a = af_totaal a.
+Proof.
+  intros vol o a [H | [H2 H4]]; unfold aftrek_per_soort; [now rewrite H|].
+  rewrite H2, H4. now destruct (gelijkgesteld_met vol o).
+Qed.
+
+(** And never more than the whole aftrek, for non-negative amounts. *)
+Lemma aftrek_per_soort_le : forall vol o a,
+  0 <= af_kia a -> 0 <= af_eia_mia a -> aftrek_per_soort vol o a <= af_totaal a.
+Proof.
+  intros vol o a Hk He. unfold aftrek_per_soort, af_totaal.
+  destruct (gelijkgesteld_met vol o), (door_bestemming omschrijving_2a o),
+    (door_bestemming omschrijving_4a o); lia.
+Qed.
+
+(** Outside onderdeel b, the conjunctive reading of the current text does
+    not catch the event either. *)
+Lemma lid3_b_conj_le : forall o, lid3_b o = false -> lid3_b_conj o = false.
+Proof.
+  intros o. unfold lid3_b, lid3_b_conj, door_bestemming, gaat_voldoen.
+  destruct (bestemming_gewijzigd o), (omschrijving_2a (voor o)), (omschrijving_4a (voor o)),
+    (omschrijving_2a (na o)), (omschrijving_4a (na o)); cbn; easy.
+Qed.
+
 (** Unchanged where onderdeel b does not apply: equal to the current rule,
     in either reading of the "en". *)
 Theorem pn_zonder_b_gelijk : forall o a i w t,
@@ -97,19 +133,17 @@ Theorem pn_zonder_b_gelijk : forall o a i w t,
   bijtelling_pa vol_2026 o a i w t = bijtelling_lid1 gelijkgesteld_2026 o a i w t
   /\ bijtelling_pa vol_2026 o a i w t = bijtelling_lid1 gelijkgesteld_2026_conj o a i w t.
 Proof.
-  intros o a i w t Hb.
-  assert (Hc : lid3_b_conj o = false).
-  { revert Hb. unfold lid3_b, lid3_b_conj, door_bestemming, gaat_voldoen.
-    destruct (bestemming_gewijzigd o), (omschrijving_2a (voor o)), (omschrijving_4a (voor o)),
-      (omschrijving_2a (na o)), (omschrijving_4a (na o)); cbn; easy. }
-  assert (Hd2 : door_bestemming omschrijving_2a o = false /\ door_bestemming omschrijving_4a o = false).
-  { unfold lid3_b in Hb. now apply orb_false_iff in Hb. }
-  destruct Hd2 as [H2 H4].
-  unfold bijtelling_pa, bijtelling_lid1, bijtelling, aftrek_per_soort.
-  rewrite gelijkgesteld_pa_2026, H2, H4.
-  unfold gelijkgesteld_2026_conj, gelijkgesteld_2026, gelijkgesteld_met, lid3_2026, lid3_2026_conj, vol_2026; cbn.
-  rewrite Hb, Hc.
-  destruct (lid3_a o), (lid3_c o); cbn; split; reflexivity.
+  intros o a i w t Hb. pose proof (lid3_b_conj_le o Hb) as Hc.
+  assert (Hg : gelijkgesteld_2026 o = gelijkgesteld_2026_conj o).
+  { unfold gelijkgesteld_2026_conj, gelijkgesteld_2026, gelijkgesteld_met, lid3_2026, lid3_2026_conj; cbn.
+    now rewrite Hb, Hc. }
+  assert (Ha : aftrek_per_soort vol_2026 o a = af_totaal a \/ gelijkgesteld_2026 o = false).
+  { destruct (gelijkgesteld_met vol_2026 o) eqn:Hv; [left; apply aftrek_per_soort_totaal; now left|].
+    right. rewrite <- gelijkgesteld_pa_2026. unfold gelijkgesteld_pa. now rewrite Hv, Hb. }
+  rewrite bijtelling_pa_formule. unfold bijtelling_lid1.
+  rewrite <- (bijtelling_regel_ext gelijkgesteld_2026 gelijkgesteld_2026_conj o _ i w t Hg).
+  destruct Ha as [-> | Hf]; [split; reflexivity|].
+  unfold bijtelling. rewrite Hf. split; reflexivity.
 Qed.
 
 (** Unchanged where onderdeel a or c applies: the whole percentage. *)
@@ -117,8 +151,8 @@ Theorem pn_a_of_c_gelijk : forall o a i w t,
   gelijkgesteld_met vol_2026 o = true ->
   bijtelling_pa vol_2026 o a i w t = bijtelling_lid1 gelijkgesteld_2026 o a i w t.
 Proof.
-  intros o a i w t H. unfold bijtelling_pa, bijtelling_lid1, bijtelling, aftrek_per_soort.
-  now rewrite gelijkgesteld_pa_2026, H.
+  intros o a i w t H. rewrite bijtelling_pa_formule, aftrek_per_soort_totaal by now left.
+  reflexivity.
 Qed.
 
 (** Unchanged where the asset comes under both lid 2 a and lid 4 a: the
@@ -127,9 +161,8 @@ Theorem pn_beide_gelijk : forall o a i w t,
   door_bestemming omschrijving_2a o = true -> door_bestemming omschrijving_4a o = true ->
   bijtelling_pa vol_2026 o a i w t = bijtelling_lid1 gelijkgesteld_2026 o a i w t.
 Proof.
-  intros o a i w t H2 H4. unfold bijtelling_pa, bijtelling_lid1, bijtelling, aftrek_per_soort.
-  rewrite gelijkgesteld_pa_2026, H2, H4.
-  destruct (gelijkgesteld_met vol_2026 o); reflexivity.
+  intros o a i w t H2 H4. rewrite bijtelling_pa_formule, aftrek_per_soort_totaal by now right.
+  reflexivity.
 Qed.
 
 (** Never more than the current rule read disjunctively, for non-negative
@@ -138,16 +171,8 @@ Theorem pn_niet_meer_dan_disjunctief : forall o a i w t,
   0 <= af_kia a -> 0 <= af_eia_mia a ->
   bijtelling_pa vol_2026 o a i w t <= bijtelling_lid1 gelijkgesteld_2026 o a i w t.
 Proof.
-  intros o a i w t Hk He. unfold bijtelling_pa, bijtelling_lid1, bijtelling.
-  rewrite gelijkgesteld_pa_2026.
-  destruct (gelijkgesteld_2026 o), t; cbn; try lia.
-  destruct (290000 <? w) eqn:Hw; cbn; try lia.
-  destruct (0 <? i) eqn:Hi; cbn; try lia.
-  apply Z.ltb_lt in Hw. apply Z.ltb_lt in Hi.
-  apply Z.div_le_mono; [lia|]. apply Z.mul_le_mono_nonneg_r; [lia|].
-  unfold aftrek_per_soort, af_totaal.
-  destruct (gelijkgesteld_met vol_2026 o), (door_bestemming omschrijving_2a o),
-    (door_bestemming omschrijving_4a o); lia.
+  intros o a i w t Hk He. rewrite bijtelling_pa_formule.
+  apply bijtelling_mono_aftrek, aftrek_per_soort_le; assumption.
 Qed.
 
 (** From own use (no exclusion of art. 3.45 lid 2 a or 4 a before), the

@@ -145,8 +145,9 @@ Theorem pa_qex_elke_lezing : forall gelijk : Overgang -> bool,
   let b := bijtelling_lid1 gelijk femke_2027 femke_aftrek 5000000 4000000 true in
   (b = 0 \/ b = 2720000) /\ b <> 1120000.
 Proof.
-  intros gelijk b. subst b. unfold bijtelling_lid1, bijtelling.
-  destruct (gelijk femke_2027); cbn; split; try (left; reflexivity); try (right; reflexivity); discriminate.
+  intros gelijk b. subst b. unfold bijtelling_lid1.
+  destruct (bijtelling_alles_of_niets gelijk femke_2027 (af_totaal femke_aftrek) 5000000 4000000 true)
+    as [-> | ->]; cbn; split; try (left; reflexivity); try (right; reflexivity); discriminate.
 Qed.
 
 (** Each reading also fails in a case with one kind of aftrek.
