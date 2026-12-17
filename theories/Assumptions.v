@@ -11,7 +11,7 @@ From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
-From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging.
+From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -433,3 +433,15 @@ Print Assumptions gelijkgesteld_2026_formule.
 Print Assumptions lid3_nieuw_letters.
 Print Assumptions gelijkgesteld_nieuw_eq.
 Print Assumptions lid3_d_door_bestemming.
+
+(** Cycle 12 Red: art. 3.47 lid 3 onderdeel b IB 2001 joins the KIA exclusion of art. 3.45 lid 2 a and the EIA/MIA exclusion of lid 4 a; lid 1 claws back one percentage. *)
+Print Assumptions pa_femke_kia.
+Print Assumptions pa_3_45_verhuurd_binnenland.
+Print Assumptions pa_qex_disjunctief.
+Print Assumptions pa_qex_conjunctief.
+Print Assumptions pa_qex_elke_lezing.
+Print Assumptions pa_gijs_kia_nul.
+Print Assumptions pa_gijs_disjunctief.
+Print Assumptions pa_hanna_conjunctief.
+Print Assumptions pa_iris_beide_lezingen.
+Print Assumptions pa_lezingen_verschillen.
