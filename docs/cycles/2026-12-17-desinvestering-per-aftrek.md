@@ -161,11 +161,90 @@ none touched the "en" or lid 1. So: the defect dates from the original text,
 Stb. 2000, 215; the current wording is from Stb. 2013, 565. Whether it goes
 back to art. 11a Wet IB 1964 was not determined.
 
+## Green: the proposed amendment (`theories/DesinvesteringPerAftrekWijziging.v`)
+
+Suggested wetswijziging:
+
+> In artikel 3.47, derde lid, onderdeel b, van de Wet inkomstenbelasting 2001
+> wordt «tweede lid, onderdeel a, en vierde lid, onderdeel a» vervangen door:
+> tweede lid, onderdeel a, of vierde lid, onderdeel a, met dien verstande dat
+> ter zake van deze gelijkstelling voor de toepassing van het eerste lid als
+> investeringsaftrek uitsluitend in aanmerking wordt genomen de
+> kleinschaligheidsinvesteringsaftrek indien het goed gaat voldoen aan de
+> omschrijving van artikel 3.45, tweede lid, onderdeel a, en de
+> energie-investeringsaftrek en de milieu-investeringsaftrek indien het goed
+> gaat voldoen aan de omschrijving van artikel 3.45, vierde lid, onderdeel a.
+
+Why this form. "of" settles the reading; the "met dien verstande" clause makes
+lid 1 take, for this gelijkstelling only, the percentage of the kinds that
+art. 3.45 would refuse for the new destination. Onderdelen a and c (and the
+onderdeel d proposed in cycle 11) keep the whole percentage: "ter zake van
+deze gelijkstelling" ties the restriction to b, so an event that is also an
+onttrekking (a) is clawed back in full under a. Lid 1, 2 and 4 are not
+touched; the € 2.900 threshold of lid 1 keeps applying to the
+overdrachtsprijzen (value) as now. The amendment composes with cycle 11's
+amendment of the same onderdeel b («vierde lid, onderdeel a, en» → «vierde lid,
+onderdeel a,»): applied in either order, each anchor still occurs exactly once
+and the resulting text is the same (checked by script on the official text).
+
+What is proved (relative to the model of the Red file; the facts and the
+open-textured notions stay inputs):
+
+| Theorem | Statement |
+|---|---|
+| `gelijkgesteld_pa_2026` | with a and c, the amended lid 3 catches the same events as the current lid 3 read disjunctively |
+| `pn_qex_femke` | **QEX resolved**: Femke's lease to a Dutch company gives € 11.200, the KIA part |
+| `pn_gijs_hanna` | single kinds: Gijs (EIA only) € 0, Hanna (KIA only) € 11.200 |
+| `pn_iris` | lease to a Belgian company: € 27.200, as now |
+| `pn_na_termijn` | after the five years of lid 2: € 0 |
+| `pn_zonder_b_gelijk` | for every event outside onderdeel b, the amended rule equals the current one in both readings |
+| `pn_a_of_c_gelijk` | where onderdeel a or c applies, equal to the current rule (whole percentage) |
+| `pn_beide_gelijk` | where the asset comes under both lid 2 a and lid 4 a, equal to the current rule |
+| `pn_niet_meer_dan_disjunctief` | for non-negative aftrek, never more than the current rule read disjunctively |
+| `pn_volgt_3_45_vanuit_eigen_gebruik` | from own use, for an asset outside the bosbedrijf and the double-taxation exclusion: the kinds clawed back are exactly those art. 3.45 (cycle 10's table) excludes for the new destination |
+| `pn_met_onderdeel_d` | with cycle 11's onderdeel d added: Femke € 11.200, Bert's move into the bosbedrijf € 11.200, Iris € 27.200 |
+
+Names: "gelijk" theorems are conditional on their stated hypothesis;
+`pn_volgt_3_45_vanuit_eigen_gebruik` is limited to a change from own use (an
+asset that already fell under lid 2 a has had no KIA, a case the model does not
+link to the aftrek taken). Nothing is claimed about practice. Not proved: that
+the amended rule is at least the conjunctive reading in every case (it is not:
+from a domestic lease to a foreign lease, the conjunctive reading claws back
+everything, the amended rule the EIA/MIA part; the KIA was already refused for
+the domestic lease, so in practice there is none to claw back).
+
+### Lint (against the BWB XML, `make lint`, lines `2026-12-17` in `lint.tsv`)
+
+Checked against `sources/BWBR0011353_2026-01-01_1.xml` and against a fresh
+download of 2026-02-21_0 (the latest consolidation). Result: **all pass**.
+
+* art. 3.47 lid 3: «tweede lid, onderdeel a, en vierde lid, onderdeel a» occurs
+  exactly once, in onderdeel b (which exists);
+* art. 3.47 lid 1 (the "eerste lid" of the amendment): «een gelijk percentage
+  als ter zake van de investering in die goederen als investeringsaftrek in
+  aanmerking is genomen» exists verbatim;
+* cited art. 3.45, tweede lid, onderdeel a exists («hoofdzakelijk ter beschikking
+  te worden gesteld aan derden»), and art. 3.45, vierde lid, onderdeel a exists
+  («hoofdzakelijk ter beschikking te worden gesteld aan:»);
+* the names of the kinds are those of art. 3.40 («kleinschaligheidsinvesteringsaftrek,
+  van energie-investeringsaftrek en van milieu-investeringsaftrek»);
+* art. 3.47 lid 7 («het derde lid, onderdeel c, of het zesde lid») is not
+  affected: the amendment changes no lettering.
+* cross-references point where intended: "tweede lid, onderdeel a" is the KIA
+  exclusion for assets leased to third parties (not lid 2 b, the € 450 limit),
+  "vierde lid, onderdeel a" the EIA/MIA exclusion for assets leased to
+  non-residents or relieved enterprises (not lid 4 b, the € 2.500 limit).
+
 ## Provenance of the findings
 
 * **proved in Rocq**: the QEX in both readings and for every reading
   (`pa_qex_elke_lezing`), the single-kind cases, the agreement where both
-  exclusions apply, relative to the model above.
+  exclusions apply; the fix (QEX resolved, unchanged outside onderdeel b and
+  where a, c or both exclusions apply, never above the disjunctive reading,
+  per kind as art. 3.45 from own use, composes with cycle 11), relative to the
+  model above.
+* **reading**: the lint of the amendment (by script against the official XML)
+  and its composition with cycle 11's amendment.
 * **reading**: that KIA and EIA are combined on one asset in practice; that
   art. 3.47 lid 1 "investeringsaftrek" means the sum of the kinds (art. 3.40);
   the version history and attribution; that the "en" is a drafting habit for a

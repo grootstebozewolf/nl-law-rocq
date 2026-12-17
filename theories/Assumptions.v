@@ -11,7 +11,7 @@ From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
-From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek.
+From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek DesinvesteringPerAftrekWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -445,3 +445,16 @@ Print Assumptions pa_gijs_disjunctief.
 Print Assumptions pa_hanna_conjunctief.
 Print Assumptions pa_iris_beide_lezingen.
 Print Assumptions pa_lezingen_verschillen.
+
+(** Cycle 12 Green: art. 3.47 lid 3 onderdeel b with "of" and, for that gelijkstelling, only the kinds of aftrek art. 3.45 lid 2 a / lid 4 a exclude. *)
+Print Assumptions gelijkgesteld_pa_2026.
+Print Assumptions pn_qex_femke.
+Print Assumptions pn_gijs_hanna.
+Print Assumptions pn_iris.
+Print Assumptions pn_na_termijn.
+Print Assumptions pn_zonder_b_gelijk.
+Print Assumptions pn_a_of_c_gelijk.
+Print Assumptions pn_beide_gelijk.
+Print Assumptions pn_niet_meer_dan_disjunctief.
+Print Assumptions pn_volgt_3_45_vanuit_eigen_gebruik.
+Print Assumptions pn_met_onderdeel_d.
