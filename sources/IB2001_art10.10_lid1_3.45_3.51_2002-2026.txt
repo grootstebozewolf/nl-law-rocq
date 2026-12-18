@@ -1,0 +1,115 @@
+Extracts for cycle 2026-12-15 (art. 10.10 lid 1 Wet IB 2001: the deviation from art. 3.45 and the reference to art. 3.51).
+Retrieved 2026-12-15 (Europe/Amsterdam). Plain text from the official BWB XML
+(repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml),
+whitespace-normalised, tags removed. Statute texts are not subject to copyright (art. 11 Auteurswet).
+Version list: repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/manifest.xml (733 versions; latest 2026-02-21_0).
+Staatsblad/Kamerstukken: repository.overheid.nl/frbr/officielepublicaties/{stb,kst}/... (stb-2003-526, stb-2011-562, stb-2013-565, kst-32810-3).
+
+== Art. 10.10 lid 1, first BWB version of each year 2003-2026 (and 2026-02-21_0), with the BWB 'bron' of that article version ==
+
+2002-04-01_0 (bron Stb.2001-491, inwerking 2001-10-31): 1 De artikelen 3.34, 3.36, 3.38 en 3.52, eerste lid, onderdeel a, onder 4°, tweede, derde en vierde lid, zijn van overeenkomstige toepassing op nieuwe gebouwen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in de Nederlandse Antillen of Aruba.
+
+2003-01-01_0 (bron Stb.2002-615, inwerking 2003-01-01): 1 De artikelen 3.40 tot en met 3.42a, 3.43 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdelen b en c, zijn in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in de Nederlandse Antillen of Aruba, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+
+2004-01-01_0 (bron Stb.2003-527, inwerking 2004-01-01): 1 De artikelen 3.40 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdelen b en c, zijn in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in de Nederlandse Antillen of Aruba, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+2005-01-01_0: unchanged
+
+2006-01-01_0 (bron Stb.2005-683, inwerking 2006-01-01): 1 De artikelen 3.40 tot en met 3.42a, de artikelen 3.43 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdelen b en c, zijn in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in de Nederlandse Antillen of Aruba, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+2007-01-01_0: unchanged
+
+2008-01-01_0 (bron Stb.2007-503, inwerking 2008-01-01): 1 De artikelen 3.40 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdelen b en c, zijn in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in de Nederlandse Antillen of Aruba, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+
+2009-01-01_0 (bron Stb.2008-567, inwerking 2008-12-30): 1 De artikelen 3.40 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdeel b, zijn in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in de Nederlandse Antillen of Aruba, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+2010-01-01_0: unchanged
+
+2011-01-01_0 (bron Stb.2010-363, inwerking 2010-10-10): 1 De artikelen 3.40 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdeel b, zijn in afwijking van artikel 3.45, eerste lid, onderdeel b, onder 2°, en derde lid, onderdeel b, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in Aruba, Curaçao, Sint Maarten of de BES eilanden, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+
+2012-01-01_0 (bron Stb.2011-562, inwerking 2012-01-01): 1 De artikelen 3.40 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdeel b, zijn in afwijking van artikel 3.45, eerste lid, onderdeel b, en vierde lid, onderdeel b, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in Aruba, Curaçao, Sint Maarten of de BES eilanden, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+2013-01-01_0: unchanged
+
+2014-01-01_0 (bron Stb.2013-565, inwerking 2014-01-01): 1 De artikelen 3.40 tot en met 3.47, artikel 3.51, eerste lid, en artikel 3.52, eerste lid, onderdeel b, zijn in afwijking van artikel 3.45, eerste lid, onderdeel a, en vierde lid, onderdeel a, onder 2°, van overeenkomstige toepassing op investeringen in bedrijfsmiddelen die worden toegerekend aan het vermogen van een vaste inrichting die gelegen is in Aruba, Curaçao, Sint Maarten of de BES eilanden, met dien verstande dat de tabel die is opgenomen in artikel 3.41, tweede lid, afzonderlijk wordt toegepast op deze investeringen.
+2015-01-01_0: unchanged
+2016-01-01_0: unchanged
+2017-01-01_0: unchanged
+2018-01-01_0: unchanged
+2019-01-01_0: unchanged
+2020-01-01_0: unchanged
+2021-01-01_0: unchanged
+2022-01-01_0: unchanged
+2023-01-01_0: unchanged
+2024-01-01_0: unchanged
+2025-01-01_0: unchanged
+2026-01-01_0: unchanged
+2026-02-21_0: unchanged
+
+BWB remark on the article version of 2012-01-01 (bron Stb. 2011, 562): 'Abusievelijk is voor het eerste lid een wijzigingsopdracht geformuleerd die niet geheel juist is.'
+
+== Art. 3.45 in 2011-01-01_0.xml ==
+1 Voor de investeringsaftrek behoren niet tot de bedrijfsmiddelen: a. bedrijfsmiddelen waarvan het investeringsbedrag minder bedraagt dan € 450; b. bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk te worden gebruikt: 1°. voor de uitoefening van het bosbedrijf als bedoeld in artikel 3.11, eerste lid, tenzij de voordelen daaruit volgens artikel 3.11, tweede lid, tot de winst behoren; 2°. voor het drijven van een onderneming, of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is; c. gronden, met inbegrip van de ondergrond van gebouwen, met uitzondering van verbetering van grond indien de verbeteringskosten plegen te worden afgeschreven; d. woonhuizen en woonschepen, met inbegrip van de gedeelten van andere zaken die dienen voor bewoning; e. personenauto's als bedoeld in artikel 3 van de Wet op de belasting van personenauto's en motorrijwielen 1992, die niet zijn bestemd voor het beroepsvervoer over de weg; f. vaartuigen als bedoeld in artikel 3.14, eerste lid, onderdeel b; g. effecten, vorderingen, goodwill alsmede vergunningen, ontheffingen, concessies en andere dispensaties van publiekrechtelijke aard en h. dieren.
+2 Voor de kleinschaligheidsinvesteringsaftrek: a. behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden, en b. is het eerste lid, onderdeel e, niet van toepassing met betrekking tot auto’s die voldoen aan de eisen omtrent CO2-uitstoot, bedoeld in artikel 3.20, tweede lid, onderdeel a, onderscheidenlijk derde lid, onderdeel a, of tweede volzin.
+3 Voor de milieu-investeringsaftrek is het eerste lid, onderdeel e, niet van toepassing.
+4 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: a. niet in Nederland wonende natuurlijke personen of gevestigde lichamen of b. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is.
+5 Onze Minister kan bepalen dat het eerste lid, onderdeel b, onder 2°, en het derde lid niet van toepassing zijn.
+
+== Art. 3.45 in 2014-01-01_0.xml ==
+1 Voor de investeringsaftrek behoren niet tot de bedrijfsmiddelen: a. bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk te worden gebruikt: 1°. voor de uitoefening van het bosbedrijf als bedoeld in artikel 3.11, eerste lid, tenzij de voordelen daaruit volgens artikel 3.11, tweede lid, tot de winst behoren; 2°. voor het drijven van een onderneming, of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is; b. gronden, met inbegrip van de ondergrond van gebouwen, met uitzondering van verbetering van grond indien de verbeteringskosten plegen te worden afgeschreven; c. woonhuizen en woonschepen, met inbegrip van de gedeelten van andere zaken die dienen voor bewoning; d. personenauto's als bedoeld in artikel 3 van de Wet op de belasting van personenauto's en motorrijwielen 1992, die niet zijn bestemd voor het beroepsvervoer over de weg; e. vaartuigen als bedoeld in artikel 3.14, eerste lid, onderdeel b; f. effecten, vorderingen, goodwill alsmede vergunningen, ontheffingen, concessies en andere dispensaties van publiekrechtelijke aard en g. dieren.
+2 Voor de kleinschaligheidsinvesteringsaftrek behoren tot de bedrijfsmiddelen mede niet: a. bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden en b. bedrijfsmiddelen waarvan het investeringsbedrag minder bedraagt dan € 450.
+3 Voor de milieu-investeringsaftrek is het eerste lid, onderdelen c en d, niet van toepassing.
+4 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen: a. die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: 1°. niet in Nederland wonende natuurlijke personen of gevestigde lichamen, of 2°. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is, of b. waarvan het investeringsbedrag minder bedraagt dan € 2.500.
+5 Onze Minister kan bepalen dat het eerste lid, onderdeel a, onder 2°, en het vierde lid, onderdeel a, niet van toepassing zijn.
+
+== Art. 3.45 in IB_20260221.xml ==
+1 Voor de investeringsaftrek behoren niet tot de bedrijfsmiddelen: a. bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk te worden gebruikt: 1°. voor de uitoefening van het bosbedrijf als bedoeld in artikel 3.11, eerste lid, tenzij de voordelen daaruit volgens artikel 3.11, tweede lid, tot de winst behoren; 2°. voor het drijven van een onderneming, of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is; b. gronden, met inbegrip van de ondergrond van gebouwen, met uitzondering van verbetering van grond indien de verbeteringskosten plegen te worden afgeschreven; c. woonhuizen en woonschepen, met inbegrip van de gedeelten van andere zaken die dienen voor bewoning; d. personenauto's als bedoeld in artikel 3 van de Wet op de belasting van personenauto's en motorrijwielen 1992, die niet zijn bestemd voor het beroepsvervoer over de weg; e. vaartuigen als bedoeld in artikel 3.14, eerste lid, onderdeel b; f. effecten, vorderingen, goodwill alsmede vergunningen, ontheffingen, concessies en andere dispensaties van publiekrechtelijke aard en g. dieren.
+2 Voor de kleinschaligheidsinvesteringsaftrek behoren tot de bedrijfsmiddelen mede niet: a. bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden en b. bedrijfsmiddelen waarvan het investeringsbedrag minder bedraagt dan € 450.
+3 Voor de milieu-investeringsaftrek is het eerste lid, onderdelen c en d, niet van toepassing.
+4 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen: a. die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: 1°. niet in Nederland wonende natuurlijke personen of gevestigde lichamen, of 2°. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is, of b. waarvan het investeringsbedrag minder bedraagt dan € 2.500.
+5 Onze Minister kan bepalen dat het eerste lid, onderdeel a, onder 2°, en het vierde lid, onderdeel a, niet van toepassing zijn.
+
+== Art. 3.51 in 2003-01-01_0.xml (bron Stb.2000-215) ==
+1 De investeringsaftrek en de desinvesteringsbijtelling vinden plaats volgens de regels voor het tijdvak waarin de investering heeft plaatsgevonden.
+2 De scholingsaftrek en scholingsbijtelling vinden plaats volgens de regels voor het tijdvak waarin de desbetreffende kosten en lasten van scholing in aftrek zijn gekomen bij het bepalen van de winst.
+
+== Art. 3.51 in 2004-01-01_0.xml (bron Stb.2003-526) ==
+De investeringsaftrek en de desinvesteringsbijtelling vinden plaats volgens de regels voor het tijdvak waarin de investering heeft plaatsgevonden.
+
+== Art. 3.51 in IB_20260221.xml (bron Stb.2003-526) ==
+De investeringsaftrek en de desinvesteringsbijtelling vinden plaats volgens de regels voor het tijdvak waarin de investering heeft plaatsgevonden.
+
+== Art. 3.11 (2026-02-21_0) ==
+1 Tot de winst behoren niet voordelen uit bosbedrijf.
+2 Een belastingplichtige die het bosbedrijf uitoefent, kan de inspecteur verzoeken om het eerste lid op hem niet van toepassing te doen zijn. Bij inwilliging van het verzoek geldt dit tot wederopzegging door de belastingplichtige maar ten minste voor tien jaar. Een hernieuwd verzoek kan pas tien jaar nadat het eerste lid wederom van toepassing is geworden, worden ingewilligd. De inspecteur beslist op het verzoek bij voor bezwaar vatbare beschikking.
+3 De waarde van de tot het bosbedrijf behorende bezittingen wordt op het tijdstip met ingang waarvan het eerste lid niet meer van toepassing is en op het tijdstip onmiddellijk voorafgaand aan dat waarop het eerste lid weer van toepassing is, gesteld op de waarde in het economische verkeer.
+4 De voordelen die worden behaald onmiddellijk voorafgaand aan het tijdstip met ingang waarvan het eerste lid weer van toepassing is, kunnen onder bij algemene maatregel van bestuur te stellen voorwaarden buiten aanmerking blijven.
+
+== Art. 3.40 (2026-02-21_0) ==
+Indien wordt geïnvesteerd in bedrijfsmiddelen kan door de belastingplichtige naast de afschrijvingen een deel van het investeringsbedrag aanvullend ten laste van de winst worden gebracht (investeringsaftrek). Investeringsaftrek kan de vorm hebben van kleinschaligheidsinvesteringsaftrek, van energie-investeringsaftrek en van milieu-investeringsaftrek.
+
+== Art. 3.41 (2026-02-21_0) ==
+1 Indien in een kalenderjaar wordt geïnvesteerd in bedrijfsmiddelen, en de belastingplichtige daarvoor bij de aangifte kiest, wordt een per onderneming op de voet van het tweede lid berekende kleinschaligheidsinvesteringsaftrek ten laste gebracht van de winst over dat jaar.
+2 Bij een investeringsbedrag in een kalenderjaar van: meer dan maar niet meer dan bedraagt de kleinschaligheidsinvesteringsaftrek – € 2.900 € 0 € 2.900 € 71.683 28% van het investeringsbedrag € 71.683 € 132.746 € 20.072 € 132.746 € 398.236 € 20.072 verminderd met 7,56% van het gedeelte van het investeringsbedrag dat de € 132.746 te boven gaat € 398.236 – € 0
+3 Indien de onderneming van de belastingplichtige deel uitmaakt van een samenwerkingsverband met een of meer andere belastingplichtigen die daarbij winst uit onderneming genieten of belastingplichtigen voor de vennootschapsbelasting, worden voor de toepassing van het tweede lid hun investeringen voor het samenwerkingsverband en de door de belastingplichtige voor de betreffende onderneming gedane buitenvennootschappelijke investeringen samengeteld en bedraagt de kleinschaligheidsinvesteringsaftrek het aldus op de voet van het tweede lid bepaalde bedrag vermenigvuldigd met het aan de belastingplichtige toe te rekenen investeringsbedrag en gedeeld door de som van het gezamenlijke investeringsbedrag voor het samenwerkingsverband en het bedrag van de door de belastingplichtige voor de betreffende onderneming gedane buitenvennootschappelijke investeringen.
+
+== Art. 3.47 (2026-02-21_0) ==
+1 Indien in een kalenderjaar tegen overdrachtsprijzen voor een bedrag van meer dan € 2.900 aan goederen wordt vervreemd, wordt van de overdrachtsprijzen een gelijk percentage als ter zake van de investering in die goederen als investeringsaftrek in aanmerking is genomen, ten bate van de winst over dat jaar gebracht (desinvesteringsbijtelling).
+2 Desinvesteringsbijtelling heeft alleen plaats voorzover de vervreemding plaatsvindt binnen vijf jaar na het begin van het kalenderjaar waarin de investering heeft plaatsgevonden en wordt over geen hoger bedrag berekend dan het investeringsbedrag voorzover daarover investeringsaftrek in aanmerking is genomen.
+3 Met vervreemding wordt gelijkgesteld: a. het onttrekken van een goed aan de onderneming; b. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, tweede lid, onderdeel a, en vierde lid, onderdeel a, en c. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, eerste lid, onderdeel a, onder 2°.
+4 Voor de toepassing van het derde lid geldt de waarde in het economische verkeer van het goed als overdrachtsprijs.
+5 Indien een investering ongedaan wordt gemaakt, of voor een investering een vermindering, teruggaaf of vergoeding wordt genoten, geldt dat als vervreemding van een goed en geldt het bedrag van die investering, vermindering, teruggaaf of vergoeding als overdrachtsprijs.
+6 Onder ongedaan maken van een investering wordt mede verstaan: a. het niet betaald zijn binnen twaalf maanden na het aangaan van de verplichting van ten minste 25% van het investeringsbedrag ter zake van die verplichting, tenzij het bedrijfsmiddel binnen die periode in gebruik is genomen en b. het niet in gebruik genomen zijn van een bedrijfsmiddel binnen drie jaar na het begin van het kalenderjaar waarin de investering is gedaan.
+7 Onze Minister kan bepalen dat het derde lid, onderdeel c, of het zesde lid niet van toepassing is.
+
+== Stb. 2011, 562 ==
+Wet van 24 november 2011 tot wijziging van enkele belastingwetten en enige andere wetten (Fiscale verzamelwet 2011) Wij Beatrix, bij de gratie Gods, Koningin de
+Art. I, onderdeel CC: CC Artikel 10.10 wordt als volgt gewijzigd: 1. In het eerste lid wordt «artikel 3.45, eerste lid, onderdeel b, en derde lid» vervangen door: artikel 3.45, eerste lid, onderdeel b, en vierde lid. 2. In
+
+== Stb. 2013, 565 ==
+Wet van 18 december 2013 tot wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2014) Wij Willem-Alexander, bij de g
+Art. I, onderdeel Ka In artikel 10.10, eerste lid, wordt «artikel 3.45, eerste lid, onderdeel b, en vierde lid, onderdeel b» vervangen door: artikel 3.45, eerste lid, onderdeel a, en vierde lid, onderdeel a, onder 2°. L Na artikel 10a.12 wordt een 
+Art. I, onderdeel D Artikel 3.45 wordt als volgt gewijzigd: 1. Het eerste lid, onderdeel a, vervalt onder verlettering van de onderdelen b tot en met h tot onderdelen a tot en met g. 2. [v
+
+== Stb. 2003, 526 ==
+Wet van 18 december 2003, houdende wijziging van enkele belastingwetten c.a. (Belastingplan 2004) Wij Beatrix, bij de gr
+Art. I, onderdeel J. Artikel 3.51 wordt vervangen door: Artikel 3.51 Toepasselijk regime investeringsaftrek De investeringsaftrek en de desinvesteringsbijtelling vinden plaats volgens de regels voor het tijdvak waarin de investering heeft plaatsgevonden. K. Artikel 3.52 wordt a
+
+== Kamerstukken II 2010/11, 32 810, nr. 3 (MvT Fiscale verzamelwet 2011) ==
+Artikel I, onderdelen J, K en CC, onder 1 (artikelen 3.45, 3.47 en 10.10, eerste lid, van de Wet inkomstenbelasting 2001) In de artikelen 3.45, vijfde lid, 3.47, derde lid, en 10.10, eerste lid, van de Wet IB 2001 is een verwijzing opgenomen naar het derde lid van artikel 3.45 van de Wet IB 2001. Ingevolge de Fiscale verzamelwet 2010 is dat derde lid met terugwerkende kracht tot en met 1 december 2010 vernummerd tot vierde lid. De in de eerste volzin bedoelde verwijzingen zijn daarbij abusievelijk niet aangepast. Met de onderhavige wijzigingen wordt deze

@@ -38,4 +38,6 @@ theories/PartnerRangorde.v
 theories/PartnerRangordeWijziging.v
 theories/LoonbelastingArbeidskorting.v
 theories/LoonbelastingArbeidskortingWijziging.v
+theories/InvesteringsaftrekCaribisch.v
+theories/InvesteringsaftrekCaribischWijziging.v
 theories/Assumptions.v

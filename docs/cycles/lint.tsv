@@ -1,4 +1,4 @@
-# Amendment lint targets, one per line: cycle<TAB>xml<TAB>artikel<TAB>lid (- = none)<TAB>anchor
+# Amendment lint targets, one per line: cycle<TAB>xml<TAB>artikel<TAB>lid (- = none)<TAB>anchor[<TAB>onderdeel path, e.g. a/2]
 # Checked by `make lint` (scripts/lint_amendment.py, needs python3; not run in CI).
 2026-12-08	sources/BWBR0011353_2026-01-01_1.xml	2.10	1	dat het in kolom I vermelde bedrag te boven gaat
 2026-12-08	sources/BWBR0011353_2026-01-01_1.xml	2.10a	1	dat het in kolom I vermelde bedrag te boven gaat
@@ -25,3 +25,11 @@
 2026-12-13	sources/BWBR0011353_2026-01-01_1.xml	1.2	1	die in het aan het kalenderjaar voorafgaande kalenderjaar reeds partner van de belastingplichtige was
 2026-12-13	sources/BWBR0002320_2026-10-01_0.xml	5a	5	Een persoon kan op enig moment slechts één partner hebben
 2026-12-14	sources/BWBR0002471_2026-10-08_0.xml	22a	2	van het arbeidsinkomen voor zover dat meer bedraagt dan
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	10.10	1	artikel 3.45, eerste lid, onderdeel a, en vierde lid, onderdeel a, onder 2°
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	10.10	1	artikel 3.51, eerste lid,
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.45	1	voor het drijven van een onderneming, of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is	a/2
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.45	1	voor de uitoefening van het bosbedrijf als bedoeld in artikel 3.11, eerste lid	a/1
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.45	4	natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is	a/2
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.45	5	het eerste lid, onderdeel a, onder 2°, en het vierde lid, onderdeel a,
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.51	-	De investeringsaftrek en de desinvesteringsbijtelling vinden plaats volgens de regels voor het tijdvak waarin de investering heeft plaatsgevonden.
+2026-12-15	sources/BWBR0011353_2026-01-01_1.xml	3.41	2	Bij een investeringsbedrag in een kalenderjaar van
