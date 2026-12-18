@@ -66,7 +66,7 @@
     division is exact.  Not modelled: the set-off against the tax, and
     whether a fourth year is reached in practice. *)
 
-From Stdlib Require Import ZArith PeanoNat Lia.
+From Stdlib Require Import ZArith PeanoNat Bool Lia.
 From NLLaw Require Import Params2026.
 Local Open Scope Z_scope.
 
@@ -212,4 +212,33 @@ Proof.
   intros s overig H1 H3. unfold sa_aftrek. rewrite H1.
   rewrite (sa_lid4_geen_vanaf_drie (sa_toegepast s) (sa_winst s) H3).
   unfold sa_oa, sa_mkb. repeat split; reflexivity.
+Qed.
+
+(** ** The prior-use cap as a parameter.  [sa_cap_geen] is lid 1 as printed
+    (no cap).  The amended rule of [StartersaftrekArbeidsongeschiktheidWijziging]
+    is the instance that caps at two.  [sa_aftrek] is that instance. *)
+
+Definition sa_cap_geen (_ : nat) : bool := true.
+
+Definition sa_lid1_met (cap : nat -> bool) (s : Starter) : bool :=
+  sa_lid1 s && cap (sa_toegepast s).
+
+Definition sa_aftrek_met (cap : nat -> bool) (s : Starter) : option Z :=
+  if sa_lid1_met cap s then sa_bedrag (sa_toegepast s) (sa_winst s) else Some 0.
+
+Lemma sa_lid1_met_geen : forall s, sa_lid1_met sa_cap_geen s = sa_lid1 s.
+Proof. intros s. unfold sa_lid1_met, sa_cap_geen. apply andb_true_r. Qed.
+
+Lemma sa_aftrek_is_met : forall s, sa_aftrek s = sa_aftrek_met sa_cap_geen s.
+Proof.
+  intros s. unfold sa_aftrek, sa_aftrek_met. rewrite sa_lid1_met_geen. reflexivity.
+Qed.
+
+(** Lid 4 returns an amount exactly for 0, 1 and 2 prior years. *)
+Lemma sa_bedrag_some_iff : forall keer winst,
+  (exists n, sa_bedrag keer winst = Some n) <-> (keer <= 2)%nat.
+Proof.
+  intros keer winst. split.
+  - intros [n H]. destruct keer as [| [| [| k]]]; try (discriminate H); lia.
+  - intros H. apply sa_lid4_bepaald_tot_twee. exact H.
 Qed.

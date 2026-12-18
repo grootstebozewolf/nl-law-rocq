@@ -268,12 +268,30 @@ download of 2026-02-21_0 (same text for these articles). Result: **all pass**.
 
 ## Refactor
 
-The third commit. Lid 1 and the deduction are instances of one parameter, the
-prior-use cap (`sa_lid1_met`, `sa_aftrek_met`): the current rule passes a cap
-that always holds, the amended rule a cap of at most two. `sa_bedrag_some_iff`
-says lid 4 returns `Some` exactly then. The totality and agreement proofs are
-applications of those lemmas. No Red or Green statement changes
-(`make statements-diff`). The measured counts are in that commit.
+What changed, without changing any statement (`make statements-diff
+BASE=<Green commit 9064ff2>`: every statement unchanged, 689 statements of
+that commit, 697 now):
+
+* **The cap as a parameter.** `sa_lid1_met` and `sa_aftrek_met` take the
+  prior-use cap as a function `nat -> bool`. The current rule is the instance
+  `sa_cap_geen` (the cap always holds): `sa_lid1_met_geen`, `sa_aftrek_is_met`.
+  The amended rule is the instance `sa_cap_twee` (`Nat.leb` of 2):
+  `sa_lid1_nieuw` and `sa_aftrek_nieuw` are that instance
+  (`sa_lid1_nieuw_met`, `sa_aftrek_nieuw_met`, `sa_cap_twee_le`).
+* **Lid 4 characterised.** `sa_bedrag_some_iff`: an amount exactly when the
+  count is at most 2. `sa_aftrek_met_totaal`: any cap that fires only then
+  makes the deduction total. `sa_aftrek_met_gelijk`: where the count is
+  already one lid 4 prices, or lid 1 already fails, a cap that accepts every
+  such count agrees with the current deduction.
+* **The Green proofs through those lemmas.** `sa_nieuw_lid4_bepaald`,
+  `sa_nieuw_totaal`, `sa_nieuw_gelijk_tot_twee` and
+  `sa_nieuw_gelijk_zonder_lid1` are applications of them. The QEX proofs stay
+  `vm_compute`.
+
+* **Checks.** Build, `make check-admits`, `make audit` (428 headline, 697
+  overall, all closed; unique names pass, 1330 names), `make lint` and
+  `make quotes` on this write-up (10 of 10) pass. The two files compile in
+  about a second.
 
 ## Second reading
 

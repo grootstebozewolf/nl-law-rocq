@@ -494,3 +494,13 @@ Print Assumptions sa_nieuw_mkb_totaal.
 Print Assumptions sa_nieuw_gelijk_tot_twee.
 Print Assumptions sa_nieuw_gelijk_zonder_lid1.
 Print Assumptions sa_nieuw_verschil_alleen_gat.
+
+(** Cycle 13 Refactor: the prior-use cap is a parameter of lid 1 (no cap, or at most twice); lid 4 has an amount exactly then. *)
+Print Assumptions sa_lid1_met_geen.
+Print Assumptions sa_aftrek_is_met.
+Print Assumptions sa_bedrag_some_iff.
+Print Assumptions sa_cap_twee_le.
+Print Assumptions sa_lid1_nieuw_met.
+Print Assumptions sa_aftrek_nieuw_met.
+Print Assumptions sa_aftrek_met_totaal.
+Print Assumptions sa_aftrek_met_gelijk.

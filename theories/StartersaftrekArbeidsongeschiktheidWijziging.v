@@ -22,14 +22,56 @@ From Stdlib Require Import ZArith PeanoNat Bool Lia.
 From NLLaw Require Import Params2026 StartersaftrekArbeidsongeschiktheid.
 Local Open Scope Z_scope.
 
-(** Lid 1, amended: the current conditions, and at most two prior years. *)
+(** At most two prior years: the cap art. 3.76 lid 3 already uses. *)
+Definition sa_cap_twee (k : nat) : bool := Nat.leb k 2%nat.
+
+Lemma sa_cap_twee_le : forall k, sa_cap_twee k = true <-> (k <= 2)%nat.
+Proof. intros k. unfold sa_cap_twee. apply Nat.leb_le. Qed.
+
+(** Lid 1, amended: the current conditions, and at most two prior years.
+    An instance of [sa_lid1_met]. *)
 Definition sa_lid1_nieuw (s : Starter) : bool :=
-  sa_lid1 s && Nat.leb (sa_toegepast s) 2%nat.
+  sa_lid1_met sa_cap_twee s.
+
+Lemma sa_lid1_nieuw_met : forall s, sa_lid1_nieuw s = sa_lid1_met sa_cap_twee s.
+Proof. intros s. reflexivity. Qed.
 
 (** The deduction under the amended lid 1.  Lid 4 is unchanged.  Where the
-    amended lid 1 does not hold, the deduction is zero, a definite amount. *)
+    amended lid 1 does not hold, the deduction is zero, a definite amount.
+    An instance of [sa_aftrek_met]. *)
 Definition sa_aftrek_nieuw (s : Starter) : option Z :=
-  if sa_lid1_nieuw s then sa_bedrag (sa_toegepast s) (sa_winst s) else Some 0.
+  sa_aftrek_met sa_cap_twee s.
+
+Lemma sa_aftrek_nieuw_met : forall s, sa_aftrek_nieuw s = sa_aftrek_met sa_cap_twee s.
+Proof. intros s. reflexivity. Qed.
+
+(** Any cap that fires only for 0, 1 or 2 prior years makes the deduction
+    total: lid 4 then has an amount whenever the capped lid 1 holds. *)
+Lemma sa_aftrek_met_totaal : forall cap s,
+  (forall k, cap k = true -> (k <= 2)%nat) ->
+  exists n, sa_aftrek_met cap s = Some n.
+Proof.
+  intros cap s Hcap. unfold sa_aftrek_met, sa_lid1_met.
+  destruct (sa_lid1 s); simpl.
+  - destruct (cap (sa_toegepast s)) eqn:Hc.
+    + simpl. apply sa_lid4_bepaald_tot_twee. apply Hcap. exact Hc.
+    + exists 0. reflexivity.
+  - exists 0. reflexivity.
+Qed.
+
+(** Where the count is already one lid 4 prices, or lid 1 already fails,
+    a cap that accepts every such count agrees with the current deduction. *)
+Lemma sa_aftrek_met_gelijk : forall cap s,
+  (forall k, (k <= 2)%nat -> cap k = true) ->
+  ((sa_toegepast s <= 2)%nat \/ sa_lid1 s = false) ->
+  sa_aftrek_met cap s = sa_aftrek s.
+Proof.
+  intros cap s Hcap [Hle | H1].
+  - unfold sa_aftrek_met, sa_aftrek, sa_lid1_met.
+    rewrite (Hcap _ Hle). rewrite andb_true_r. reflexivity.
+  - unfold sa_aftrek_met, sa_aftrek, sa_lid1_met.
+    rewrite H1. rewrite andb_false_l. reflexivity.
+Qed.
 
 (** ** The QEX is resolved: lid 1 no longer holds, the deduction is € 0,
     and the ondernemersaftrek and the MKB-winstvrijstelling are defined.
@@ -57,21 +99,16 @@ Theorem sa_nieuw_lid4_bepaald : forall s,
   sa_lid1_nieuw s = true ->
   exists n, sa_bedrag (sa_toegepast s) (sa_winst s) = Some n.
 Proof.
-  intros s H. unfold sa_lid1_nieuw in H.
+  intros s H. unfold sa_lid1_nieuw, sa_lid1_met in H.
   destruct (sa_lid1 s); simpl in H; try discriminate.
-  apply Nat.leb_le in H. apply sa_lid4_bepaald_tot_twee. exact H.
+  apply (proj2 (sa_bedrag_some_iff _ _)).
+  apply (proj1 (sa_cap_twee_le _)). exact H.
 Qed.
 
 Theorem sa_nieuw_totaal : forall s, exists n, sa_aftrek_nieuw s = Some n.
 Proof.
-  intros s. unfold sa_aftrek_nieuw, sa_lid1_nieuw.
-  destruct (sa_lid1 s) eqn:H1; simpl.
-  - destruct (Nat.leb (sa_toegepast s) 2%nat) eqn:Hb.
-    + apply Nat.leb_le in Hb.
-      destruct (sa_lid4_bepaald_tot_twee (sa_toegepast s) (sa_winst s) Hb) as [n Hn].
-      exists n. rewrite Hn. reflexivity.
-    + exists 0. reflexivity.
-  - exists 0. reflexivity.
+  intros s. rewrite sa_aftrek_nieuw_met. apply sa_aftrek_met_totaal.
+  intros k Hk. apply (proj1 (sa_cap_twee_le k)). exact Hk.
 Qed.
 
 Theorem sa_nieuw_oa_totaal : forall s overig,
@@ -94,16 +131,17 @@ Qed.
 Theorem sa_nieuw_gelijk_tot_twee : forall s,
   (sa_toegepast s <= 2)%nat -> sa_aftrek_nieuw s = sa_aftrek s.
 Proof.
-  intros s H. unfold sa_aftrek_nieuw, sa_aftrek, sa_lid1_nieuw.
-  assert (Hb : Nat.leb (sa_toegepast s) 2%nat = true) by (apply Nat.leb_le; exact H).
-  rewrite Hb. rewrite andb_true_r. reflexivity.
+  intros s H. rewrite sa_aftrek_nieuw_met. apply sa_aftrek_met_gelijk.
+  - intros k Hk. apply (proj2 (sa_cap_twee_le k)). exact Hk.
+  - left. exact H.
 Qed.
 
 Theorem sa_nieuw_gelijk_zonder_lid1 : forall s,
   sa_lid1 s = false -> sa_aftrek_nieuw s = sa_aftrek s.
 Proof.
-  intros s H. unfold sa_aftrek_nieuw, sa_aftrek, sa_lid1_nieuw.
-  rewrite H. rewrite andb_false_l. reflexivity.
+  intros s H. rewrite sa_aftrek_nieuw_met. apply sa_aftrek_met_gelijk.
+  - intros k Hk. apply (proj2 (sa_cap_twee_le k)). exact Hk.
+  - right. exact H.
 Qed.
 
 Theorem sa_nieuw_verschil_alleen_gat : forall s,
