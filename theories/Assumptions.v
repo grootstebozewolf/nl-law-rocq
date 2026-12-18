@@ -12,7 +12,7 @@ From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
 From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek DesinvesteringPerAftrekWijziging.
-From NLLaw Require Import StartersaftrekArbeidsongeschiktheid.
+From NLLaw Require Import StartersaftrekArbeidsongeschiktheid StartersaftrekArbeidsongeschiktheidWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -482,3 +482,15 @@ Print Assumptions sa_qex_mkb.
 Print Assumptions sa_grens_twee.
 Print Assumptions sa_gap.
 
+(** Cycle 13 Green: art. 3.78a lid 1, at most twice in the five preceding years, so lid 4 always has an amount where the deduction applies. *)
+Print Assumptions sa_nieuw_qex_lid1.
+Print Assumptions sa_nieuw_qex_nul.
+Print Assumptions sa_nieuw_qex_oa.
+Print Assumptions sa_nieuw_qex_mkb.
+Print Assumptions sa_nieuw_lid4_bepaald.
+Print Assumptions sa_nieuw_totaal.
+Print Assumptions sa_nieuw_oa_totaal.
+Print Assumptions sa_nieuw_mkb_totaal.
+Print Assumptions sa_nieuw_gelijk_tot_twee.
+Print Assumptions sa_nieuw_gelijk_zonder_lid1.
+Print Assumptions sa_nieuw_verschil_alleen_gat.
