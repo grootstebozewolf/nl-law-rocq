@@ -44,4 +44,6 @@ theories/DesinvesteringBosbedrijf.v
 theories/DesinvesteringBosbedrijfWijziging.v
 theories/DesinvesteringPerAftrek.v
 theories/DesinvesteringPerAftrekWijziging.v
+theories/StartersaftrekArbeidsongeschiktheid.v
+theories/StartersaftrekArbeidsongeschiktheidWijziging.v
 theories/Assumptions.v
