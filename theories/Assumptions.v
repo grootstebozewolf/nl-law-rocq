@@ -12,6 +12,7 @@ From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
 From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek DesinvesteringPerAftrekWijziging.
+From NLLaw Require Import StartersaftrekArbeidsongeschiktheid.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -467,3 +468,17 @@ Print Assumptions bijtelling_pa_formule.
 Print Assumptions aftrek_per_soort_totaal.
 Print Assumptions aftrek_per_soort_le.
 Print Assumptions lid3_b_conj_le.
+
+(** Cycle 13 Red: art. 3.78a lid 1 IB 2001 lets the startersaftrek bij arbeidsongeschiktheid gelden with no cap, while lid 4 states an amount only for 0, 1 or 2 prior years. *)
+Print Assumptions sa_lid4_bepaald_tot_twee.
+Print Assumptions sa_lid4_geen_vanaf_drie.
+Print Assumptions sa_lid4_drie.
+Print Assumptions sa_plafond_voorbeeld.
+Print Assumptions sa_qex_lid1.
+Print Assumptions sa_qex_lid4.
+Print Assumptions sa_qex_aftrek.
+Print Assumptions sa_qex_oa.
+Print Assumptions sa_qex_mkb.
+Print Assumptions sa_grens_twee.
+Print Assumptions sa_gap.
+
