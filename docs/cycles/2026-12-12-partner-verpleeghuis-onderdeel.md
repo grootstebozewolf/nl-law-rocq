@@ -135,7 +135,7 @@ als partners aangemerkt nadat de in dat onderdeel bedoelde inschrijving [...]"
 (the same words as today), in werking 2011-01-01 (BWB metadata of art. 1.2,
 version 2011-01-01_5, which lists both acts). The act that created the
 structure lid 5 points into is **Stb. 2009, 611** (Wet van 23 december 2009,
-Overige fiscale maatregelen 2010, dossier 32 130), art. III onderdeel A,
+Fiscale vereenvoudigingswet 2010, dossier 32 130), art. III onderdeel A,
 which gave art. 1.2 the new text with the registration in the aanhef and
 onderdelen a to d, in werking 2011-01-01 as well. Both enter into force on the
 same day, which suggests (reading, not verified) that lid 5 was drafted

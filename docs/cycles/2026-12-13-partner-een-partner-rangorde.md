@@ -136,11 +136,6 @@ not touch lid 3. The same sentence is repeated in art. 3 lid 4 Awir (Stb.
 2009, 611 art. XIX, with "in het tweede lid eerstgenoemde categorie"), which
 inherits the defect; not modelled.
 
-Correction to cycle 7's write-up: it calls Stb. 2009, 611 "Overige fiscale
-maatregelen 2010, dossier 32 130". The title in the Staatsblad XML is
-"Fiscale vereenvoudigingswet 2010". Cycle 7's text was left unchanged in that
-PR; this is a **second reading** observation.
-
 ## Proposed amendment (suggested wetswijziging)
 
 > **Artikel [..]** In artikel 1.2, derde lid, tweede volzin, van de Wet
