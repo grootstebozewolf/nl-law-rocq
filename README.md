@@ -12,7 +12,7 @@ Plus **red-green-refactor cycles** that treat the statute as a buggy codebase:
 find one defect in the law (Red, a counterexample), propose the smallest
 amendment that fixes it (Green), and clean up the proofs (Refactor). See
 [Red-green-refactor cycles](#red-green-refactor-cycles) and
-[`docs/cycles/`](docs/cycles/README.md). Eleven cycles so far (the index in `docs/cycles/` lists all, with defect class and provenance; the later ones are the combinatiekorting, the ouderenkorting, art. 1.2 of the Wet IB 2001 on partners, the wage-tax arbeidskorting of art. 22a Wet LB 1964 a cross-reference in art. 10.10 Wet IB 2001 that lost its "onder 2°" and now gives Caribbean bosbedrijf assets the investeringsaftrek and, on 2026-12-16, art. 3.47 lid 3, which claws the investeringsaftrek back when an asset moves abroad but not when it moves into the exempt bosbedrijf): two in the
+[`docs/cycles/`](docs/cycles/README.md). Twelve cycles so far (the index in `docs/cycles/` lists all, with defect class and provenance; the later ones are the combinatiekorting, the ouderenkorting, art. 1.2 of the Wet IB 2001 on partners, the wage-tax arbeidskorting of art. 22a Wet LB 1964, a cross-reference in art. 10.10 Wet IB 2001 that lost its "onder 2°" and now gives Caribbean bosbedrijf assets the investeringsaftrek, art. 3.47 lid 3, which claws the investeringsaftrek back when an asset moves abroad but not when it moves into the exempt bosbedrijf, and, on 2026-12-17, art. 3.47 lid 3 b with lid 1, which claws back the KIA and the EIA/MIA as one although art. 3.45 excludes them separately): two in the
 Burgerlijk Wetboek (a circular pair 3:105/3:125, and 5:16 against 3:86) and, on
 2026-12-08 and 2026-12-09, the income-tax tables themselves (one euro more
 income, less tax; and a rounding that opens a 40-cent gap in the arbeidskorting),
@@ -560,6 +560,7 @@ Each cycle is one PR with three commits and a write-up in
 | 2026-12-14 | Art. 22a lid 2 onderdeel c Wet LB 1964: the third step of the arbeidskorting is measured on "het arbeidsinkomen", undefined in the Wet LB, while onderdelen a, b and d use "dat loon" (b, d: "bij een tijdvakloon op jaarbasis"); annual loon, loon of the tijdvak or IB arbeidsinkomen give € 5.576,02 / € 5.300 / € 5.685 for € 40.000 loon (up to € 385 apart). Words from Stb. 2019, 510 art. XX (Belastingplan 2020; in werking 2020-01-01), copied from the Wet IB insertion. Proposed: "van dat loon voorzover dit bij een tijdvakloon op jaarbasis meer bedraagt dan" for "van het arbeidsinkomen voor zover dat meer bedraagt dan"; linted against the BWB XML | `LoonbelastingArbeidskorting.v`, `LoonbelastingArbeidskortingWijziging.v` |
 | 2026-12-15 | Art. 10.10 lid 1 Wet IB 2001 (vaste inrichting in Aruba, Curaçao, Sint Maarten or the BES): the investeringsaftrek applies "in afwijking van artikel 3.45, eerste lid, onderdeel a, en vierde lid, onderdeel a, onder 2°", so from the whole of lid 1 onderdeel a, the bosbedrijf exclusion (onder 1°) included, where 2002-2011 deviated from the double-taxation exclusion (onder 2°) only: a € 50.000 forestry tractor on Bonaire whose voordelen are outside the winst gets € 14.000 KIA, in the Netherlands nothing. "onder 2°" was lost by the non-matching wijzigingsopdracht of Stb. 2011, 562 art. I CC (Fiscale verzamelwet 2011, a renumbering per the MvT) and the wording enacted by Stb. 2013, 565 art. I Ka (Belastingplan 2014; in werking 2014-01-01). Also "artikel 3.51, eerste lid" cites a lid that has not existed since 2004. Proposed: "onderdeel a, onder 2°, en vierde lid, onderdeel a, onder 2°" and "artikel 3.51,"; equal to current law outside the Caribbean bosbedrijf case; linted against the BWB XML (lint now also checks cited onderdelen) | `InvesteringsaftrekCaribisch.v`, `InvesteringsaftrekCaribischWijziging.v` |
 | 2026-12-16 | Art. 3.47 lid 3 Wet IB 2001 (desinvesteringsbijtelling): onderdeel c treats a change of destination into the double-taxation exclusion of art. 3.45 lid 1 onderdeel a onder 2° as a vervreemding, nothing treats the bosbedrijf exclusion of the same onderdeel (onder 1°) so: a € 50.000 tractor bought for akkerbouw (KIA € 14.000) and moved into the exempt bosbedrijf of the same enterprise keeps the aftrek, moved to a German vaste inrichting it gives € 11.200 bijtelling, bought for the bosbedrijf it gets nothing; likewise when a verzoek under art. 3.11 lid 2 ends. In the original text (Stb. 2000, 215), relettered by Stb. 2013, 565 art. I E (Belastingplan 2014). Proposed: a new onderdeel d, "het gaan voldoen van een goed aan de omschrijving van artikel 3.45, eerste lid, onderdeel a, onder 1°, doordat de bestemming van het goed wordt gewijzigd of doordat artikel 3.11, eerste lid, weer op de belastingplichtige van toepassing wordt"; equal to current law for every event by which the asset does not come under onder 1°; linted against the BWB XML (lint now also checks that an inserted onderdeel is free) | `DesinvesteringBosbedrijf.v` (lid 3 as a list of onderdelen), `DesinvesteringBosbedrijfWijziging.v` |
+| 2026-12-17 | Art. 3.47 lid 3 onderdeel b and lid 1 Wet IB 2001 (desinvesteringsbijtelling): onderdeel b joins the KIA exclusion of art. 3.45 lid 2 a (leased to third parties) and the EIA/MIA exclusion of lid 4 a (leased to non-residents) with "en", and lid 1 claws back one percentage, the sum of all kinds (art. 3.40). A € 50.000 heat pump with KIA € 14.000 and EIA € 20.000, leased to a Dutch company (value € 40.000): disjunctively € 27.200 back (EIA included, though lid 4 a does not apply), conjunctively € 0 (KIA kept, though lid 2 a applies); every reading gives € 0 or € 27.200, never the KIA part € 11.200. Structure in the original text (Stb. 2000, 215), current wording Stb. 2013, 565 art. I E 1 (Belastingplan 2014). Proposed: «tweede lid, onderdeel a, of vierde lid, onderdeel a, met dien verstande dat ter zake van deze gelijkstelling voor de toepassing van het eerste lid als investeringsaftrek uitsluitend in aanmerking wordt genomen de kleinschaligheidsinvesteringsaftrek indien het goed gaat voldoen aan de omschrijving van artikel 3.45, tweede lid, onderdeel a, en de energie-investeringsaftrek en de milieu-investeringsaftrek indien [...] vierde lid, onderdeel a» for «tweede lid, onderdeel a, en vierde lid, onderdeel a»; Femke € 11.200, unchanged outside onderdeel b and where both exclusions apply; linted against the BWB XML | `DesinvesteringPerAftrek.v`, `DesinvesteringPerAftrekWijziging.v` (lid 1 as lemmas: all or nothing, monotone) |
 
 ## Reproduction
 
@@ -579,18 +580,21 @@ make quotes DOC=docs/cycles/<write-up>.md   # needs python3: statute quotes of a
 
 `make audit` runs `scripts/audit.sh`. It first checks that every
 `theories/*.v` is listed in `_CoqProject` (a file outside it would be neither
-built nor audited) and that every write-up in `docs/cycles/` is linked from
-its index. Then it checks two lists and fails on any
+built nor audited), that every write-up in `docs/cycles/` is linked from
+its index, and that no two modules declare the same name
+(`scripts/unique-names.sh`, grandfathered names in
+`scripts/unique-names.allow`; a shadowed name makes statements-diff report
+false changes). Then it checks two lists and fails on any
 `Axioms:` output or if the number of `Closed under the global context` lines
 differs from the number of `Print Assumptions` lines (no fixed threshold):
 
-1. the headline list `theories/Assumptions.v` (370 theorems, 22 of them from
+1. the headline list `theories/Assumptions.v` (398 theorems, 22 of them from
    cycle 3, 28 from cycle 4, 22 from cycle 6, 18 from cycle 7, 18 from cycle 8,
-   18 from cycle 9, 21 from cycle 10, 23 from cycle 11);
+   18 from cycle 9, 21 from cycle 10, 23 from cycle 11, 28 from cycle 12);
 2. every `Theorem`, `Lemma` and `Example` in the project, collected
-   automatically (currently 639; the
+   automatically (currently 667; the
    possession slice has 164 of them, the ownership slice 116, cycles 1 and 2
-   18 each, cycle 3 36 including `Tarief.v`, cycle 4 28, cycle 6 22, cycle 7 20, cycle 8 21, cycle 9 18, cycle 10 21, cycle 11 23, the `Beslis` helper 3).
+   18 each, cycle 3 36 including `Tarief.v`, cycle 4 28, cycle 6 22, cycle 7 20, cycle 8 21, cycle 9 18, cycle 10 21, cycle 11 26, cycle 12 25, the `Beslis` helper 3).
 
 A clean build takes about 25 s. CI (`.github/workflows/build.yml`) runs the
 same steps in the `rocq/rocq-prover:9.2` container.

@@ -11,7 +11,7 @@ From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
-From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging.
+From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek DesinvesteringPerAftrekWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -433,3 +433,37 @@ Print Assumptions gelijkgesteld_2026_formule.
 Print Assumptions lid3_nieuw_letters.
 Print Assumptions gelijkgesteld_nieuw_eq.
 Print Assumptions lid3_d_door_bestemming.
+
+(** Cycle 12 Red: art. 3.47 lid 3 onderdeel b IB 2001 joins the KIA exclusion of art. 3.45 lid 2 a and the EIA/MIA exclusion of lid 4 a; lid 1 claws back one percentage. *)
+Print Assumptions pa_femke_kia.
+Print Assumptions pa_3_45_verhuurd_binnenland.
+Print Assumptions pa_qex_disjunctief.
+Print Assumptions pa_qex_conjunctief.
+Print Assumptions pa_qex_elke_lezing.
+Print Assumptions pa_gijs_kia_nul.
+Print Assumptions pa_gijs_disjunctief.
+Print Assumptions pa_hanna_conjunctief.
+Print Assumptions pa_iris_beide_lezingen.
+Print Assumptions pa_lezingen_verschillen.
+
+(** Cycle 12 Green: art. 3.47 lid 3 onderdeel b with "of" and, for that gelijkstelling, only the kinds of aftrek art. 3.45 lid 2 a / lid 4 a exclude. *)
+Print Assumptions gelijkgesteld_pa_2026.
+Print Assumptions pn_qex_femke.
+Print Assumptions pn_gijs_hanna.
+Print Assumptions pn_iris.
+Print Assumptions pn_na_termijn.
+Print Assumptions pn_zonder_b_gelijk.
+Print Assumptions pn_a_of_c_gelijk.
+Print Assumptions pn_beide_gelijk.
+Print Assumptions pn_niet_meer_dan_disjunctief.
+Print Assumptions pn_volgt_3_45_vanuit_eigen_gebruik.
+Print Assumptions pn_met_onderdeel_d.
+
+(** Cycle 12 Refactor: generic lemmas on the bijtelling of art. 3.47 lid 1 (all or nothing, depends on the verdict only, monotone in the aftrek) and the per-kind aftrek. *)
+Print Assumptions bijtelling_alles_of_niets.
+Print Assumptions bijtelling_regel_ext.
+Print Assumptions bijtelling_mono_aftrek.
+Print Assumptions bijtelling_pa_formule.
+Print Assumptions aftrek_per_soort_totaal.
+Print Assumptions aftrek_per_soort_le.
+Print Assumptions lid3_b_conj_le.

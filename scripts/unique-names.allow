@@ -1,0 +1,11 @@
+# Names declared in two modules before the guard existed (2026-12-17).
+# They are local helpers of example and case files; every statements-diff
+# run so far has passed with them in place.
+Casus
+G
+P
+beeld
+casus_wf
+mkCasus
+gdec
+pdec

@@ -70,7 +70,7 @@
     modelled; the percentage of lid 1 is aftrek / investeringsbedrag,
     computed with integer division (exact in all scenarios below). *)
 
-From Stdlib Require Import ZArith List Bool.
+From Stdlib Require Import ZArith List Bool Lia.
 Import ListNotations.
 From NLLaw Require Import InvesteringsaftrekCaribisch.
 
@@ -157,6 +157,34 @@ Definition bijtelling (gelijk : Overgang -> bool) (o : Overgang)
   if gelijk o && binnen_termijn && (290000 <? wev) && (0 <? invest)
   then aftrek * Z.min wev invest / invest
   else 0.
+
+(** Lid 1 knows one percentage: for a given event, the bijtelling is either
+    nothing or the whole [aftrek] share (the value with every rule that
+    catches the event). *)
+Lemma bijtelling_alles_of_niets : forall gelijk o aftrek invest wev t,
+  bijtelling gelijk o aftrek invest wev t = 0
+  \/ bijtelling gelijk o aftrek invest wev t = bijtelling (fun _ => true) o aftrek invest wev t.
+Proof.
+  intros. unfold bijtelling. destruct (gelijk o); cbn; [right|left]; reflexivity.
+Qed.
+
+(** The bijtelling depends on the rule only through its verdict on the event. *)
+Lemma bijtelling_regel_ext : forall g1 g2 o aftrek invest wev t,
+  g1 o = g2 o ->
+  bijtelling g1 o aftrek invest wev t = bijtelling g2 o aftrek invest wev t.
+Proof. intros g1 g2 o aftrek invest wev t H. unfold bijtelling. now rewrite H. Qed.
+
+(** More aftrek, no less bijtelling. *)
+Lemma bijtelling_mono_aftrek : forall gelijk o x y invest wev t,
+  x <= y -> bijtelling gelijk o x invest wev t <= bijtelling gelijk o y invest wev t.
+Proof.
+  intros gelijk o x y invest wev t Hxy. unfold bijtelling.
+  destruct (gelijk o), t; cbn; try lia.
+  destruct (290000 <? wev) eqn:Hw; cbn; try lia.
+  destruct (0 <? invest) eqn:Hi; cbn; try lia.
+  apply Z.ltb_lt in Hw. apply Z.ltb_lt in Hi.
+  apply Z.div_le_mono; [lia|]. apply Z.mul_le_mono_nonneg_r; lia.
+Qed.
 
 (** The KIA of art. 3.41 lid 2 (2026) in cents, for one investment, through
     the table of [InvesteringsaftrekCaribisch] (no Caribbean deviation). *)

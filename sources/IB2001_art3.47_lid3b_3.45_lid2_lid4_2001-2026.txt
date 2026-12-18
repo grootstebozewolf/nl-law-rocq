@@ -1,0 +1,70 @@
+Extracts for cycle 2026-12-17 (art. 3.47 lid 3 onderdeel b Wet IB 2001: one gelijkstelling for the KIA exclusion of
+art. 3.45 lid 2 onderdeel a and the EIA/MIA exclusion of art. 3.45 lid 4 onderdeel a, one percentage in art. 3.47 lid 1).
+Retrieved 2026-12-17 (Europe/Amsterdam). Plain text from the official BWB XML
+(repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml),
+lid by lid, whitespace-normalised, tags and bron data removed. Statute texts are not subject to copyright (art. 11 Auteurswet).
+Versions examined: 2026-01-01_1 (in sources/) and 2026-02-21_0 (latest consolidation per the BWB manifest of 2026-12-17,
+same text for arts. 3.40, 3.45, 3.47), and every BWB version 2002-04-01_0 to 2026-02-21_0 held locally (60 versions) for
+art. 3.47 lid 3 and art. 3.45 lid 2 to 4 (changes listed below).
+Amending acts: XML from zoek.officielebekendmakingen.nl (stb-2009-609.xml, stb-2010-871.xml, stb-2011-562.xml, stb-2013-565.xml);
+parliamentary papers: kst-32128-3.xml (MvT Belastingplan 2010), kst-32810-3.xml (MvT Fiscale verzamelwet 2011).
+Original text Stb. 2000, 215: as read in cycle 2026-12-16 (sources/IB2001_art3.47_lid3_3.45_3.11_2001-2026.txt).
+
+== BWBR0011353 version 2026-02-21_0: text in force ==
+artikel 3.40
+  Indien wordt geïnvesteerd in bedrijfsmiddelen kan door de belastingplichtige naast de afschrijvingen een deel van het investeringsbedrag aanvullend ten laste van de winst worden gebracht (investeringsaftrek). Investeringsaftrek kan de vorm hebben van kleinschaligheidsinvesteringsaftrek, van energie-investeringsaftrek en van milieu-investeringsaftrek.
+artikel 3.47
+  1 Indien in een kalenderjaar tegen overdrachtsprijzen voor een bedrag van meer dan € 2.900 aan goederen wordt vervreemd, wordt van de overdrachtsprijzen een gelijk percentage als ter zake van de investering in die goederen als investeringsaftrek in aanmerking is genomen, ten bate van de winst over dat jaar gebracht (desinvesteringsbijtelling).
+  2 Desinvesteringsbijtelling heeft alleen plaats voorzover de vervreemding plaatsvindt binnen vijf jaar na het begin van het kalenderjaar waarin de investering heeft plaatsgevonden en wordt over geen hoger bedrag berekend dan het investeringsbedrag voorzover daarover investeringsaftrek in aanmerking is genomen.
+  3 Met vervreemding wordt gelijkgesteld: a. het onttrekken van een goed aan de onderneming; b. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, tweede lid, onderdeel a, en vierde lid, onderdeel a, en c. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, eerste lid, onderdeel a, onder 2°.
+  4 Voor de toepassing van het derde lid geldt de waarde in het economische verkeer van het goed als overdrachtsprijs.
+artikel 3.45
+  2 Voor de kleinschaligheidsinvesteringsaftrek behoren tot de bedrijfsmiddelen mede niet: a. bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden en b. bedrijfsmiddelen waarvan het investeringsbedrag minder bedraagt dan € 450.
+  4 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen: a. die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: 1°. niet in Nederland wonende natuurlijke personen of gevestigde lichamen, of 2°. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is, of b. waarvan het investeringsbedrag minder bedraagt dan € 2.500.
+artikel 3.41
+  1 Indien in een kalenderjaar wordt geïnvesteerd in bedrijfsmiddelen, en de belastingplichtige daarvoor bij de aangifte kiest, wordt een per onderneming op de voet van het tweede lid berekende kleinschaligheidsinvesteringsaftrek ten laste gebracht van de winst over dat jaar.
+
+== Version history of art. 3.47 lid 3 and art. 3.45 lid 2 to 4 (only versions where the text changes) ==
+2002-04-01_0.xml
+  3.47 3 Met vervreemding wordt gelijkgesteld: a. het onttrekken van een goed aan de onderneming; b. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, tweede en derde lid, en c. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, eerste lid, onderdeel b, onder 2°.
+  3.45 2 Voor de kleinschaligheidsinvesteringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden.
+  3.45 3 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: a. niet in Nederland wonende natuurlijke personen of gevestigde lichamen of b. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is.
+  3.45 4 Onze Minister kan bepalen dat het eerste lid, onderdeel b, onder 2°, en het derde lid niet van toepassing zijn.
+2010-01-01_0.xml
+  3.47 3 Met vervreemding wordt gelijkgesteld: a. het onttrekken van een goed aan de onderneming; b. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, tweede lid, onderdeel a, en derde lid, en c. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, eerste lid, onderdeel b, onder 2°.
+  3.45 2 Voor de kleinschaligheidsinvesteringsaftrek: a. behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden, en b. is het eerste lid, onderdeel e, niet van toepassing met betrekking tot auto’s die voldoen aan de eisen omtrent CO2-uitstoot, bedoeld in artikel 3.20, tweede lid, onderdeel a, onderscheidenlijk derde lid, onderdeel a, of tweede volzin.
+  3.45 3 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: a. niet in Nederland wonende natuurlijke personen of gevestigde lichamen of b. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is.
+  3.45 4 Onze Minister kan bepalen dat het eerste lid, onderdeel b, onder 2°, en het derde lid niet van toepassing zijn.
+2011-01-01_0.xml
+  3.47 3 Met vervreemding wordt gelijkgesteld: a. het onttrekken van een goed aan de onderneming; b. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, tweede lid, onderdeel a, en derde lid, en c. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, eerste lid, onderdeel b, onder 2°.
+  3.45 2 Voor de kleinschaligheidsinvesteringsaftrek: a. behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden, en b. is het eerste lid, onderdeel e, niet van toepassing met betrekking tot auto’s die voldoen aan de eisen omtrent CO2-uitstoot, bedoeld in artikel 3.20, tweede lid, onderdeel a, onderscheidenlijk derde lid, onderdeel a, of tweede volzin.
+  3.45 3 Voor de milieu-investeringsaftrek is het eerste lid, onderdeel e, niet van toepassing.
+  3.45 4 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: a. niet in Nederland wonende natuurlijke personen of gevestigde lichamen of b. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is.
+2012-01-01_0.xml
+  3.47 3 Met vervreemding wordt gelijkgesteld: a. het onttrekken van een goed aan de onderneming; b. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, tweede lid, onderdeel a, en vierde lid, en c. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, eerste lid, onderdeel b, onder 2°.
+  3.45 2 Voor de kleinschaligheidsinvesteringsaftrek: a. behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden, en b. is het eerste lid, onderdeel e, niet van toepassing met betrekking tot auto’s die voldoen aan de eisen omtrent CO2-uitstoot, bedoeld in artikel 3.20, tweede lid, onderdeel a, onderscheidenlijk derde lid, onderdeel a, of tweede volzin.
+  3.45 3 Voor de milieu-investeringsaftrek is het eerste lid, onderdeel e, niet van toepassing.
+  3.45 4 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: a. niet in Nederland wonende natuurlijke personen of gevestigde lichamen of b. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is.
+2014-01-01_0.xml
+  3.47 3 Met vervreemding wordt gelijkgesteld: a. het onttrekken van een goed aan de onderneming; b. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, tweede lid, onderdeel a, en vierde lid, onderdeel a, en c. het wijzigen van de bestemming van een goed zodanig dat dit gaat voldoen aan de omschrijving van artikel 3.45, eerste lid, onderdeel a, onder 2°.
+  3.45 2 Voor de kleinschaligheidsinvesteringsaftrek behoren tot de bedrijfsmiddelen mede niet: a. bedrijfsmiddelen die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan derden en b. bedrijfsmiddelen waarvan het investeringsbedrag minder bedraagt dan € 450.
+  3.45 3 Voor de milieu-investeringsaftrek is het eerste lid, onderdelen c en d, niet van toepassing.
+  3.45 4 Voor de energie-investeringsaftrek en de milieu-investeringsaftrek behoren tot de bedrijfsmiddelen mede niet bedrijfsmiddelen: a. die zijn bestemd om – direct of indirect – hoofdzakelijk ter beschikking te worden gesteld aan: 1°. niet in Nederland wonende natuurlijke personen of gevestigde lichamen, of 2°. natuurlijke personen of lichamen voor het drijven van een onderneming of een gedeelte van een onderneming, op de winst waarvan een regeling ter voorkoming van dubbele belasting van toepassing is, of b. waarvan het investeringsbedrag minder bedraagt dan € 2.500.
+
+== Amending acts (wijzigingsopdrachten, verbatim) ==
+Stb. 2009, 609 (Belastingplan 2010), art. I:
+  J. In artikel 3.47 , derde lid, onderdeel b, wordt «tweede en derde lid» vervangen door: tweede lid, onderdeel a, en derde lid.
+Stb. 2010, 871 (Fiscale verzamelwet 2010), art. I:
+  C. In artikel 3.45 wordt na het tweede lid, onder vernummering van het derde en vierde lid tot vierde en vijfde lid, een lid ingevoegd, luidende: 3. Voor de milieu-investeringsaftrek is het eerste lid, onderdeel e, niet van toepassing.
+Stb. 2011, 562 (Fiscale verzamelwet 2011), art. I:
+  K In artikel 3.47, derde lid, onderdeel b, wordt «artikel 3.45, tweede lid, onderdeel a, en derde lid» vervangen door: artikel 3.45, tweede lid, onderdeel a, en vierde lid.
+  art. XXVI lid 4: 4. Artikel I, onderdelen J, K en CC, onder 1, werkt terug tot en met 1 december 2010.
+Stb. 2013, 565 (Belastingplan 2014), art. I:
+  E Artikel 3.47, derde lid, wordt als volgt gewijzigd: 1. In onderdeel b wordt «vierde lid» vervangen door: vierde lid, onderdeel a. 2. In onderdeel c wordt «onderdeel b» vervangen door: onderdeel a. Ea In artikel 3.111, tweede lid, wordt «artikel 3.119a» vervangen door «artikel 3.119aa» en wordt «artikelen 3.116 en 3.116a» vervangen door: artikelen 10bis.4 en 10bis.5.
+
+== Parliamentary history (verbatim passages) ==
+Kamerstukken II 2008/09, 32 128, nr. 3 (MvT Belastingplan 2010), on art. I, onderdeel H (KIA table):
+  Volledigheidshalve wordt opgemerkt dat voor de toepassing van de in artikel 3.47 van de Wet IB 2001 opgenomen desinvesteringsbijtelling ter zake van vervreemding van goederen waarover in een eerder kalenderjaar KIA in aanmerking is genomen, het «gelijke percentage» dat op grond van het eerste lid van dat artikel als bijtelling in aanmerking dient te worden genomen moet worden berekend door de genoten KIA in het kalenderjaar waarin de goederen zijn aangeschaft te delen door het totale bedrag aan investeringen van dat kalenderjaar waarover de KIA is toegepast.
+  on art. I, onderdeel J: Artikel I, onderdeel J (artikel 3.47 van de Wet inkomstenbelasting 2001) Deze wijziging is technisch van aard en vloeit voort uit de hiervoor bij artikel I, onderdeel I, toegelichte wijziging van artikel 3.45, tweede lid, van de Wet IB 2001.
+Kamerstukken II 2010/11, 32 810, nr. 3 (MvT Fiscale verzamelwet 2011), on art. I, onderdelen J, K en CC:
+  In de artikelen 3.45, vijfde lid, 3.47, derde lid, en 10.10, eerste lid, van de Wet IB 2001 is een verwijzing opgenomen naar het derde lid van artikel 3.45 van de Wet IB 2001. Ingevolge de Fiscale verzamelwet 2010 is dat derde lid met terugwerkende kracht tot en met 1 december 2010 vernummerd tot vierde lid. De in de eerste volzin bedoelde verwijzingen zijn daarbij abusievelijk niet aangepast. Met de onderhavige wijzigingen wordt deze omissie hersteld.
