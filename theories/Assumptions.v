@@ -7,6 +7,7 @@ From NLLaw Require Import Specificatie516 Specificatie516Wijziging.
 From NLLaw Require Import TariefKolomIII TariefKolomIIIWijziging.
 From NLLaw Require Import ArbeidskortingVenster ArbeidskortingWijziging.
 From NLLaw Require Import JonggehandicaptenOuderenkorting JonggehandicaptenOuderenkortingWijziging.
+From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -303,3 +304,26 @@ Print Assumptions verschil_alleen_waar_ouderenkorting_lager.
 Print Assumptions nieuw_hoogstens_het_grootste.
 Print Assumptions nieuw_antitoon.
 Print Assumptions totaal_met_mono.
+
+(** Cycle 7 Red: art. 1.2 lid 5, "de in dat onderdeel bedoelde inschrijving". *)
+Print Assumptions geen_referent_2011.
+Print Assumptions geen_referent_2026.
+Print Assumptions referent_wijd_2011.
+Print Assumptions referent_wijd_2026.
+Print Assumptions lid5_nooit_2011.
+Print Assumptions lid5_nooit_2026.
+Print Assumptions qex_partnerschap_eindigt_2026.
+Print Assumptions qex_partnerschap_eindigt_2011.
+Print Assumptions lid5_laat_5a_awr_ongemoeid_2026.
+Print Assumptions qex_wijd_2011.
+Print Assumptions wijd_2026_zou_helpen.
+
+(** Cycle 7 Green: art. 1.2 lid 5, "in dat lid" instead of "in dat onderdeel". *)
+Print Assumptions nieuw_referent_2011.
+Print Assumptions nieuw_referent_2026.
+Print Assumptions nieuw_qex_2011.
+Print Assumptions nieuw_qex_2026.
+Print Assumptions nieuw_is_5a_of_voorwaarden.
+Print Assumptions nieuw_behoud_voorwaarde_faalt.
+Print Assumptions nieuw_behoud_5a_awr.
+Print Assumptions nieuw_niet_minder.
