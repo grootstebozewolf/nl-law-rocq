@@ -6,7 +6,9 @@ usage: lint_amendment.py XML ARTIKEL LID ANCHOR [ONDERDEEL]
   LID      lid number, or - if the provision is cited without a lid
   ANCHOR   words after which text is inserted (or that are replaced)
   ONDERDEEL optional path of a cited onderdeel inside that lid, its list
-           numbers joined by '/', e.g. a or a/2 (for "onderdeel a, onder 2°")
+           numbers joined by '/', e.g. a or a/2 (for "onderdeel a, onder 2°");
+           prefixed with '!' (e.g. !d) it names an onderdeel the amendment
+           inserts, which must NOT exist yet (new and free)
 
 Checks, and exits non-zero if any fails:
   * the article exists (exactly one current <artikel> with that <nr>);
@@ -15,7 +17,7 @@ Checks, and exits non-zero if any fails:
   * ANCHOR occurs verbatim (whitespace-normalised) exactly once in it;
   * if ONDERDEEL is given: that nested onderdeel exists in the lid (or in
     the article, for LID -), e.g. a/2 needs an item "a." whose own list has
-    an item "2°.";
+    an item "2°."; for !PATH: that onderdeel does not exist (new and free);
 then prints where the anchor sits (body text or table header) and, if the
 provision holds a table, its rows, so that cross-references such as
 "kolom I" or "de voorgaande regel" can be checked against them.
@@ -72,7 +74,12 @@ def main():
     n = text(scope).count(anchor)
     print(f'  anchor occurrences in scope: {n}')
     if n != 1: ok = False; print('  FAIL: anchor must occur exactly once')
-    if path:
+    if path and path.startswith('!'):
+        if find_onderdeel(scope, path[1:].split('/')) is not None:
+            print(f'  FAIL: onderdeel {path[1:]} already exists (not free)'); ok = False
+        else:
+            print(f'  onderdeel {path[1:]} is new and free')
+    elif path:
         if find_onderdeel(scope, path.split('/')) is None:
             print(f'  FAIL: onderdeel {path} not found'); ok = False
         else:

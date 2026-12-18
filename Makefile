@@ -24,8 +24,14 @@ statements-diff: all
 lint:
 	sh scripts/lint-cycles.sh
 
+# second reading: statute quotes of a write-up verbatim in the official XML
+# usage: make quotes DOC=docs/cycles/<write-up>.md [XML=sources/<file>.xml]
+XML ?= sources/BWBR0011353_2026-01-01_1.xml
+quotes:
+	python3 scripts/check_quotes.py $(XML) $(DOC)
+
 clean:
 	@if [ -f Makefile.rocq ]; then $(MAKE) -f Makefile.rocq clean; fi
 	rm -f Makefile.rocq Makefile.rocq.conf .Makefile.rocq.d
 
-.PHONY: all clean check-admits audit statements statements-diff lint
+.PHONY: all clean check-admits audit statements statements-diff lint quotes

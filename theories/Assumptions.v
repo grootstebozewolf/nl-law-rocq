@@ -11,6 +11,7 @@ From NLLaw Require Import PartnerOpname PartnerOpnameWijziging.
 From NLLaw Require Import PartnerRangorde PartnerRangordeWijziging.
 From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortingWijziging.
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
+From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -403,3 +404,32 @@ Print Assumptions vi_nieuw_3_51.
 Print Assumptions voor_alle_bools_juist.
 Print Assumptions voor_alle_bm_juist.
 Print Assumptions voor_alle_aftrek_juist.
+
+(** Cycle 11 Red: art. 3.47 lid 3 IB 2001 claws back the investeringsaftrek for onder 2° of art. 3.45 lid 1 a, not for the bosbedrijf (onder 1°). *)
+Print Assumptions dv_kia_2026.
+Print Assumptions dv_kia_bos_bij_aanvang.
+Print Assumptions dv_qex_geen_bijtelling.
+Print Assumptions dv_buitenland_wel_bijtelling.
+Print Assumptions dv_kia_dirk.
+Print Assumptions dv_qex_verzoek_eindigt.
+Print Assumptions dv_lid3_blind_voor_bosbedrijf.
+Print Assumptions dv_alleen_bos_nooit_gelijkgesteld.
+Print Assumptions dv_asymmetrie.
+
+(** Cycle 11 Green: art. 3.47 lid 3, new onderdeel d (onder 1° of art. 3.45 lid 1 a, by a change of destination or the end of a 3.11 lid 2 verzoek). *)
+Print Assumptions dv_nieuw_qex_bert.
+Print Assumptions dv_nieuw_qex_dirk.
+Print Assumptions dv_nieuw_na_termijn.
+Print Assumptions dv_nieuw_uitbreiding.
+Print Assumptions dv_nieuw_elders_gelijk.
+Print Assumptions dv_nieuw_bijtelling_elders_gelijk.
+Print Assumptions dv_nieuw_1_en_2_gelijk.
+Print Assumptions dv_nieuw_niets_veranderd.
+Print Assumptions dv_nieuw_d_alleen_bij_overgang.
+
+(** Cycle 11 Refactor: art. 3.47 lid 3 as a list of onderdelen; current and amended lid 3 as instances. *)
+Print Assumptions gelijkgesteld_met_app.
+Print Assumptions gelijkgesteld_2026_formule.
+Print Assumptions lid3_nieuw_letters.
+Print Assumptions gelijkgesteld_nieuw_eq.
+Print Assumptions lid3_d_door_bestemming.
