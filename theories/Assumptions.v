@@ -13,6 +13,7 @@ From NLLaw Require Import LoonbelastingArbeidskorting LoonbelastingArbeidskortin
 From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribischWijziging.
 From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek DesinvesteringPerAftrekWijziging.
 From NLLaw Require Import StartersaftrekArbeidsongeschiktheid StartersaftrekArbeidsongeschiktheidWijziging.
+From NLLaw Require Import InflatiecorrectieGezinshulp.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -504,3 +505,17 @@ Print Assumptions sa_lid1_nieuw_met.
 Print Assumptions sa_aftrek_nieuw_met.
 Print Assumptions sa_aftrek_met_totaal.
 Print Assumptions sa_aftrek_met_gelijk.
+
+(** Cycle 14 Red: art. 10.1 lid 1 IB 2001 cites art. 6.17 lid 4 for the inflation indexation, but lid 4 has no euro amount; the extra-gezinshulp thresholds stand in lid 3. *)
+Print Assumptions ig_tien_leden.
+Print Assumptions ig_lid3_drie_drempels.
+Print Assumptions ig_lid4_geen_bedragen.
+Print Assumptions ig_lid6_023.
+Print Assumptions ig_lid7_925.
+Print Assumptions ig_lid4_vacuous.
+Print Assumptions ig_101_indexeert_niets.
+Print Assumptions ig_101_niet_lid3.
+Print Assumptions ig_101_laat_lid3_staan.
+Print Assumptions ig_qex_2025.
+Print Assumptions ig_qex_2026.
+Print Assumptions ig_qex_kloof.

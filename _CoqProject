@@ -46,4 +46,5 @@ theories/DesinvesteringPerAftrek.v
 theories/DesinvesteringPerAftrekWijziging.v
 theories/StartersaftrekArbeidsongeschiktheid.v
 theories/StartersaftrekArbeidsongeschiktheidWijziging.v
+theories/InflatiecorrectieGezinshulp.v
 theories/Assumptions.v

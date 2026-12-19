@@ -1,0 +1,109 @@
+Extracts for cycle 2026-12-19 (art. 10.1 lid 1 Wet IB 2001: inflatiecorrectie cites
+art. 6.17 lid 4, which contains no euro amounts; the extra-gezinshulp thresholds
+stand in art. 6.17 lid 3).
+Retrieved 2026-12-19. Plain text from the official BWB XML
+(repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml),
+lid by lid, whitespace-normalised, tags and bron data removed. Statute texts are not subject to copyright (art. 11 Auteurswet).
+Versions examined: first 1 January consolidation of each year 2009-2026, plus 2024-04-30_0, 2025-01-01_4,
+2026-01-01_1 (in sources/) and 2026-02-21_0 (latest consolidation per the BWB manifest of 2026-12-19; same text as
+2026-01-01_1 for arts. 6.17 and 10.1). Not every consolidation between those dates was downloaded.
+Amending acts: XML from zoek.officielebekendmakingen.nl (stb-2024-434.xml, stcrt-2024-38492, stcrt-2025-40487.xml, stb-2026-376.xml).
+
+Correction of a figure in the cycle brief: the 2025 third threshold is € 78.189, not € 78.198.
+Stcrt. 2024, 38492 art. I onderdeel Z and BWBR0011353 versions 2025-01-01_0 and 2025-01-01_4 print € 78.189.
+The QEX uses the first threshold only (€ 39.102 in 2025, € 39.701 in 2026) and is unaffected.
+
+== BWBR0011353 version 2026-02-21_0 (same text 2026-01-01_1): text in force ==
+artikel 10.1
+  1 Bij het begin van het kalenderjaar worden de in de artikelen 2.10, 2.10a, 2.12, 3.15, eerste lid, 3.41, 3.42, 3.47, 3.77, 3.87, 3.125, 3.126a, 3.127, tweede lid, 3.129, 3.133, 4.17a, 5.3, 5.5, 5.10,5.13, 6.17, vierde lid, 6.20, 8.11, tweede lid, eerste volzin, onderdeel a, 8.14a, 8.16a, 8.17, 8.18, 9.4, 9.4a en 10.7 vermelde bedragen, het in artikel 8.10, tweede lid, eerstvermelde bedrag, het in artikel 8.11, tweede lid, eerste volzin, onderdeel b, als tweede vermelde bedrag en het in artikel 8.11, tweede lid, eerste volzin, onderdeel c, als tweede vermelde bedrag bij ministeriële regeling vervangen door andere. Deze bedragen worden berekend door de te vervangen bedragen te vermenigvuldigen met de tabelcorrectiefactor en vervolgens de nodig geachte afronding aan te brengen. Indien in het voorafgaande jaar een dergelijke afronding is toegepast, kan bij vervanging worden uitgegaan van het niet-afgeronde bedrag.
+  2 In afwijking in zoverre van het eerste lid, tweede volzin, wordt het bedrag dat is vermeld in de eerste regel van de tweede kolom en in de tweede regel van de eerste kolom van de tabel in artikel 2.10, eerste lid, berekend door het te vervangen bedrag te vermenigvuldigen met de uitkomst van de formule: 1 + (75% x (tabelcorrectiefactor – 1)).
+artikel 6.17
+  1 Uitgaven voor specifieke zorgkosten zijn de uitgaven die wegens ziekte of invaliditeit zijn gedaan voor: a. genees- en heelkundige hulp, met uitzondering van ooglaserbehandelingen ter vervanging van bril of contactlenzen; b. vervoer voor het verkrijgen van genees- en heelkundige hulp, farmaceutische hulpmiddelen en andere hulpmiddelen als bedoeld in de onderdelen a, d en e; c. vervoer, anders dan bedoeld in de onderdelen b en i, indien de belastingplichtige met schriftelijke bescheiden doet blijken dat hij als gevolg van zijn ziekte of invaliditeit, al dan niet met hulpmiddelen, niet meer dan 100 meter zelfstandig kan lopen; d. farmaceutische hulpmiddelen verstrekt op voorschrift van een arts; e. andere hulpmiddelen, voor zover deze hulpmiddelen van een zodanige aard zijn dat zij hoofdzakelijk door zieke of invalide personen worden gebruikt; f. extra gezinshulp; g. de extra kosten van een op medisch voorschrift gehouden dieet tot een bedrag bepaald bij ministeriële regeling; h. extra kleding en beddengoed alsmede daarmee samenhangende extra uitgaven, volgens bij ministeriële regeling te stellen regels; i. reizen in verband met het regelmatig bezoeken van wegens ziekte of invaliditeit langer dan een maand verpleegde personen met wie de bezoeker bij aanvang van de verpleging een gezamenlijke huishouding voerde, indien de afstand tussen de woning of verblijfplaats van de bezoeker en de plaats waar de verpleging plaatsvindt, gemeten langs de meest gebruikelijke weg meer beloopt dan 10 kilometer.
+  2 Als ander hulpmiddel als bedoeld in het eerste lid, onderdeel e, worden in ieder geval niet aangemerkt: 1°. brillen, contactlenzen en overige hulpmiddelen ter ondersteuning van het gezichtsvermogen; 2°. scootmobielen; 3°. rolstoelen; 4°. aanpassingen aan, in of om een woning, woonboot, woonwagen of aanhorigheid daarvan.
+  3 Gezinshulp wordt als extra aangemerkt voor zover de uitgaven voor gezinshulp meer bedragen dan het bedrag dat volgt uit de volgende tabel. Bij een verzamelinkomen vóór toepassing van de persoonsgebonden aftrek van meer dan maar niet meer dan wordt gezinshulp geacht extra te zijn voor zover de uitgaven voor gezinshulp meer bedragen dan het in deze kolom vermelde percentage van het verzamelinkomen vóór toepassing van de persoonsgebonden aftrek – € 39.701 0% € 39.701 € 59.549 1% € 59.549 € 79.387 2% € 79.387 – 3%
+  4 Indien de belastingplichtige gedurende het gehele jaar een partner heeft, worden de uitgaven voor gezinshulp samengevoegd en geldt voor de toepassing van het derde lid het gezamenlijke bedrag van de verzamelinkomens van de belastingplichtige en zijn partner vóór toepassing van de persoonsgebonden aftrek. De eerste volzin is ook van toepassing indien de belastingplichtige op grond van artikel 2.17, zevende lid, eerste volzin, geacht wordt het gehele kalenderjaar een partner te hebben gehad.
+  5 Uitgaven voor extra gezinshulp worden slechts in aanmerking genomen voor zover zij blijken uit gedagtekende facturen waarin op duidelijke en overzichtelijke wijze de naam en het adres van de gezinshulp zijn vermeld.
+  6 De uitgaven, bedoeld in het eerste lid, onderdelen b en i, worden in aanmerking genomen, indien wordt gereisd: a. per auto anders dan per taxi: voor € 0,23 per kilometer, vermeerderd met de parkeer-, veer- en tolgelden; b. op andere wijze: voor de werkelijke kosten.
+  7 De uitgaven, bedoeld in het eerste lid, onderdeel c, worden in aanmerking genomen voor € 925 per jaar.
+  8 Voor de toepassing van het eerste lid, onderdeel g, wordt met een medisch voorschrift gelijkgesteld een voorschrift van een persoon die bevoegd is tot het voeren van de titel diëtist.
+  9 Bij ministeriële regeling kunnen nadere regels worden gesteld met betrekking tot de inhoud van de in het eerste lid, onderdeel g, en het achtste lid bedoelde voorschriften.
+  10 Voor de toepassing van het eerste lid, onderdeel a, wordt onder genees- en heelkundige hulp verstaan: a. een behandeling door een arts; b. een behandeling op voorschrift en onder begeleiding van een arts door een paramedicus; c. een behandeling door een bij ministeriële regeling aan te wijzen paramedicus, mits voor de behandeling een verklaring door de paramedicus is afgegeven die voldoet aan bij ministeriële regeling te stellen voorwaarden.
+
+== BWBR0011353 version 2024-01-01_0 (before Belastingplan 2025; art. 10.1 still cites 6.17, derde lid) ==
+artikel 10.1
+  1 Bij het begin van het kalenderjaar worden de in de artikelen 2.10, 2.10a, 2.12, 3.15, eerste lid, 3.41, 3.42, 3.47, 3.77, 3.87, 3.125, 3.126a, 3.127, tweede lid, 3.129, 3.133, 5.3, 5.5, 5.10,5.13, 6.17, derde lid, 6.20, 8.10, 8.11, tweede lid, eerste volzin, onderdeel a, 8.14a, 8.16a, 8.17, 8.18, 9.4, 9.4a en 10.7 vermelde bedragen, het in artikel 8.11, tweede lid, eerste volzin, onderdeel b, als tweede vermelde bedrag en het in artikel 8.11, tweede lid, eerste volzin, onderdeel c, als tweede vermelde bedrag bij ministeriële regeling vervangen door andere. Deze bedragen worden berekend door de te vervangen bedragen te vermenigvuldigen met de tabelcorrectiefactor en vervolgens de nodig geachte afronding aan te brengen. Indien in het voorafgaande jaar een dergelijke afronding is toegepast, kan bij vervanging worden uitgegaan van het niet-afgeronde bedrag.
+  2 In afwijking in zoverre van het eerste lid, tweede volzin, wordt het bedrag dat is vermeld in de eerste regel van de tweede kolom en in de tweede regel van de eerste kolom van de tabel in artikel 2.10, eerste lid, berekend door het te vervangen bedrag te vermenigvuldigen met de uitkomst van de formule: 1 + (75% x (tabelcorrectiefactor – 1)).
+artikel 6.17
+  3 Gezinshulp wordt als extra aangemerkt voor zover de uitgaven voor gezinshulp meer bedragen dan het bedrag dat volgt uit de volgende tabel. Bij een verzamelinkomen vóór toepassing van de persoonsgebonden aftrek van meer dan maar niet meer dan wordt gezinshulp geacht extra te zijn voor zover de uitgaven voor gezinshulp meer bedragen dan het in deze kolom vermelde percentage van het verzamelinkomen vóór toepassing van de persoonsgebonden aftrek – € 38.638 0% € 38.638 € 57.954 1% € 57.954 € 77.261 2% € 77.261 – 3%
+  4 Indien de belastingplichtige gedurende het gehele jaar een partner heeft, worden de uitgaven voor gezinshulp samengevoegd en geldt voor de toepassing van het derde lid het gezamenlijke bedrag van de verzamelinkomens van de belastingplichtige en zijn partner vóór toepassing van de persoonsgebonden aftrek. De eerste volzin is ook van toepassing indien de belastingplichtige op grond van artikel 2.17, zevende lid, eerste volzin, geacht wordt het gehele kalenderjaar een partner te hebben gehad.
+  6 De uitgaven, bedoeld in het eerste lid, onderdeel h, worden in aanmerking genomen, indien wordt gereisd: a. per auto anders dan per taxi: voor € 0,23 per kilometer; b. op andere wijze: voor de werkelijke kosten.
+  7 Voor de toepassing van het eerste lid, onderdeel f, wordt met een medisch voorschrift gelijkgesteld een voorschrift van een persoon die bevoegd is tot het voeren van de titel diëtist.
+
+== BWBR0011353 version 2025-01-01_0 (after Belastingplan 2025 and Bijstellingsregeling 2025; art. 10.1 cites 6.17, vierde lid) ==
+artikel 10.1
+  1 Bij het begin van het kalenderjaar worden de in de artikelen 2.10, 2.10a, 2.12, 3.15, eerste lid, 3.41, 3.42, 3.47, 3.77, 3.87, 3.125, 3.126a, 3.127, tweede lid, 3.129, 3.133, 5.3, 5.5, 5.10,5.13, 6.17, vierde lid, 6.20, 8.11, tweede lid, eerste volzin, onderdeel a, 8.14a, 8.16a, 8.17, 8.18, 9.4, 9.4a en 10.7 vermelde bedragen, het in artikel 8.10, tweede lid, eerstvermelde bedrag, het in artikel 8.11, tweede lid, eerste volzin, onderdeel b, als tweede vermelde bedrag en het in artikel 8.11, tweede lid, eerste volzin, onderdeel c, als tweede vermelde bedrag bij ministeriële regeling vervangen door andere. Deze bedragen worden berekend door de te vervangen bedragen te vermenigvuldigen met de tabelcorrectiefactor en vervolgens de nodig geachte afronding aan te brengen. Indien in het voorafgaande jaar een dergelijke afronding is toegepast, kan bij vervanging worden uitgegaan van het niet-afgeronde bedrag.
+  2 In afwijking in zoverre van het eerste lid, tweede volzin, wordt het bedrag dat is vermeld in de eerste regel van de tweede kolom en in de tweede regel van de eerste kolom van de tabel in artikel 2.10, eerste lid, berekend door het te vervangen bedrag te vermenigvuldigen met de uitkomst van de formule: 1 + (75% x (tabelcorrectiefactor – 1)).
+artikel 6.17
+  3 Gezinshulp wordt als extra aangemerkt voor zover de uitgaven voor gezinshulp meer bedragen dan het bedrag dat volgt uit de volgende tabel. Bij een verzamelinkomen vóór toepassing van de persoonsgebonden aftrek van meer dan maar niet meer dan wordt gezinshulp geacht extra te zijn voor zover de uitgaven voor gezinshulp meer bedragen dan het in deze kolom vermelde percentage van het verzamelinkomen vóór toepassing van de persoonsgebonden aftrek – € 39.102 0% € 39.102 € 58.650 1% € 58.650 € 78.189 2% € 78.189 – 3%
+  4 Indien de belastingplichtige gedurende het gehele jaar een partner heeft, worden de uitgaven voor gezinshulp samengevoegd en geldt voor de toepassing van het derde lid het gezamenlijke bedrag van de verzamelinkomens van de belastingplichtige en zijn partner vóór toepassing van de persoonsgebonden aftrek. De eerste volzin is ook van toepassing indien de belastingplichtige op grond van artikel 2.17, zevende lid, eerste volzin, geacht wordt het gehele kalenderjaar een partner te hebben gehad.
+  6 De uitgaven, bedoeld in het eerste lid, onderdelen b en i, worden in aanmerking genomen, indien wordt gereisd: a. per auto anders dan per taxi: voor € 0,23 per kilometer, vermeerderd met de parkeer-, veer- en tolgelden; b. op andere wijze: voor de werkelijke kosten.
+  7 De uitgaven, bedoeld in het eerste lid, onderdeel c, worden in aanmerking genomen voor € 925 per jaar.
+
+== Year table: art. 10.1 lid 1 citation of 6.17, and euro amounts in art. 6.17 ==
+version | 10.1 cites | lid 3 thresholds | lid 4 euros | lid 6 | lid 7 | leden
+2009-01-01_0 | 6.17, derde lid | € 29 343 / € 44 015 / € 58 684 | none | € 0,19 | none | 1-6
+2010-01-01_0 | 6.17, derde lid | € 29 901 / € 44 852 / € 59 799 | none | € 0,19 | none | 1-8
+2011-01-01_0 | 6.17, derde lid | € 30 081 / € 45 122 / € 60 158 | none | € 0,19 | none | 1-8
+2012-01-01_0 | 6.17, derde lid | € 30 593 / € 45 890 / € 61 181 | none | € 0,19 | none | 1-9
+2013-01-01_0 | 6.17, derde lid | € 30 593 / € 45 890 / € 61 181 | none | € 0,19 | none | 1-9
+2014-01-01_0 | 6.17, derde lid | € 30 593 / € 45 890 / € 61 181 | none | € 0,19 | none | 1-9
+2015-01-01_0 | 6.17, derde lid | € 30.869 / € 46.304 / € 61.732 | none | € 0,19 | none | 1-9
+2016-01-01_0 | 6.17, derde lid | € 31.024 / € 46.536 / € 62.041 | none | € 0,19 | none | 1-9
+2017-01-01_0 | 6.17, derde lid | € 31.118 / € 46.676 / € 62.228 | none | € 0,19 | none | 1-9
+2018-01-01_0 | 6.17, derde lid | € 31.367 / € 47.050 / € 62.726 | none | € 0,19 | none | 1-9
+2019-01-01_0 | 6.17, derde lid | € 31.744 / € 47.615 / € 63.479 | none | € 0,19 | none | 1-9
+2020-01-01_0 | 6.17, derde lid | € 32.252 / € 48.377 / € 64.495 | none | € 0,19 | none | 1-9
+2021-01-01_0 | 6.17, derde lid | € 32.769 / € 49.152 / € 65.527 | none | € 0,19 | none | 1-9
+2022-01-01_0 | 6.17, derde lid | € 33.195 / € 49.791 / € 66.379 | none | € 0,19 | none | 1-9
+2023-01-01_0 | 6.17, derde lid | € 35.287 / € 52.928 / € 70.561 | none | € 0,21 | none | 1-9
+2024-01-01_0 | 6.17, derde lid | € 38.638 / € 57.954 / € 77.261 | none | € 0,23 | none | 1-9
+2024-04-30_0 | 6.17, derde lid | € 38.638 / € 57.954 / € 77.261 | none | € 0,23 | none | 1-9
+2025-01-01_0 | 6.17, vierde lid | € 39.102 / € 58.650 / € 78.189 | none | € 0,23 | € 925 | 1-10
+2025-01-01_4 | 6.17, vierde lid | € 39.102 / € 58.650 / € 78.189 | none | € 0,23 | € 925 | 1-10
+2026-01-01_0 | 6.17, vierde lid | € 39.701 / € 59.549 / € 79.387 | none | € 0,23 | € 925 | 1-10
+2026-01-01_1 | 6.17, vierde lid | € 39.701 / € 59.549 / € 79.387 | none | € 0,23 | € 925 | 1-10
+2026-02-21_0 | 6.17, vierde lid | € 39.701 / € 59.549 / € 79.387 | none | € 0,23 | € 925 | 1-10
+
+In every version opened, lid 4 of art. 6.17 contains no euro amount. From 2009-01-01_0 through 2024-04-30_0
+art. 10.1 lid 1 cites "6.17, derde lid". From 2025-01-01_0 through 2026-02-21_0 it cites "6.17, vierde lid".
+The lid 3 table is nevertheless replaced each year, including 2025 and 2026, by the annual bijstellingsregeling.
+
+== Amending acts (wijzigingsopdrachten, verbatim from the official XML) ==
+Stb. 2024, 434 (Wet van 18 december 2024 tot wijziging van enkele belastingwetten en enige andere wetten,
+Belastingplan 2025; ondertekening 18 december 2024, Staatsblad 2024, 434), art. I:
+  M Artikel 6.17 wordt als volgt gewijzigd: 1. Het eerste lid wordt als volgt gewijzigd: a. In onderdeel b wordt «vervoer» vervangen door «vervoer voor het verkrijgen van genees- en heelkundige hulp, farmaceutische hulpmiddelen en andere hulpmiddelen als bedoeld in de onderdelen a, d en e». b. Onder verlettering van de onderdelen c tot en met h tot d tot en met i wordt een onderdeel ingevoegd, luidende: c. vervoer, anders dan bedoeld in de onderdelen b en i, indien de belastingplichtige met schriftelijke bescheiden doet blijken dat hij als gevolg van zijn ziekte of invaliditeit, al dan niet met hulpmiddelen, niet meer dan 100 meter zelfstandig kan lopen;. d. In onderdeel i (nieuw) wordt «van de ziekte of invaliditeit» vervangen door «van de verpleging». 2. In het tweede lid, aanhef, wordt «onderdeel d» vervangen door «onderdeel e». 3. Het zesde lid wordt als volgt gewijzigd: 1. In de aanhef wordt «onderdeel h» vervangen door «onderdelen b en i». 2. In onderdeel a wordt «per kilometer» vervangen door «per kilometer, vermeerderd met de parkeer-, veer- en tolgelden». 4. Onder vernummering van het zevende tot en met negende lid tot achtste tot en met tiende lid wordt een lid ingevoegd, luidende: 7. De uitgaven, bedoeld in het eerste lid, onderdeel c, worden in aanmerking genomen voor € 925 per jaar. 5. In het achtste lid (nieuw) wordt «onderdeel f» vervangen door «onderdeel g». 6. In het negende lid (nieuw) wordt «onderdeel f, en het zevende lid» vervangen door «onderdeel g, en het achtste lid».
+  S In artikel 10.1, eerste lid, wordt «6.17, derde lid» vervangen door «6.17, vierde lid» en vervalt «8.10,». Voorts wordt na «vermelde bedragen,» ingevoegd «het in artikel 8.10, tweede lid, eerstvermelde bedrag,».
+  art. LXV lid 1: Deze wet treedt in werking met ingang van 1 januari 2025, met dien verstande dat: [...]
+  Onderdeel M does not renumber lid 3 of art. 6.17 to lid 4. It inserts a new lid 7 (€ 925) and renumbers lids 7-9 to 8-10.
+  Onderdeel S nevertheless replaces «6.17, derde lid» with «6.17, vierde lid» in art. 10.1 lid 1.
+
+Stcrt. 2024, 38492 (Bijstellingsregeling directe belastingen 2025, 20 december 2024, published 24 december 2024),
+art. I onderdeel Z, in werking 1 januari 2025:
+  Z. In artikel 6.17, derde lid, komt de tabel te luiden:
+  – / € 39.102 / 0%; € 39.102 / € 58.650 / 1%; € 58.650 / € 78.189 / 2%; € 78.189 / – / 3%.
+
+Stcrt. 2025, 40487 (Bijstellingsregeling directe belastingen 2026, 24 december 2025),
+art. I onderdeel X, in werking 1 januari 2026:
+  X. In artikel 6.17, derde lid, komt de tabel te luiden:
+  – / € 39.701 / 0%; € 39.701 / € 59.549 / 1%; € 59.549 / € 79.387 / 2%; € 79.387 / – / 3%.
+  Toelichting: "In artikel 10.1, eerste lid, Wet IB 2001 wordt evident per abuis verwezen naar het vierde lid in plaats van het derde lid van artikel 6.17 Wet IB 2001. In deze regeling wordt daarom een beperkte indexatie toegepast op de bedragen in de in artikel 6.17, derde lid, Wet IB 2001 opgenomen tabel."
+  Footnote 3: "Een aanpassing van de verwijzing in de wettekst op dit punt is in het wetsvoorstel Fiscale verzamelwet 2027 opgenomen."
+  Tabelcorrectiefactor 2026: 1,0290. The toelichting calls the replacement of the lid 3 table a "beperkte indexatie".
+
+Stb. 2026, 376 (Wet van 28 oktober 2026, Fiscale verzamelwet 2027; uitgegeven 11 november 2026), art. I:
+  E. In artikel 10.1, eerste lid, wordt «6.17, vierde lid» vervangen door «6.17, derde lid».
+  art. XXIX lid 1: Deze wet treedt in werking met ingang van 1 januari 2027, met dien verstande dat:
+  c. artikel I, onderdeel E, terugwerkt tot en met 1 januari 2025.
+On 2026-12-19 this act is published but not yet in force. The BWB consolidations through 2026-02-21_0 still read «6.17, vierde lid».
+No 2027 consolidation is in the manifest of 2026-12-19.
+
