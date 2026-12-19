@@ -242,7 +242,27 @@ download of 2026-02-21_0 (same text for arts. 6.17 and 10.1). Result: **all pass
 
 ## Refactor
 
-To be filled after the refactor commit.
+What changed, without changing any statement (`make statements-diff
+BASE=<Green commit b4563ad>`: every statement unchanged, 730 statements of
+that commit, 736 now):
+
+* **The cited lid as a parameter.** `ig_101_bedragen_met` takes the lid of
+  art. 6.17 that art. 10.1 lid 1 cites. The current rule is the instance
+  lid 4 (`ig_101_bedragen_is_met`). The amended rule is the instance lid 3
+  (`ig_101_bedragen_nieuw_met`).
+* **Vacuity from an empty list.** `ig_vacuous_van_leeg`: if a lid has no
+  euro amount, every function on cents leaves that list unchanged.
+  `ig_lid4_vacuous` is that lemma applied to lid 4.
+* **The first two rows of the table.** `ig_pct_tot_d1` and `ig_pct_tot_d2`
+  characterise the 0% and 1% rows. `ig_drempel_tot_d1`: at or below the
+  first threshold the drempel is 0. The Green drempel of the QEX is that
+  lemma, not a second `vm_compute` of the whole table.
+* **The Green lid 3 amounts** are `ig_lid3_drie_drempels` through the
+  parameter, not a second unfolding of the table of leden.
+
+* **Checks.** Build, `make check-admits`, `make audit` (456 headline, 736
+  overall, all closed; unique names pass, 1408 names), `make lint` and
+  `make quotes` on this write-up (6 of 6) pass.
 
 ## Second reading
 

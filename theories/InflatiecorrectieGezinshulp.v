@@ -125,9 +125,15 @@ Definition ig_101_overige : list string :=
     tabelcorrectiefactor and the rounding, as any function on cents. *)
 Definition ig_indexeer (f : Z -> Z) (bs : list Z) : list Z := map f bs.
 
+(** The amounts art. 10.1 lid 1 replaces in art. 6.17, once the cited lid
+    is known.  The printed rule is lid 4; the amended rule of
+    [InflatiecorrectieGezinshulpWijziging] is lid 3. *)
+Definition ig_101_bedragen_met (lid : nat) (leden : list IgLid) : list Z :=
+  ig_bedragen_van leden lid.
+
 (** The amounts art. 10.1 lid 1 as written replaces in art. 6.17. *)
 Definition ig_101_bedragen (leden : list IgLid) : list Z :=
-  ig_bedragen_van leden ig_101_lid_van_617.
+  ig_101_bedragen_met ig_101_lid_van_617 leden.
 
 (** ** The table of art. 6.17 lid 3. *)
 
@@ -155,6 +161,33 @@ Definition ig_pct (t : IgTabel) (vi : Z) : Z :=
 (** "het in deze kolom vermelde percentage van het verzamelinkomen". *)
 Definition ig_drempel (t : IgTabel) (vi : Z) : Z :=
   vi * ig_pct t vi / 100.
+
+(** At or below the first threshold the percentage is 0, so the drempel
+    is 0.  Above it and at or below the second, the percentage is 1. *)
+Lemma ig_pct_tot_d1 : forall t vi,
+  vi <= ig_d1 t -> ig_pct t vi = 0.
+Proof.
+  intros t vi H. unfold ig_pct.
+  assert ((vi <=? ig_d1 t) = true) as -> by (apply Z.leb_le; exact H).
+  reflexivity.
+Qed.
+
+Lemma ig_pct_tot_d2 : forall t vi,
+  ig_d1 t < vi -> vi <= ig_d2 t -> ig_pct t vi = 1.
+Proof.
+  intros t vi H1 H2. unfold ig_pct.
+  assert ((vi <=? ig_d1 t) = false) as ->.
+  { apply Z.leb_gt. exact H1. }
+  assert ((vi <=? ig_d2 t) = true) as -> by (apply Z.leb_le; exact H2).
+  reflexivity.
+Qed.
+
+Lemma ig_drempel_tot_d1 : forall t vi,
+  vi <= ig_d1 t -> ig_drempel t vi = 0.
+Proof.
+  intros t vi H. unfold ig_drempel. rewrite (ig_pct_tot_d1 t vi H).
+  rewrite Z.mul_0_r. reflexivity.
+Qed.
 
 (** Extra gezinshulp: expenses above the drempel, not below nihil. *)
 Definition ig_extra (t : IgTabel) (vi uitgaven : Z) : Z :=
@@ -209,14 +242,25 @@ Proof. reflexivity. Qed.
 (** ** Vacuity.  Indexing the amounts of lid 4 changes nothing, for every
     function on cents: there is no amount to replace. *)
 
+(** A lid with no euro amount is left unchanged by every function on
+    cents: there is nothing to replace. *)
+Lemma ig_vacuous_van_leeg : forall f leden n,
+  ig_bedragen_van leden n = [] ->
+  ig_indexeer f (ig_bedragen_van leden n) = ig_bedragen_van leden n.
+Proof. intros f leden n H. rewrite H. reflexivity. Qed.
+
+Lemma ig_101_bedragen_is_met : forall leden,
+  ig_101_bedragen leden = ig_101_bedragen_met ig_101_lid_van_617 leden.
+Proof. intros leden. reflexivity. Qed.
+
 Theorem ig_lid4_vacuous : forall f,
   ig_indexeer f (ig_bedragen_van ig_617_2026 4%nat)
   = ig_bedragen_van ig_617_2026 4%nat.
-Proof. intros f. reflexivity. Qed.
+Proof. intros f. apply ig_vacuous_van_leeg. reflexivity. Qed.
 
 Theorem ig_101_indexeert_niets : forall f,
   ig_indexeer f (ig_101_bedragen ig_617_2026) = [].
-Proof. intros f. reflexivity. Qed.
+Proof. intros f. rewrite ig_101_bedragen_is_met. reflexivity. Qed.
 
 (** Art. 10.1 lid 1 as written cites lid 4, not lid 3, so it does not
     replace the three thresholds of the extra-gezinshulp table. *)

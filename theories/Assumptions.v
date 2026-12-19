@@ -531,3 +531,11 @@ Print Assumptions ig_nieuw_lid6_onaangetast.
 Print Assumptions ig_nieuw_lid7_onaangetast.
 Print Assumptions ig_nieuw_andere_leden.
 Print Assumptions ig_nieuw_overige_gelijk.
+
+(** Cycle 14 Refactor: the cited lid of art. 6.17 is a parameter of art. 10.1 lid 1; vacuity follows from an empty amount list; the drempel is 0 at or below the first threshold. *)
+Print Assumptions ig_vacuous_van_leeg.
+Print Assumptions ig_101_bedragen_is_met.
+Print Assumptions ig_pct_tot_d1.
+Print Assumptions ig_pct_tot_d2.
+Print Assumptions ig_drempel_tot_d1.
+Print Assumptions ig_101_bedragen_nieuw_met.

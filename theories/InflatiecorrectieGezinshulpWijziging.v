@@ -27,9 +27,15 @@ Local Open Scope Z_scope.
 (** Art. 10.1 lid 1, amended: the citation of art. 6.17 is lid 3. *)
 Definition ig_101_lid_van_617_nieuw : nat := 3%nat.
 
-(** The amounts the amended art. 10.1 lid 1 replaces in art. 6.17. *)
+(** The amounts the amended art. 10.1 lid 1 replaces in art. 6.17.
+    An instance of [ig_101_bedragen_met]. *)
 Definition ig_101_bedragen_nieuw (leden : list IgLid) : list Z :=
-  ig_bedragen_van leden ig_101_lid_van_617_nieuw.
+  ig_101_bedragen_met ig_101_lid_van_617_nieuw leden.
+
+Lemma ig_101_bedragen_nieuw_met : forall leden,
+  ig_101_bedragen_nieuw leden
+  = ig_101_bedragen_met ig_101_lid_van_617_nieuw leden.
+Proof. intros leden. reflexivity. Qed.
 
 (** The other citations stay the printed list of the Red file. *)
 Definition ig_101_overige_nieuw : list string := ig_101_overige.
@@ -50,7 +56,7 @@ Proof. reflexivity. Qed.
 
 Theorem ig_nieuw_lid3_drie :
   ig_101_bedragen_nieuw ig_617_2026 = [euro 39701; euro 59549; euro 79387].
-Proof. reflexivity. Qed.
+Proof. rewrite ig_101_bedragen_nieuw_met. apply ig_lid3_drie_drempels. Qed.
 
 Theorem ig_nieuw_niet_vacuous :
   ig_101_bedragen_nieuw ig_617_2026 <> [].
@@ -70,7 +76,7 @@ Proof. vm_compute. reflexivity. Qed.
 
 Theorem ig_nieuw_qex_drempel :
   ig_drempel ig_tabel_2026 (ig_vi ig_qex) = 0.
-Proof. vm_compute. reflexivity. Qed.
+Proof. apply ig_drempel_tot_d1. vm_compute. discriminate. Qed.
 
 (** ** Other leden of art. 6.17 are not the cited lid, so their amounts
     are not replaced by the amended art. 10.1 lid 1. *)
