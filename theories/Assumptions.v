@@ -561,3 +561,9 @@ Print Assumptions zk_nieuw_monotoon.
 Print Assumptions zk_nieuw_gelijk_single.
 Print Assumptions zk_nieuw_gelijk_partner.
 Print Assumptions zk_nieuw_onder_a_lager_dan_flat.
+
+(** Cycle 15 Refactor: the drempel is a schema; current and amended rules are instances; a one-euro drop is 1,65% of the next euro against the flat amount. *)
+Print Assumptions zk_drempel_met_schema.
+Print Assumptions zk_schema_gelijk_boven_g1.
+Print Assumptions zk_daling_iff.
+Print Assumptions zk_drempel_nieuw_met_schema.

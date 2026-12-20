@@ -29,11 +29,14 @@ From NLLaw Require Import Params2026 Zorgkostendrempel.
 Local Open Scope Z_scope.
 
 (** Art. 6.20 lid 1, amended: onderdeel a is 1,65% of [g1], not a
-    separate flat amount.  Onderdelen b and c stay the current rule. *)
+    separate flat amount.  An instance of [zk_drempel_schema].
+    Onderdelen b and c stay the current rule. *)
 Definition zk_drempel_nieuw_met (g1 g2 y : Z) : Z :=
-  if y <=? g1 then zk_r165 * g1
-  else if y <=? g2 then zk_r165 * y
-  else zk_r165 * g2 + zk_r575 * (y - g2).
+  zk_drempel_schema true g1 0 g2 y.
+
+Lemma zk_drempel_nieuw_met_schema : forall g1 g2 y,
+  zk_drempel_nieuw_met g1 g2 y = zk_drempel_schema true g1 0 g2 y.
+Proof. intros. reflexivity. Qed.
 
 Definition zk_drempel_nieuw (y : Z) : Z :=
   zk_drempel_nieuw_met zk_g1 zk_g2 y.
@@ -50,29 +53,23 @@ Definition zk_belastbaar_nieuw (vi uit : Z) : Z :=
 Lemma zk_drempel_nieuw_a : forall g1 g2 y,
   y <= g1 -> zk_drempel_nieuw_met g1 g2 y = zk_r165 * g1.
 Proof.
-  intros g1 g2 y H. unfold zk_drempel_nieuw_met.
-  assert ((y <=? g1) = true) as -> by (apply Z.leb_le; exact H).
-  reflexivity.
+  intros g1 g2 y H. rewrite zk_drempel_nieuw_met_schema.
+  apply zk_schema_a_pct. exact H.
 Qed.
 
 Lemma zk_drempel_nieuw_b : forall g1 g2 y,
   g1 < y -> y <= g2 -> zk_drempel_nieuw_met g1 g2 y = zk_r165 * y.
 Proof.
-  intros g1 g2 y H1 H2. unfold zk_drempel_nieuw_met.
-  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact H1).
-  assert ((y <=? g2) = true) as -> by (apply Z.leb_le; exact H2).
-  reflexivity.
+  intros g1 g2 y H1 H2. rewrite zk_drempel_nieuw_met_schema.
+  apply zk_schema_b; assumption.
 Qed.
 
 Lemma zk_drempel_nieuw_c : forall g1 g2 y,
   g2 < y -> g1 <= g2 ->
   zk_drempel_nieuw_met g1 g2 y = zk_r165 * g2 + zk_r575 * (y - g2).
 Proof.
-  intros g1 g2 y Hgt Hle. unfold zk_drempel_nieuw_met.
-  assert (g1 < y) as Hg1 by lia.
-  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact Hg1).
-  assert ((y <=? g2) = false) as -> by (apply Z.leb_gt; exact Hgt).
-  reflexivity.
+  intros g1 g2 y Hgt Hle. rewrite zk_drempel_nieuw_met_schema.
+  apply zk_schema_c; assumption.
 Qed.
 
 (** Above the first threshold the amended drempel is the current one:
@@ -82,9 +79,8 @@ Theorem zk_nieuw_gelijk_boven_g1 : forall g1 flat g2 y,
   zk_drempel_nieuw_met g1 g2 y = zk_drempel_met g1 flat g2 y.
 Proof.
   intros g1 flat g2 y Hy.
-  unfold zk_drempel_nieuw_met, zk_drempel_met.
-  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact Hy).
-  reflexivity.
+  rewrite zk_drempel_nieuw_met_schema, zk_drempel_met_schema.
+  apply zk_schema_gelijk_boven_g1. exact Hy.
 Qed.
 
 Theorem zk_nieuw_gelijk_single : forall y,

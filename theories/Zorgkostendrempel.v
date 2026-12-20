@@ -69,12 +69,23 @@ Local Open Scope Z_scope.
 Definition zk_r165 : Z := 1650.
 Definition zk_r575 : Z := 5750.
 
-(** Art. 6.20 lid 1, given the three printed euro amounts of that lid
-    after any lid 2 substitution.  Result in scaled units. *)
-Definition zk_drempel_met (g1 flat g2 y : Z) : Z :=
-  if y <=? g1 then sc flat
+(** Art. 6.20 lid 1 as a schema.  [pct_a] is false for the current rule
+    (onderdeel a is the flat amount) and true for the amended rule
+    (onderdeel a is 1,65% of [g1]).  Onderdelen b and c do not depend
+    on [pct_a] or on [flat].  Result in scaled units. *)
+Definition zk_drempel_schema (pct_a : bool) (g1 flat g2 y : Z) : Z :=
+  if y <=? g1 then (if pct_a then zk_r165 * g1 else sc flat)
   else if y <=? g2 then zk_r165 * y
   else zk_r165 * g2 + zk_r575 * (y - g2).
+
+(** Art. 6.20 lid 1, given the three printed euro amounts of that lid
+    after any lid 2 substitution.  The current rule: onderdeel a is flat. *)
+Definition zk_drempel_met (g1 flat g2 y : Z) : Z :=
+  zk_drempel_schema false g1 flat g2 y.
+
+Lemma zk_drempel_met_schema : forall g1 flat g2 y,
+  zk_drempel_met g1 flat g2 y = zk_drempel_schema false g1 flat g2 y.
+Proof. intros. reflexivity. Qed.
 
 (** 2026 figures, single taxpayer. *)
 Definition zk_g1 : Z := euro 9680.
@@ -104,31 +115,88 @@ Definition zk_belastbaar (vi uit : Z) : Z := sc vi - zk_aftrek vi uit.
     of two such amounts is used. *)
 Definition zk_tax_schaal (b_sc : Z) : Z := r_ib1 * b_sc.
 
+Lemma zk_schema_a_flat : forall g1 flat g2 y,
+  y <= g1 -> zk_drempel_schema false g1 flat g2 y = sc flat.
+Proof.
+  intros g1 flat g2 y H. unfold zk_drempel_schema.
+  assert ((y <=? g1) = true) as -> by (apply Z.leb_le; exact H).
+  reflexivity.
+Qed.
+
+Lemma zk_schema_a_pct : forall g1 flat g2 y,
+  y <= g1 -> zk_drempel_schema true g1 flat g2 y = zk_r165 * g1.
+Proof.
+  intros g1 flat g2 y H. unfold zk_drempel_schema.
+  assert ((y <=? g1) = true) as -> by (apply Z.leb_le; exact H).
+  reflexivity.
+Qed.
+
+Lemma zk_schema_b : forall pct_a g1 flat g2 y,
+  g1 < y -> y <= g2 -> zk_drempel_schema pct_a g1 flat g2 y = zk_r165 * y.
+Proof.
+  intros pct_a g1 flat g2 y H1 H2. unfold zk_drempel_schema.
+  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact H1).
+  assert ((y <=? g2) = true) as -> by (apply Z.leb_le; exact H2).
+  reflexivity.
+Qed.
+
+Lemma zk_schema_c : forall pct_a g1 flat g2 y,
+  g2 < y -> g1 <= g2 -> zk_drempel_schema pct_a g1 flat g2 y
+  = zk_r165 * g2 + zk_r575 * (y - g2).
+Proof.
+  intros pct_a g1 flat g2 y Hgt Hle. unfold zk_drempel_schema.
+  assert (g1 < y) as Hg1 by lia.
+  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact Hg1).
+  assert ((y <=? g2) = false) as -> by (apply Z.leb_gt; exact Hgt).
+  reflexivity.
+Qed.
+
 Lemma zk_drempel_a : forall g1 flat g2 y,
   y <= g1 -> zk_drempel_met g1 flat g2 y = sc flat.
 Proof.
-  intros g1 flat g2 y H. unfold zk_drempel_met.
-  assert ((y <=? g1) = true) as -> by (apply Z.leb_le; exact H).
-  reflexivity.
+  intros g1 flat g2 y H. rewrite zk_drempel_met_schema.
+  apply zk_schema_a_flat. exact H.
 Qed.
 
 Lemma zk_drempel_b : forall g1 flat g2 y,
   g1 < y -> y <= g2 -> zk_drempel_met g1 flat g2 y = zk_r165 * y.
 Proof.
-  intros g1 flat g2 y H1 H2. unfold zk_drempel_met.
-  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact H1).
-  assert ((y <=? g2) = true) as -> by (apply Z.leb_le; exact H2).
-  reflexivity.
+  intros g1 flat g2 y H1 H2. rewrite zk_drempel_met_schema.
+  apply zk_schema_b; assumption.
 Qed.
 
 Lemma zk_drempel_c : forall g1 flat g2 y,
   g2 < y -> g1 <= g2 -> zk_drempel_met g1 flat g2 y
   = zk_r165 * g2 + zk_r575 * (y - g2).
 Proof.
-  intros g1 flat g2 y Hgt Hle. unfold zk_drempel_met.
-  assert (g1 < y) as Hg1 by lia.
-  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact Hg1).
-  assert ((y <=? g2) = false) as -> by (apply Z.leb_gt; exact Hgt).
+  intros g1 flat g2 y Hgt Hle. rewrite zk_drempel_met_schema.
+  apply zk_schema_c; assumption.
+Qed.
+
+(** Above the first threshold the schema does not look at [pct_a] or
+    [flat]: onderdelen b and c are the same for the current and the
+    amended rule. *)
+Lemma zk_schema_gelijk_boven_g1 : forall pct pct' g1 flat flat' g2 y,
+  g1 < y ->
+  zk_drempel_schema pct g1 flat g2 y = zk_drempel_schema pct' g1 flat' g2 y.
+Proof.
+  intros pct pct' g1 flat flat' g2 y Hy.
+  unfold zk_drempel_schema.
+  assert ((y <=? g1) = false) as -> by (apply Z.leb_gt; exact Hy).
+  reflexivity.
+Qed.
+
+(** A drop of one euro above the first threshold is exactly the case
+    in which 1,65% of that next euro still lies below the flat amount. *)
+Lemma zk_daling_iff : forall g1 flat g2,
+  g1 + euro 1 <= g2 ->
+  (zk_drempel_met g1 flat g2 (g1 + euro 1) < zk_drempel_met g1 flat g2 g1
+   <-> zk_r165 * (g1 + euro 1) < sc flat).
+Proof.
+  intros g1 flat g2 H.
+  assert (g1 < g1 + euro 1) as Hlt by (unfold euro; lia).
+  rewrite (zk_drempel_a g1 flat g2 g1) by lia.
+  rewrite (zk_drempel_b g1 flat g2 (g1 + euro 1) Hlt H).
   reflexivity.
 Qed.
 

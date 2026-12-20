@@ -224,7 +224,30 @@ download of 2026-02-21_0 (same text for arts. 6.20 and 10.1). Result: **all pass
 
 ## Refactor
 
-Pending the Refactor commit.
+What changed, without changing any statement (`make statements-diff
+BASE=<Green commit 3821a9a>`: every statement unchanged, 795 statements of
+that commit, 803 now):
+
+* **The drempel as a schema.** `zk_drempel_schema` takes a flag `pct_a`.
+  False is the current rule: onderdeel a is the flat amount. True is the
+  amended rule: onderdeel a is 1,65% of the first threshold. The current
+  `zk_drempel_met` is the instance `pct_a = false`
+  (`zk_drempel_met_schema`). The amended `zk_drempel_nieuw_met` is the
+  instance `pct_a = true` (`zk_drempel_nieuw_met_schema`).
+* **Band lemmas of the schema.** `zk_schema_a_flat`, `zk_schema_a_pct`,
+  `zk_schema_b` and `zk_schema_c` characterise the three onderdelen.
+  The Red and Green band lemmas are those lemmas applied to the two
+  instances.
+* **Agreement above the first threshold.** `zk_schema_gelijk_boven_g1`:
+  above `g1` the schema does not look at the flag or at the flat amount.
+  `zk_nieuw_gelijk_boven_g1` is that lemma.
+* **The drop as a comparison of two figures.** `zk_daling_iff`: one euro
+  above the first threshold the drempel drops exactly when 1,65% of that
+  next euro still lies below the flat amount.
+
+* **Checks.** Build, `make check-admits`, `make audit` (477 headline, 803
+  overall, all closed; unique names pass, 1512 names), `make lint` and
+  `make quotes` on this write-up (5 of 5) pass.
 
 ## Second reading
 
