@@ -48,4 +48,5 @@ theories/StartersaftrekArbeidsongeschiktheid.v
 theories/StartersaftrekArbeidsongeschiktheidWijziging.v
 theories/InflatiecorrectieGezinshulp.v
 theories/InflatiecorrectieGezinshulpWijziging.v
+theories/Zorgkostendrempel.v
 theories/Assumptions.v
