@@ -14,6 +14,7 @@ From NLLaw Require Import InvesteringsaftrekCaribisch InvesteringsaftrekCaribisc
 From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijziging DesinvesteringPerAftrek DesinvesteringPerAftrekWijziging.
 From NLLaw Require Import StartersaftrekArbeidsongeschiktheid StartersaftrekArbeidsongeschiktheidWijziging.
 From NLLaw Require Import InflatiecorrectieGezinshulp InflatiecorrectieGezinshulpWijziging.
+From NLLaw Require Import Zorgkostendrempel ZorgkostendrempelWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -539,3 +540,24 @@ Print Assumptions ig_pct_tot_d1.
 Print Assumptions ig_pct_tot_d2.
 Print Assumptions ig_drempel_tot_d1.
 Print Assumptions ig_101_bedragen_nieuw_met.
+
+(** Cycle 15 Red: art. 6.20 lid 1 Wet IB 2001: the flat drempel of onderdeel a lies above 1,65% of the first threshold, so the drempel drops when income crosses that threshold. *)
+Print Assumptions zk_165_van_9680_onder_166.
+Print Assumptions zk_qex_drempel_daling.
+Print Assumptions zk_qex_aftrek_stijgt.
+Print Assumptions zk_qex_belastbaar_daling.
+Print Assumptions zk_qex_belasting_lager.
+Print Assumptions zk_qex_partner_drempel_daling.
+Print Assumptions zk_venster_380.
+Print Assumptions zk_partner_venster_761.
+Print Assumptions zk_2009_geen_daling.
+Print Assumptions zk_2010_tot_2026_daling.
+Print Assumptions zk_bc_continu_2026.
+
+(** Cycle 15 Green: onderdeel a becomes 1,65% of the first threshold, so the drempel is monotone for any 0 <= g1 <= g2 and agrees with current law above that threshold. *)
+Print Assumptions zk_nieuw_qex_drempel_niet_lager.
+Print Assumptions zk_nieuw_qex_partner_niet_lager.
+Print Assumptions zk_nieuw_monotoon.
+Print Assumptions zk_nieuw_gelijk_single.
+Print Assumptions zk_nieuw_gelijk_partner.
+Print Assumptions zk_nieuw_onder_a_lager_dan_flat.
