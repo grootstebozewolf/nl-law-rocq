@@ -44,9 +44,16 @@ Proof. apply ad_810_in. Qed.
 
 (** ** The QEX is resolved: the formula now sets the threshold. *)
 
+Lemma ad_drempel_nieuw_schema : forall wml gedrukt,
+  ad_drempel_nieuw wml gedrukt
+  = ad_drempel_schema "8.10" ad_lid3_nieuw wml gedrukt.
+Proof. intros. unfold ad_drempel_nieuw. apply ad_drempel_van_schema. Qed.
+
 Theorem ad_nieuw_drempel_is_formule :
   ad_drempel_nieuw ad_wml_2026 ahk_thr = ad_bedrag_108 ad_wml_2026.
-Proof. reflexivity. Qed.
+Proof.
+  rewrite ad_drempel_nieuw_schema. apply ad_schema_stelt. reflexivity.
+Qed.
 
 Theorem ad_nieuw_drempel_waarde :
   ad_drempel_nieuw ad_wml_2026 ahk_thr = 297354240.
@@ -81,4 +88,7 @@ Proof. apply ad_qex_ahk_vol. Qed.
     formula, not to the printed amount. *)
 Theorem ad_nieuw_altijd_formule : forall wml gedrukt,
   ad_drempel_nieuw wml gedrukt = ad_bedrag_108 wml.
-Proof. intros wml gedrukt. unfold ad_drempel_nieuw, ad_drempel_van, ad_duidt_810, ad_lid3_nieuw. reflexivity. Qed.
+Proof.
+  intros wml gedrukt. rewrite ad_drempel_nieuw_schema.
+  apply ad_schema_stelt. reflexivity.
+Qed.

@@ -617,20 +617,66 @@ Definition ad_lid1 : AdCitaat := mkAdCitaat "8.10"%string 2%nat.
 Definition ad_lid2 : AdCitaat := mkAdCitaat "8.10"%string 2%nat.
 Definition ad_lid3 : AdCitaat := mkAdCitaat "8,10"%string 2%nat.
 
+(** A citation denotes article token [token], lid [n]. *)
+Definition ad_duidt (token : string) (n : nat) (c : AdCitaat) : bool :=
+  (String.eqb (ad_art c) token && Nat.eqb (ad_lid c) n)%bool.
+
 (** The citation denotes art. 8.10 lid 2 only for the token "8.10"
-    and lid 2. *)
+    and lid 2.  An instance of [ad_duidt]. *)
 Definition ad_duidt_810 (c : AdCitaat) : bool :=
-  (String.eqb (ad_art c) "8.10" && Nat.eqb (ad_lid c) 2)%bool.
+  ad_duidt "8.10" 2%nat c.
+
+Lemma ad_duidt_810_is : forall c,
+  ad_duidt_810 c = ad_duidt "8.10" 2%nat c.
+Proof. intros c. reflexivity. Qed.
 
 (** 108% of twelve times the monthly amount, times 100, so the result
     is integral.  [wml] is in cents. *)
 Definition ad_bedrag_108 (wml : Z) : Z := 108 * 12 * wml.
 
-(** The threshold of art. 8.10 lid 2, times 100.  If the citation
-    denotes that lid, lid 3 sets it to [ad_bedrag_108].  If not, the
-    printed amount stands. *)
+(** The threshold, times 100, for a citation checked against [token].
+    If the citation denotes [token] lid 2, the 108% rule sets it.
+    If not, the printed amount stands. *)
+Definition ad_drempel_schema (token : string) (c : AdCitaat) (wml gedrukt : Z) : Z :=
+  if ad_duidt token 2%nat c then ad_bedrag_108 wml else 100 * gedrukt.
+
+(** The current rule: the token is "8.10". *)
 Definition ad_drempel_van (c : AdCitaat) (wml gedrukt : Z) : Z :=
-  if ad_duidt_810 c then ad_bedrag_108 wml else 100 * gedrukt.
+  ad_drempel_schema "8.10" c wml gedrukt.
+
+Lemma ad_drempel_van_schema : forall c wml gedrukt,
+  ad_drempel_van c wml gedrukt = ad_drempel_schema "8.10" c wml gedrukt.
+Proof. intros. reflexivity. Qed.
+
+Lemma ad_schema_stelt : forall token c wml gedrukt,
+  ad_duidt token 2%nat c = true ->
+  ad_drempel_schema token c wml gedrukt = ad_bedrag_108 wml.
+Proof.
+  intros token c wml gedrukt H. unfold ad_drempel_schema. rewrite H. reflexivity.
+Qed.
+
+Lemma ad_schema_laat : forall token c wml gedrukt,
+  ad_duidt token 2%nat c = false ->
+  ad_drempel_schema token c wml gedrukt = 100 * gedrukt.
+Proof.
+  intros token c wml gedrukt H. unfold ad_drempel_schema. rewrite H. reflexivity.
+Qed.
+
+(** A token that contains a comma is not in a list whose every element
+    is free of commas. *)
+Lemma ad_in_zonder_komma : forall xs s,
+  forallb (fun t => negb (ad_heeft_komma t)) xs = true ->
+  ad_heeft_komma s = true ->
+  ad_in s xs = false.
+Proof.
+  induction xs as [|a xs IH]; intros s Hall Hs.
+  - reflexivity.
+  - simpl in Hall. apply andb_prop in Hall. destruct Hall as [Ha Hxs].
+    unfold ad_in. destruct (String.eqb s a) eqn:E.
+    + apply String.eqb_eq in E. subst s.
+      rewrite Hs in Ha. discriminate.
+    + fold ad_in. apply IH; assumption.
+Qed.
 
 (** Art. 8 lid 1 onderdeel b Wet minimumloon, amount per 1 January 2026:
     € 2.294,40, in cents. *)
@@ -642,7 +688,11 @@ Theorem ad_810_in : ad_in "8.10"%string ad_artikelen = true.
 Proof. vm_compute. reflexivity. Qed.
 
 Theorem ad_komma_niet_in : ad_in "8,10"%string ad_artikelen = false.
-Proof. vm_compute. reflexivity. Qed.
+Proof.
+  apply ad_in_zonder_komma.
+  - vm_compute. reflexivity.
+  - reflexivity.
+Qed.
 
 Theorem ad_geen_artikel_8 : ad_in "8"%string ad_artikelen = false.
 Proof. vm_compute. reflexivity. Qed.
@@ -678,11 +728,14 @@ Proof. reflexivity. Qed.
     The 108% figure is not that amount. *)
 
 Theorem ad_qex_lid3_duidt_niet : ad_duidt_810 ad_lid3 = false.
-Proof. reflexivity. Qed.
+Proof. rewrite ad_duidt_810_is. reflexivity. Qed.
 
 Theorem ad_qex_drempel_gedrukt :
   ad_drempel_van ad_lid3 ad_wml_2026 ahk_thr = 100 * ahk_thr.
-Proof. reflexivity. Qed.
+Proof.
+  rewrite ad_drempel_van_schema. apply ad_schema_laat.
+  rewrite <- ad_duidt_810_is. apply ad_qex_lid3_duidt_niet.
+Qed.
 
 Theorem ad_formule_waarde : ad_bedrag_108 ad_wml_2026 = 297354240.
 Proof. vm_compute. reflexivity. Qed.

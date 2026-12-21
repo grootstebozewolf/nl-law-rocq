@@ -586,3 +586,11 @@ Print Assumptions ad_nieuw_niet_gedrukt.
 Print Assumptions ad_nieuw_zelfde_als_lid1.
 Print Assumptions ad_nieuw_ahk_vol.
 Print Assumptions ad_nieuw_altijd_formule.
+
+(** Cycle 16 Refactor: a citation denotes a token and a lid; the threshold is a schema of that token; a comma keeps a token out of the article-number list. *)
+Print Assumptions ad_duidt_810_is.
+Print Assumptions ad_drempel_van_schema.
+Print Assumptions ad_schema_stelt.
+Print Assumptions ad_schema_laat.
+Print Assumptions ad_in_zonder_komma.
+Print Assumptions ad_drempel_nieuw_schema.
