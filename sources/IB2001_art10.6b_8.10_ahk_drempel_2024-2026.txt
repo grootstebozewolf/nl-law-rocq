@@ -1,0 +1,65 @@
+Extracts for cycle 2026-12-21 (art. 10.6b lid 3 Wet IB 2001 with art. 8.10 lid 2:
+lid 3 sets the income threshold of the algemene heffingskorting, but cites
+"artikel 8,10" with a comma, while lid 1 and lid 2 of the same article cite
+"artikel 8.10" with a point).
+Retrieved 2026-12-21. Plain text from the official BWB XML
+(repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml),
+lid by lid, whitespace-normalised, tags and bron data removed. Statute texts are not subject to copyright (art. 11 Auteurswet).
+Versions examined: 2024-01-01_0 (art. 10.6b before the replacement), 2025-01-01_0 (first consolidation after Stb. 2024, 434),
+2026-01-01_1 (in sources/) and 2026-02-21_0 (latest consolidation per the BWB manifest of 2026-12-21; same text as
+2026-01-01_1 for arts. 8.10, 10.1 and 10.6b). Not every consolidation between those dates was downloaded.
+Amending act: Stb. 2024, 434 (Belastingplan 2025), XML from
+repository.officiele-overheidspublicaties.nl/stb/2024/434/1/xml/stb-2024-434.xml.
+Wet minimumloon en minimumvakantiebijslag: BWBR0002638 version 2026-01-01_0, art. 8 lid 1 onderdeel b.
+Stb. 2026, 376 (Fiscale verzamelwet 2027, signed 28 October 2026) was opened: it does not mention art. 10.6b, "8,10" or "8.10".
+
+Article-number check on BWBR0011353 2026-02-21_0: 514 article numbers, none contains a comma.
+"8.10" occurs as an article number. "8,10" does not. The Wet IB 2001 has no article numbered 8.
+
+== BWBR0011353 version 2026-01-01_1 (same text 2026-02-21_0): text in force ==
+artikel 8.10
+  1 De algemene heffingskorting geldt voor iedere belastingplichtige.
+  2 De algemene heffingskorting bedraagt € 3.115, verminderd, doch niet verder dan tot nihil, met 6,398% van het gedeelte van het verzamelinkomen dat meer bedraagt dan € 29.736.
+artikel 10.6b
+  1 Bij het begin van het kalenderjaar worden het in artikel 8.10, tweede lid, vermelde percentage en het in artikel 8.10, tweede lid, laatstvermelde bedrag bij ministeriële regeling vervangen door een ander percentage en een ander bedrag.
+  2 Het percentage in artikel 8.10, tweede lid, wordt berekend door na toepassing van het derde lid het in artikel 8.10, tweede lid, eerstvermelde bedrag te delen door het verschil tussen het in de tabel van artikel 2.10, eerste lid, in de tweede kolom als laatste vermelde bedrag en het in artikel 8.10, tweede lid, laatstvermelde bedrag. Dit berekende percentage wordt rekenkundig afgerond op drie decimalen.
+  3 Het in artikel 8,10, tweede lid, laatstvermelde bedrag wordt gesteld op 108% van het twaalfvoud van het in artikel 8, eerste lid, onderdeel b, van de Wet minimumloon en minimumvakantiebijslag bedoelde bedrag.
+artikel 10.1
+  1 Bij het begin van het kalenderjaar worden de in de artikelen 2.10, 2.10a, 2.12, 3.15, eerste lid, 3.41, 3.42, 3.47, 3.77, 3.87, 3.125, 3.126a, 3.127, tweede lid, 3.129, 3.133, 4.17a, 5.3, 5.5, 5.10,5.13, 6.17, vierde lid, 6.20, 8.11, tweede lid, eerste volzin, onderdeel a, 8.14a, 8.16a, 8.17, 8.18, 9.4, 9.4a en 10.7 vermelde bedragen, het in artikel 8.10, tweede lid, eerstvermelde bedrag, het in artikel 8.11, tweede lid, eerste volzin, onderdeel b, als tweede vermelde bedrag en het in artikel 8.11, tweede lid, eerste volzin, onderdeel c, als tweede vermelde bedrag bij ministeriële regeling vervangen door andere. Deze bedragen worden berekend door de te vervangen bedragen te vermenigvuldigen met de tabelcorrectiefactor en vervolgens de nodig geachte afronding aan te brengen. Indien in het voorafgaande jaar een dergelijke afronding is toegepast, kan bij vervanging worden uitgegaan van het niet-afgeronde bedrag.
+  2 In afwijking in zoverre van het eerste lid, tweede volzin, wordt het bedrag dat is vermeld in de eerste regel van de tweede kolom en in de tweede regel van de eerste kolom van de tabel in artikel 2.10, eerste lid, berekend door het te vervangen bedrag te vermenigvuldigen met de uitkomst van de formule: 1 + (75% x (tabelcorrectiefactor – 1)).
+
+== BWBR0011353 version 2024-01-01_0: art. 10.6b before Stb. 2024, 434 ==
+artikel 10.6b
+  Artikel 10.6b Indexering percentage algemene heffingskorting Bij het begin van het kalenderjaar wordt het in artikel 8.10, tweede lid, vermelde percentage bij ministeriële regeling vervangen door een ander percentage. Dit percentage wordt berekend door het in artikel 8.10, tweede lid, eerstvermelde bedrag te delen door het verschil tussen het in de tabel van artikel 2.10, eerste lid, in de tweede kolom als laatste vermelde bedrag en het in artikel 8.10, tweede lid, laatstvermelde bedrag. Dit berekende percentage wordt rekenkundig afgerond op drie decimalen. 2018 504 28-12-2018 19-12-2018 35026 2019 510 27-12-2019 18-12-2019 35302 2019 510 27-12-2019 18-12-2019 35302 01-01-2020
+artikel 10.1 lid 1, opening of the list (the list then included "8.10", so both amounts of art. 8.10 were indexed by the tabelcorrectiefactor):
+  1 Bij het begin van het kalenderjaar worden de in de artikelen 2.10, 2.10a, 2.12, 3.15, eerste lid, 3.41, 3.42, 3.47, 3.77, 3.87, 3.125, 3.126a, 3.127, tweede lid, 3.129, 3.133, 5.3, 5.5, 5.10,5.13, 6.17, derde lid, 6.20, 8.10, 8.11, tweede lid, eerste volzin, onderdeel a, 8.14a, 8.16a, 8.17, 8.18, 9.4, 9.4a en 10.7 vermelde bedragen, het in artikel 8.11, tweede lid, eerste volzin, onderdeel b, als tweede vermelde bedrag en het in artikel 8.11, tweede lid, eerste volzin, onderdeel c, als tweede 
+
+== BWBR0011353 version 2025-01-01_0: first consolidation with the comma ==
+The text of art. 10.6b is the same as 2026-01-01_1 above, including lid 3 "artikel 8,10, tweede lid".
+
+== Stb. 2024, 434, Wet van 18 december 2024 (Belastingplan 2025), published 23 December 2024, in werking 1 January 2025 ==
+Art. I onderdeel S:
+  In artikel 10.1, eerste lid, wordt «6.17, derde lid» vervangen door «6.17, vierde lid» en vervalt «8.10,». Voorts wordt na «vermelde bedragen,» ingevoegd «het in artikel 8.10, tweede lid, eerstvermelde bedrag,».
+Art. I onderdeel U:
+  Artikel 10.6b komt te luiden:
+  Artikel 10.6b. Indexering inkomensgrens en percentage algemene heffingskorting
+  1. Bij het begin van het kalenderjaar worden het in artikel 8.10, tweede lid, vermelde percentage en het in artikel 8.10, tweede lid, laatstvermelde bedrag bij ministeriële regeling vervangen door een ander percentage en een ander bedrag.
+  2. Het percentage in artikel 8.10, tweede lid, wordt berekend door na toepassing van het derde lid het in artikel 8.10, tweede lid, eerstvermelde bedrag te delen door het verschil tussen het in de tabel van artikel 2.10, eerste lid, in de tweede kolom als laatste vermelde bedrag en het in artikel 8.10, tweede lid, laatstvermelde bedrag. Dit berekende percentage wordt rekenkundig afgerond op drie decimalen.
+  3. Het in artikel 8,10, tweede lid, laatstvermelde bedrag wordt gesteld op 108% van het twaalfvoud van het in artikel 8, eerste lid, onderdeel b, van de Wet minimumloon en minimumvakantiebijslag bedoelde bedrag.
+Lid 1 and lid 2 of the inserted text cite "artikel 8.10" with a point. Lid 3 cites "artikel 8,10" with a comma. The comma is in the Staatsblad, not only in the BWB consolidation. The BWB intref of lid 3 still points at artikel 8.10; the visible words are "artikel 8,10".
+
+== BWBR0002638 version 2026-01-01_0, art. 8 lid 1 ==
+  1 Het minimumloon bedraagt: a. voor de toepassing van deze wet: per uur € 10,60per 1 januari 2026: € 14,71; b. voor de toepassing van wetten die ten aanzien van de berekening van uitkeringen of tegemoetkomingen naar deze wet verwijzen: over elke uitbetalingstermijn van een maand € 1.653,60per 1 januari 2026: € 2.294,40; c. voor de toepassing van de artikelen 7, 7a, 11, 13, 13a, 15 en 16 wordt naar evenredigheid met een werkweek van 36 uren gerekend met inachtneming van een uitbetalingstermijn van een dag, een week of een maand.
+  2 Waar in deze wet wordt verwezen naar de in het vorige lid genoemde bedragen, worden als zodanig, indien toepassing is gegeven aan artikel 14, de daarbij laatstelijk in hun plaats gestelde bedragen aangemerkt.
+  3 In afwijking van het eerste lid bedraagt het minimumloon voor werknemers aan wie het in artikel 7, eerste lid, bedoelde recht is toegekend bij een algemene maatregel van bestuur als bedoeld in het derde lid van dat artikel, een bij die maatregel vast te stellen percentage van de in het eerste lid van het onderhavige artikel genoemde bedragen. Dit percentage kan voor naar leeftijd en tak van bedrijf of beroep te onderscheiden categorieën van deze werknemers verschillend zijn.
+  4 Bij algemene maatregel van bestuur kan ten aanzien van de werknemer die werkzaam is op basis van een arbeidsovereenkomst die is aangegaan in verband met een beroepsbegeleidende leerweg als bedoeld in artikel 7.2.2 van de Wet educatie en beroepsonderwijs een percentage van de in het eerste lid genoemde bedragen worden vastgesteld. Dit percentage kan voor naar leeftijd te onderscheiden categorieën van deze werknemers verschillend zijn.
+The amount used for the 2026 replacement at the start of the calendar year is the amount printed for 1 January 2026: € 2.294,40 per month (onderdeel b). Art. 8 lid 2: where the Act refers to the amounts of lid 1, the amounts last put in their place under art. 14 count. The July 2026 revision is after the start of the calendar year.
+
+== Formula, exact, no rounding stated in art. 10.6b lid 3 ==
+12 x € 2.294,40 = € 27.532,80
+108% x € 27.532,80 = € 29.735,424
+Printed laatstvermelde bedrag of art. 8.10 lid 2 in 2026: € 29.736
+Difference: € 0,576. Art. 10.6b lid 3 states no rounding. The rounding sentence of art. 10.1 lid 1 applies to the amounts art. 10.1 replaces; after onderdeel S that list no longer includes the laatstvermelde bedrag of art. 8.10.
+
+== Article numbers, BWBR0011353 2026-02-21_0 ==
+1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.6a, 1.7, 1.7a, 1.7b, 1.8, 1.9, 1.10, 1.11, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.10a, 2.11, 2.11a, 2.12, 2.13, 2.14, 2.14bis, 2.14a, 2.15, 2.16, 2.17, 2.18, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.12a, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18, 3.19, 3.20, 3.20a, 3.21, 3.22, 3.23, 3.24, 3.25, 3.26, 3.27, 3.28, 3.29, 3.29a, 3.29b, 3.29c, 3.29d, 3.30, 3.30a, 3.31, 3.32, 3.33, 3.34, 3.34a, 3.35, 3.36, 3.37, 3.38, 3.39, 3.40, 3.41, 3.42, 3.42a, 3.42b, 3.43, 3.44, 3.45, 3.46, 3.47, 3.47a, 3.48, 3.49, 3.50, 3.51, 3.52, 3.52a, 3.53, 3.54, 3.54aa, 3.54a, 3.55, 3.56, 3.57, 3.58, 3.59, 3.60, 3.61, 3.62, 3.63, 3.64, 3.65, 3.66, 3.67, 3.68, 3.69, 3.70, 3.71, 3.72, 3.73, 3.74, 3.75, 3.76, 3.77, 3.78, 3.78a, 3.79, 3.79a, 3.80, 3.81, 3.82, 3.83, 3.84, 3.85, 3.86, 3.87, 3.88, 3.89, 3.90, 3.91, 3.92, 3.92a, 3.92b, 3.93, 3.94, 3.95, 3.95a, 3.95b, 3.96, 3.97, 3.98, 3.98a, 3.98b, 3.98c, 3.98d, 3.99, 3.99a, 3.99b, 3.100, 3.101, 3.102, 3.103, 3.104, 3.105, 3.106, 3.107, 3.107a, 3.108, 3.109, 3.109a, 3.110, 3.111, 3.112, 3.113, 3.114, 3.115, 3.116, 3.116a, 3.117, 3.118, 3.118a, 3.119, 3.119a, 3.119aa, 3.119b, 3.119c, 3.119d, 3.119e, 3.119f, 3.119g, 3.120, 3.120a, 3.121, 3.122, 3.123, 3.123a, 3.124, 3.125, 3.126, 3.126a, 3.127, 3.128, 3.129, 3.130, 3.131, 3.131a, 3.131b, 3.132, 3.133, 3.134, 3.135, 3.136, 3.137, 3.138, 3.139, 3.140, 3.141, 3.142, 3.143, 3.144, 3.145, 3.146, 3.147, 3.148, 3.149, 3.150, 3.151, 3.152, 3.153, 3.154, 3.155, 3.156, 3.157, 4.1, 4.2, 4.3, 4.4, 4.5, 4.5a, 4.5b, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.12a, 4.13, 4.14, 4.14a, 4.14b, 4.14c, 4.14d, 4.15, 4.16, 4.17, 4.17a, 4.17b, 4.17c, 4.18, 4.19, 4.20, 4.21, 4.22, 4.23, 4.24, 4.24bis, 4.24a, 4.25, 4.26, 4.27, 4.28, 4.29, 4.30, 4.31, 4.32, 4.33, 4.33a, 4.34, 4.35, 4.36, 4.37, 4.38, 4.39, 4.39a, 4.39b, 4.39c, 4.40, 4.41, 4.42, 4.42a, 4.43, 4.44, 4.45, 4.46, 4.47, 4.48, 4.49, 4.50, 4.51, 4.52, 4.53, 5.1, 5.2, 5.3, 5.4, 5.4a, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12, 5.13, 5.14, 5.15, 5.16, 5.16a, 5.16b, 5.16c, 5.17, 5.17a, 5.17b, 5.17c, 5.17d, 5.17e, 5.17f, 5.18, 5.19, 5.20, 5.21, 5.22, 5.23, 5.24, 5.25, 5.26, 5.27, 5.27a, 5.28, 5.29, 5.30, 5.31, 5.31a, 5.31b, 5.32, 5.32a, 5.33, 5.34, 5.35, 5.36, 6.1, 6.2, 6.2a, 6.2b, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.16, 6.17, 6.18, 6.19, 6.20, 6.21, 6.22, 6.23, 6.24, 6.25, 6.26, 6.27, 6.28, 6.29, 6.30, 6.31, 6.32, 6.33, 6.34, 6.35, 6.36, 6.37, 6.38, 6.39, 6.39a, 6.40, 7.1, 7.2, 7.3, 7.4, 7.5, 7.5a, 7.6, 7.7, 7.8, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.9a, 8.10, 8.11, 8.12, 8.13, 8.14, 8.14a, 8.14b, 8.15, 8.16, 8.16a, 8.17, 8.18, 8.18a, 8.19, 8.20, 8.21, 8.22, 9.1, 9.2, 9.3, 9.4, 9.4a, 9.5, 9.5a, 9.6, 9.7, 10.1, 10.2, 10.2a, 10.2b, 10.3, 10.3a, 10.4, 10.5, 10.6, 10.6bis, 10.6ter, 10.6a, 10.6b, 10.7, 10.7a, 10.8, 10.9, 10.10, 10.11, 10bis.1, 10bis.2, 10bis.2a, 10bis.2b, 10bis.3, 10bis.4, 10bis.5, 10bis.6, 10bis.7, 10bis.8, 10bis.9, 10bis.10, 10bis.11, 10bis.11a, 10bis.12, 10a.1, 10a.2, 10a.3, 10a.4, 10a.5, 10a.6, 10a.7, 10a.8, 10a.9, 10a.9a, 10a.10, 10a.11, 10a.12, 10a.13, 10a.14, 10a.15, 10a.16, 10a.17, 10a.18, 10a.19, 10a.20, 10a.21, 10a.22, 10a.23, 10a.24, 10a.25, 10a.26, 10a.27, 10a.28, 10a.29, 10a.30, 10b.1, 11.1, 11.2, 11.3, 11.4

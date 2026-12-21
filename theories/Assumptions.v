@@ -15,6 +15,7 @@ From NLLaw Require Import DesinvesteringBosbedrijf DesinvesteringBosbedrijfWijzi
 From NLLaw Require Import StartersaftrekArbeidsongeschiktheid StartersaftrekArbeidsongeschiktheidWijziging.
 From NLLaw Require Import InflatiecorrectieGezinshulp InflatiecorrectieGezinshulpWijziging.
 From NLLaw Require Import Zorgkostendrempel ZorgkostendrempelWijziging.
+From NLLaw Require Import AhkDrempelVerwijzing AhkDrempelVerwijzingWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -567,3 +568,29 @@ Print Assumptions zk_drempel_met_schema.
 Print Assumptions zk_schema_gelijk_boven_g1.
 Print Assumptions zk_daling_iff.
 Print Assumptions zk_drempel_nieuw_met_schema.
+
+(** Cycle 16 Red: art. 10.6b lid 3 IB 2001 cites "artikel 8,10" for the income threshold of the algemene heffingskorting; "8,10" is not an article number, so the 108% rule does not set the € 29.736 of art. 8.10 lid 2. *)
+Print Assumptions ad_810_in.
+Print Assumptions ad_komma_niet_in.
+Print Assumptions ad_artikelen_zonder_komma.
+Print Assumptions ad_qex_lid3_duidt_niet.
+Print Assumptions ad_qex_drempel_gedrukt.
+Print Assumptions ad_qex_kloof.
+Print Assumptions ad_qex_formule_niet_drempel.
+Print Assumptions ad_qex_ahk_vol.
+
+(** Cycle 16 Green: lid 3 cites "artikel 8.10, tweede lid", so the 108% rule sets that threshold. *)
+Print Assumptions ad_nieuw_lid3_duidt.
+Print Assumptions ad_nieuw_drempel_is_formule.
+Print Assumptions ad_nieuw_niet_gedrukt.
+Print Assumptions ad_nieuw_zelfde_als_lid1.
+Print Assumptions ad_nieuw_ahk_vol.
+Print Assumptions ad_nieuw_altijd_formule.
+
+(** Cycle 16 Refactor: a citation denotes a token and a lid; the threshold is a schema of that token; a comma keeps a token out of the article-number list. *)
+Print Assumptions ad_duidt_810_is.
+Print Assumptions ad_drempel_van_schema.
+Print Assumptions ad_schema_stelt.
+Print Assumptions ad_schema_laat.
+Print Assumptions ad_in_zonder_komma.
+Print Assumptions ad_drempel_nieuw_schema.
