@@ -53,4 +53,5 @@ theories/ZorgkostendrempelWijziging.v
 theories/AhkDrempelVerwijzing.v
 theories/AhkDrempelVerwijzingWijziging.v
 theories/Meewerkaftrek.v
+theories/MeewerkaftrekWijziging.v
 theories/Assumptions.v
