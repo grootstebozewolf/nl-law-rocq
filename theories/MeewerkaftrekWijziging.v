@@ -27,14 +27,51 @@ Definition mw_drempel_525 (u : Z) : bool := Z.leb 525 u.
 Lemma mw_drempel_525_le : forall u, mw_drempel_525 u = true <-> 525 <= u.
 Proof. intros u. unfold mw_drempel_525. apply Z.leb_le. Qed.
 
-(** Lid 1, amended: the current conditions, and at least 525 hours. *)
+(** Lid 1, amended: the current conditions, and at least 525 hours.
+    An instance of [mw_lid1_met]. *)
 Definition mw_lid1_nieuw (m : Meewerk) : bool :=
-  mw_lid1 m && mw_drempel_525 (mw_partner_uren m).
+  mw_lid1_met mw_drempel_525 m.
+
+Lemma mw_lid1_nieuw_met : forall m, mw_lid1_nieuw m = mw_lid1_met mw_drempel_525 m.
+Proof. intros m. reflexivity. Qed.
 
 (** The deduction under the amended lid 1.  Lid 2 is unchanged.  Where the
-    amended lid 1 does not hold, the deduction is zero, a definite amount. *)
+    amended lid 1 does not hold, the deduction is zero, a definite amount.
+    An instance of [mw_aftrek_met]. *)
 Definition mw_aftrek_nieuw (m : Meewerk) : option Z :=
-  if mw_lid1_nieuw m then mw_bedrag (mw_partner_uren m) (mw_winst m) else Some 0.
+  mw_aftrek_met mw_drempel_525 m.
+
+Lemma mw_aftrek_nieuw_met : forall m, mw_aftrek_nieuw m = mw_aftrek_met mw_drempel_525 m.
+Proof. intros m. reflexivity. Qed.
+
+(** Any hours test that fires only from 525 hours makes the deduction
+    total: lid 2 then has an amount whenever the capped lid 1 holds. *)
+Lemma mw_aftrek_met_totaal : forall drempel m,
+  (forall u, drempel u = true -> 525 <= u) ->
+  exists n, mw_aftrek_met drempel m = Some n.
+Proof.
+  intros drempel m Hdrempel. unfold mw_aftrek_met, mw_lid1_met.
+  destruct (mw_lid1 m); simpl.
+  - destruct (drempel (mw_partner_uren m)) eqn:Hd.
+    + simpl. apply mw_lid2_bepaald_vanaf_525. apply Hdrempel. exact Hd.
+    + exists 0. reflexivity.
+  - exists 0. reflexivity.
+Qed.
+
+(** Where the hours are already a row lid 2 prices, or lid 1 already fails,
+    a test that accepts every such number of hours agrees with the current
+    deduction. *)
+Lemma mw_aftrek_met_gelijk : forall drempel m,
+  (forall u, 525 <= u -> drempel u = true) ->
+  (525 <= mw_partner_uren m \/ mw_lid1 m = false) ->
+  mw_aftrek_met drempel m = mw_aftrek m.
+Proof.
+  intros drempel m Hdrempel [Hle | H1].
+  - unfold mw_aftrek_met, mw_aftrek, mw_lid1_met.
+    rewrite (Hdrempel _ Hle). rewrite andb_true_r. reflexivity.
+  - unfold mw_aftrek_met, mw_aftrek, mw_lid1_met.
+    rewrite H1. rewrite andb_false_l. reflexivity.
+Qed.
 
 (** ** The QEX is resolved: lid 1 no longer holds, the deduction is € 0,
     and the ondernemersaftrek and the MKB-winstvrijstelling are defined.
@@ -62,18 +99,16 @@ Theorem mw_nieuw_lid2_bepaald : forall m,
   mw_lid1_nieuw m = true ->
   exists n, mw_bedrag (mw_partner_uren m) (mw_winst m) = Some n.
 Proof.
-  intros m H. unfold mw_lid1_nieuw in H.
-  apply andb_true_iff in H. destruct H as [_ Hd].
-  apply mw_lid2_bepaald_vanaf_525.
-  apply (proj1 (mw_drempel_525_le _)). exact Hd.
+  intros m H. unfold mw_lid1_nieuw, mw_lid1_met in H.
+  destruct (mw_lid1 m); simpl in H; try discriminate.
+  apply (proj2 (mw_bedrag_some_iff _ _)).
+  apply (proj1 (mw_drempel_525_le _)). exact H.
 Qed.
 
 Theorem mw_nieuw_totaal : forall m, exists n, mw_aftrek_nieuw m = Some n.
 Proof.
-  intros m. unfold mw_aftrek_nieuw.
-  destruct (mw_lid1_nieuw m) eqn:H.
-  - apply mw_nieuw_lid2_bepaald. exact H.
-  - exists 0. reflexivity.
+  intros m. rewrite mw_aftrek_nieuw_met. apply mw_aftrek_met_totaal.
+  intros u Hu. apply (proj1 (mw_drempel_525_le u)). exact Hu.
 Qed.
 
 Theorem mw_nieuw_oa_totaal : forall m overig,
@@ -96,15 +131,17 @@ Qed.
 Theorem mw_nieuw_gelijk_vanaf_525 : forall m,
   525 <= mw_partner_uren m -> mw_aftrek_nieuw m = mw_aftrek m.
 Proof.
-  intros m H. unfold mw_aftrek_nieuw, mw_aftrek, mw_lid1_nieuw.
-  rewrite (proj2 (mw_drempel_525_le _) H). rewrite andb_true_r. reflexivity.
+  intros m H. rewrite mw_aftrek_nieuw_met. apply mw_aftrek_met_gelijk.
+  - intros u Hu. apply (proj2 (mw_drempel_525_le u)). exact Hu.
+  - left. exact H.
 Qed.
 
 Theorem mw_nieuw_gelijk_zonder_lid1 : forall m,
   mw_lid1 m = false -> mw_aftrek_nieuw m = mw_aftrek m.
 Proof.
-  intros m H. unfold mw_aftrek_nieuw, mw_aftrek, mw_lid1_nieuw.
-  rewrite H. rewrite andb_false_l. reflexivity.
+  intros m H. rewrite mw_aftrek_nieuw_met. apply mw_aftrek_met_gelijk.
+  - intros u Hu. apply (proj2 (mw_drempel_525_le u)). exact Hu.
+  - right. exact H.
 Qed.
 
 Theorem mw_nieuw_verschil_alleen_gat : forall m,

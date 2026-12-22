@@ -215,8 +215,23 @@ verbatim.
 
 ## Refactor
 
-The refactor commit follows. It keeps every statement of this Green
-commit (`make statements-diff`).
+What changed, without changing any statement (`make statements-diff
+BASE=1485fe6`: every statement unchanged, 861 statements of that commit,
+868 now):
+
+* **The 525-hour test as a parameter of lid 1.** `mw_lid1_met` takes the
+  hours test. The current `mw_lid1` is the instance that accepts every
+  number of hours (`mw_drempel_geen`; `mw_lid1_met_geen`). The amended
+  `mw_lid1_nieuw` is the instance `mw_drempel_525` (`mw_lid1_nieuw_met`).
+  `mw_aftrek` and `mw_aftrek_nieuw` are the matching instances of
+  `mw_aftrek_met` (`mw_aftrek_is_met`, `mw_aftrek_nieuw_met`).
+* **Lid 2 has an amount exactly from 525 hours.** `mw_bedrag_some_iff`.
+  The Green totality and agreement proofs go through `mw_aftrek_met_totaal`
+  and `mw_aftrek_met_gelijk`.
+
+* **Checks.** Build, `make check-admits`, `make audit` (527 headline, 868
+  overall, all closed; unique names pass), `make lint` and `make quotes`
+  on this write-up (6 of 6) pass.
 
 ## Second reading
 

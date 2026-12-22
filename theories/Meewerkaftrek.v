@@ -180,3 +180,36 @@ Proof.
   rewrite (mw_lid2_geen_onder_525 (mw_partner_uren m) (mw_winst m) Hlt).
   unfold mw_oa, mw_mkb. repeat split; reflexivity.
 Qed.
+
+(** ** The 525-hour test as a parameter of lid 1.  [mw_drempel_geen] is
+    lid 1 as printed (no hours test).  The amended rule of
+    [MeewerkaftrekWijziging] is the instance that requires 525 hours.
+    [mw_aftrek] is that instance. *)
+
+Definition mw_drempel_geen (_ : Z) : bool := true.
+
+Definition mw_lid1_met (drempel : Z -> bool) (m : Meewerk) : bool :=
+  mw_lid1 m && drempel (mw_partner_uren m).
+
+Definition mw_aftrek_met (drempel : Z -> bool) (m : Meewerk) : option Z :=
+  if mw_lid1_met drempel m then mw_bedrag (mw_partner_uren m) (mw_winst m)
+  else Some 0.
+
+Lemma mw_lid1_met_geen : forall m, mw_lid1_met mw_drempel_geen m = mw_lid1 m.
+Proof. intros m. unfold mw_lid1_met, mw_drempel_geen. apply andb_true_r. Qed.
+
+Lemma mw_aftrek_is_met : forall m, mw_aftrek m = mw_aftrek_met mw_drempel_geen m.
+Proof.
+  intros m. unfold mw_aftrek, mw_aftrek_met. rewrite mw_lid1_met_geen. reflexivity.
+Qed.
+
+(** Lid 2 returns an amount exactly from 525 hours. *)
+Lemma mw_bedrag_some_iff : forall uren winst,
+  (exists n, mw_bedrag uren winst = Some n) <-> 525 <= uren.
+Proof.
+  intros uren winst. split.
+  - intros [n H]. destruct (Z_lt_le_dec uren 525) as [Hlt | Hle].
+    + rewrite (mw_lid2_geen_onder_525 uren winst Hlt) in H. discriminate H.
+    + exact Hle.
+  - intros H. apply mw_lid2_bepaald_vanaf_525. exact H.
+Qed.

@@ -621,3 +621,13 @@ Print Assumptions mw_nieuw_gelijk_vanaf_525.
 Print Assumptions mw_nieuw_gelijk_zonder_lid1.
 Print Assumptions mw_nieuw_verschil_alleen_gat.
 Print Assumptions mw_nieuw_grens_525.
+
+(** Cycle 17 Refactor: the 525-hour test is a parameter of lid 1 (no test, or at least 525 hours); lid 2 has an amount exactly then. *)
+Print Assumptions mw_lid1_met_geen.
+Print Assumptions mw_aftrek_is_met.
+Print Assumptions mw_bedrag_some_iff.
+Print Assumptions mw_drempel_525_le.
+Print Assumptions mw_lid1_nieuw_met.
+Print Assumptions mw_aftrek_nieuw_met.
+Print Assumptions mw_aftrek_met_totaal.
+Print Assumptions mw_aftrek_met_gelijk.
