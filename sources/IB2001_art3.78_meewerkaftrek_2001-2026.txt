@@ -1,0 +1,51 @@
+Extracts for cycle 2026-12-22 (art. 3.78 Wet IB 2001: meewerkaftrek,
+lid 1 "geldt" whenever the partner performs unpaid labour, lid 2 a table
+that starts at 525 hours and states no amount below that).
+Retrieved 2026-12-22. Plain text from the official BWB XML
+(repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml),
+lid by lid, whitespace-normalised, tags and bron data removed. Statute texts are not subject to copyright (art. 11 Auteurswet).
+Versions examined: 2002-04-01_0 (first consolidation on the BWB manifest), 2010-01-01_0, 2020-01-01_0,
+2026-01-01_1 (in sources/) and 2026-02-21_0 (latest consolidation per the BWB manifest of 2026-12-22; same text as
+2026-01-01_1 for arts. 3.6, 3.74, 3.76, 3.78 and 3.79a). Not every consolidation between those dates was downloaded.
+In each version that was opened, the bron of art. 3.78 is Stb. 2000, 215, inwerking 2001-01-01, and the three leden
+are byte-for-byte the same text.
+Amending act: Stb. 2000, 215 (Wet inkomstenbelasting 2001), XML from
+repository.officiele-overheidspublicaties.nl/stb/2000/215/1/xml/stb-2000-215.xml.
+The WTI of BWBR0011353 records one version of art. 3.78: nieuwe-regeling, 2001-01-01, versie-id 4358842.
+Stb. 2000, 216 is the Invoeringswet; the XML of art. 3.78 names it as the inwerkingtreding publication.
+
+== BWBR0011353 version 2026-01-01_1 (same text 2026-02-21_0): text in force ==
+artikel 3.6
+  1 In deze afdeling en de daarop berustende bepalingen wordt verstaan onder urencriterium: het gedurende het kalenderjaar besteden van ten minste 1225 uren aan werkzaamheden voor een of meer ondernemingen waaruit de belastingplichtige als ondernemer winst geniet, indien: a. de tijd die in totaal wordt besteed aan die ondernemingen en het verrichten van werkzaamheden in de zin van de afdelingen 3.3 en 3.4, grotendeels wordt besteed aan die ondernemingen of b. de ondernemer in een of meer van de vijf voorafgaande kalenderjaren geen ondernemer was.
+artikel 3.74
+  De ondernemersaftrek is het gezamenlijke bedrag van: a. de zelfstandigenaftrek; b. de aftrek voor speur- en ontwikkelingswerk; c. de meewerkaftrek; d. de startersaftrek bij arbeidsongeschiktheid, en e. de stakingsaftrek.
+artikel 3.76
+  1 De zelfstandigenaftrek geldt voor de ondernemer die aan het urencriterium voldoet.
+artikel 3.78
+  1 De meewerkaftrek geldt voor de ondernemer die aan het urencriterium voldoet en van wie de partner zonder enige vergoeding arbeid verricht in een onderneming waaruit de belastingplichtige als ondernemer winst geniet.
+  2 Bij arbeid van de partner die gedurende het kalenderjaar een aantal uren in beslag neemt gelijk aan of meer dan maar minder dan bedraagt de meewerkaftrek 525 875 1,25% van de winst 875 1 225 2% van de winst 1225 1 750 3% van de winst 1 750 – 4% van de winst
+  3 Voor de toepassing van dit artikel wordt onder winst verstaan het gezamenlijke bedrag van de winst die de belastingplichtige als ondernemer geniet uit ondernemingen waarin de partner zonder enige vergoeding arbeid verricht, verminderd met: a. winst genoten ter vervanging van door een onteigening gederfde of te derven voordelen uit onderneming; b. winst behaald met of bij het staken van een onderneming of een gedeelte van een onderneming, daaronder mede verstaan staking door overlijden als bedoeld in artikel 3.58 en c. winst als gevolg van de overbrenging van vermogensbestanddelen naar het buitenland of als gevolg van eindafrekening bedoeld in artikel 3.60 respectievelijk 3.61.
+artikel 3.79a
+  De MKB-winstvrijstelling bedraagt 12,7% van het gezamenlijke bedrag van de winst die de belastingplichtige als ondernemer geniet uit een of meer ondernemingen (paragraaf 3.2.2) nadat dit bedrag is verminderd met de ondernemersaftrek (paragraaf 3.2.4).
+
+Table of lid 2, as printed in the XML of 2026-02-21_0 (column headers: gelijk aan of meer dan / maar minder dan / bedraagt de meewerkaftrek):
+  525    875     1,25% van de winst
+  875    1 225   2% van de winst
+  1225   1 750   3% van de winst
+  1 750  –       4% van de winst
+There is no row for a number of hours below 525. The XML writes "1 225" and "1 750" with a space in the second column of rows 2 and 3, and "1225" without a space in the first column of row 3; "1 750" with a space in the first column of row 4. Stb. 2000, 215 writes "1750" without a space in that last cell; the consolidations opened write "1 750". The bands themselves are the same.
+
+Contrast, same paragraph: art. 3.41 lid 2 (KIA) opens its table with an explicit row for the amounts below the first positive band ("– € 2.900 € 0"). Art. 3.78 lid 2 has no such row.
+
+== BWBR0011353 version 2002-04-01_0: first consolidation on the manifest ==
+artikel 3.78
+  1 De meewerkaftrek geldt voor de ondernemer die aan het urencriterium voldoet en van wie de partner zonder enige vergoeding arbeid verricht in een onderneming waaruit de belastingplichtige als ondernemer winst geniet.
+  2 Bij arbeid van de partner die gedurende het kalenderjaar een aantal uren in beslag neemt gelijk aan of meer dan maar minder dan bedraagt de meewerkaftrek 525 875 1,25% van de winst 875 1 225 2% van de winst 1225 1 750 3% van de winst 1 750 – 4% van de winst
+  3 (same lid 3 as 2026-01-01_1)
+
+== BWBR0011353 versions 2010-01-01_0 and 2020-01-01_0 ==
+The three leden of art. 3.78 are the same text as 2026-01-01_1.
+
+== Stb. 2000, 215, Wet inkomstenbelasting 2001, original art. 3.78 ==
+Artikel 3.78 Meewerkaftrek 1. De meewerkaftrek geldt voor de ondernemer die aan het urencriterium voldoet en van wie de partner zonder enige vergoeding arbeid verricht in een onderneming waaruit de belastingplichtige als ondernemer winst geniet. 2. Bij arbeid van de partner die gedurende het kalenderjaar een aantal uren in beslag neemt gelijk aan of meer dan maar minder dan bedraagt de meewerkaftrek 525 875 1,25% van de winst 875 1 225 2% van de winst 1225 1 750 3% van de winst 1750 – 4% van de winst 3. Voor de toepassing van dit artikel wordt onder winst verstaan het gezamenlijke bedrag van de winst die de belastingplichtige als ondernemer geniet uit ondernemingen waarin de partner zonder enige vergoeding arbeid verricht, verminderd met: [...]
+Lid 1 has no 525-hour test. Lid 2's table starts at 525. No later act amends art. 3.78.
