@@ -16,6 +16,7 @@ From NLLaw Require Import StartersaftrekArbeidsongeschiktheid StartersaftrekArbe
 From NLLaw Require Import InflatiecorrectieGezinshulp InflatiecorrectieGezinshulpWijziging.
 From NLLaw Require Import Zorgkostendrempel ZorgkostendrempelWijziging.
 From NLLaw Require Import AhkDrempelVerwijzing AhkDrempelVerwijzingWijziging.
+From NLLaw Require Import Meewerkaftrek MeewerkaftrekWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -594,3 +595,39 @@ Print Assumptions ad_schema_stelt.
 Print Assumptions ad_schema_laat.
 Print Assumptions ad_in_zonder_komma.
 Print Assumptions ad_drempel_nieuw_schema.
+
+(** Cycle 17 Red: art. 3.78 lid 1 IB 2001 lets the meewerkaftrek gelden whenever the partner performs unpaid labour, while lid 2's table states an amount only from 525 hours. *)
+Print Assumptions mw_lid2_bepaald_vanaf_525.
+Print Assumptions mw_lid2_geen_onder_525.
+Print Assumptions mw_lid2_banden.
+Print Assumptions mw_qex_lid1.
+Print Assumptions mw_qex_lid2.
+Print Assumptions mw_qex_aftrek.
+Print Assumptions mw_qex_oa.
+Print Assumptions mw_qex_mkb.
+Print Assumptions mw_grens_525.
+Print Assumptions mw_gap.
+
+(** Cycle 17 Green: art. 3.78 lid 1, at least 525 hours, so lid 2 always has an amount where the deduction applies. *)
+Print Assumptions mw_nieuw_qex_lid1.
+Print Assumptions mw_nieuw_qex_nul.
+Print Assumptions mw_nieuw_qex_oa.
+Print Assumptions mw_nieuw_qex_mkb.
+Print Assumptions mw_nieuw_lid2_bepaald.
+Print Assumptions mw_nieuw_totaal.
+Print Assumptions mw_nieuw_oa_totaal.
+Print Assumptions mw_nieuw_mkb_totaal.
+Print Assumptions mw_nieuw_gelijk_vanaf_525.
+Print Assumptions mw_nieuw_gelijk_zonder_lid1.
+Print Assumptions mw_nieuw_verschil_alleen_gat.
+Print Assumptions mw_nieuw_grens_525.
+
+(** Cycle 17 Refactor: the 525-hour test is a parameter of lid 1 (no test, or at least 525 hours); lid 2 has an amount exactly then. *)
+Print Assumptions mw_lid1_met_geen.
+Print Assumptions mw_aftrek_is_met.
+Print Assumptions mw_bedrag_some_iff.
+Print Assumptions mw_drempel_525_le.
+Print Assumptions mw_lid1_nieuw_met.
+Print Assumptions mw_aftrek_nieuw_met.
+Print Assumptions mw_aftrek_met_totaal.
+Print Assumptions mw_aftrek_met_gelijk.
