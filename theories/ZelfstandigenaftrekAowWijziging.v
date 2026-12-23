@@ -29,27 +29,17 @@ Proof. vm_compute. split; reflexivity. Qed.
 
 (** Total: every entrepreneur gets an amount. *)
 Theorem zsa_nieuw_totaal : forall z, exists n, zsa_aftrek_nieuw z = Some n.
-Proof.
-  intros z. unfold zsa_aftrek_nieuw, zsa_aftrek_met, zsa_lid2.
-  destruct (negb (zsa_urencrit z)); [eexists; reflexivity|].
-  destruct (zsa_aow z); eexists; reflexivity.
-Qed.
+Proof. intros z. apply zsa_aftrek_met_totaal. intros _. eexists; reflexivity. Qed.
 
 (** Unchanged below the AOW age (lid 2 and lid 3 as before). *)
 Theorem zsa_nieuw_gelijk_onder_aow : forall z,
   zsa_aow z = false -> zsa_aftrek_nieuw z = zsa_aftrek z.
-Proof.
-  intros z Ha. unfold zsa_aftrek_nieuw, zsa_aftrek, zsa_aftrek_met.
-  rewrite Ha. reflexivity.
-Qed.
+Proof. intros z Ha. apply zsa_aftrek_met_onder_aow, Ha. Qed.
 
 (** Unchanged without the urencriterium (lid 1: no deduction, 0). *)
 Theorem zsa_nieuw_gelijk_zonder_urencrit : forall z,
   zsa_urencrit z = false -> zsa_aftrek_nieuw z = zsa_aftrek z.
-Proof.
-  intros z Hu. unfold zsa_aftrek_nieuw, zsa_aftrek, zsa_aftrek_met.
-  rewrite Hu. reflexivity.
-Qed.
+Proof. intros z Hu. apply zsa_aftrek_met_zonder_urencrit, Hu. Qed.
 
 (** The amended text gives, everywhere, what the wide reading of the
     current text gives: it writes that reading into the statute. *)

@@ -641,3 +641,6 @@ Print Assumptions zsa_nieuw_totaal.
 Print Assumptions zsa_nieuw_gelijk_onder_aow.
 Print Assumptions zsa_nieuw_gelijk_zonder_urencrit.
 Print Assumptions zsa_nieuw_gelijk_ruim.
+Print Assumptions zsa_aftrek_met_onder_aow.
+Print Assumptions zsa_aftrek_met_zonder_urencrit.
+Print Assumptions zsa_aftrek_met_totaal.

@@ -92,6 +92,27 @@ Definition zsa_volgens_ruim (z : Zelfst) : option Z :=
 
 Definition zsa_aftrek_ruim (z : Zelfst) : option Z := zsa_aftrek_met zsa_volgens_ruim z.
 
+(** ** Reading-independent facts about [zsa_aftrek_met].  Lid 4's reading
+    [v] matters only at AOW age with the urencriterium. *)
+Lemma zsa_aftrek_met_onder_aow : forall v w z,
+  zsa_aow z = false -> zsa_aftrek_met v z = zsa_aftrek_met w z.
+Proof. intros v w z Ha. unfold zsa_aftrek_met. rewrite Ha. reflexivity. Qed.
+
+Lemma zsa_aftrek_met_zonder_urencrit : forall v w z,
+  zsa_urencrit z = false -> zsa_aftrek_met v z = zsa_aftrek_met w z.
+Proof. intros v w z Hu. unfold zsa_aftrek_met. rewrite Hu. reflexivity. Qed.
+
+Lemma zsa_aftrek_met_totaal : forall v z,
+  (zsa_aow z = true -> exists b, v z = Some b) ->
+  exists n, zsa_aftrek_met v z = Some n.
+Proof.
+  intros v z Hv. unfold zsa_aftrek_met, zsa_lid2.
+  destruct (negb (zsa_urencrit z)); [eexists; reflexivity|].
+  destruct (zsa_aow z).
+  - destruct (Hv eq_refl) as [b Hb]. rewrite Hb. eexists; reflexivity.
+  - eexists; reflexivity.
+Qed.
+
 (** ** Lid 2 and lid 4 have disjoint conditions. *)
 Theorem zsa_lid2_geen_bij_aow : forall z, zsa_aow z = true -> zsa_lid2 z = None.
 Proof. intros z H. unfold zsa_lid2. rewrite H. reflexivity. Qed.
@@ -136,7 +157,4 @@ Qed.
 (** Below the AOW age the two readings agree. *)
 Theorem zsa_lezingen_eens_onder_aow : forall z,
   zsa_aow z = false -> zsa_aftrek z = zsa_aftrek_ruim z.
-Proof.
-  intros z Ha. unfold zsa_aftrek, zsa_aftrek_ruim, zsa_aftrek_met.
-  rewrite Ha. reflexivity.
-Qed.
+Proof. intros z Ha. apply zsa_aftrek_met_onder_aow, Ha. Qed.

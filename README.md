@@ -594,15 +594,15 @@ false changes). Then it checks two lists and fails on any
 `Axioms:` output or if the number of `Closed under the global context` lines
 differs from the number of `Print Assumptions` lines (no fixed threshold):
 
-1. the headline list `theories/Assumptions.v` (527 theorems, 22 of them from
+1. the headline list `theories/Assumptions.v` (539 theorems, 22 of them from
    cycle 3, 28 from cycle 4, 22 from cycle 6, 18 from cycle 7, 18 from cycle 8,
    18 from cycle 9, 21 from cycle 10, 23 from cycle 11, 28 from cycle 12,
    30 from cycle 13, 28 from cycle 14, 21 from cycle 15, 20 from cycle 16,
-   30 from cycle 17);
+   30 from cycle 17, 12 from cycle 18);
 2. every `Theorem`, `Lemma` and `Example` in the project, collected
-   automatically (currently 868; the
+   automatically (currently 885; the
    possession slice has 164 of them, the ownership slice 116, cycles 1 and 2
-   18 each, cycle 3 36 including `Tarief.v`, cycle 4 28, cycle 6 22, cycle 7 20, cycle 8 21, cycle 9 18, cycle 10 21, cycle 11 26, cycle 12 25, cycle 13 30, cycle 14 39, cycle 15 67, cycle 16 35, cycle 17 30, the `Beslis` helper 3).
+   18 each, cycle 3 36 including `Tarief.v`, cycle 4 28, cycle 6 22, cycle 7 20, cycle 8 21, cycle 9 18, cycle 10 21, cycle 11 26, cycle 12 25, cycle 13 30, cycle 14 39, cycle 15 67, cycle 16 35, cycle 17 30, cycle 18 17, the `Beslis` helper 3).
 
 A clean build takes about 25 s. CI (`.github/workflows/build.yml`) runs the
 same steps in the `rocq/rocq-prover:9.2` container.

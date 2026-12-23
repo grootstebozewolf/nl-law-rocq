@@ -86,6 +86,19 @@ lid 3 (cited "verhoging": "wordt de zelfstandigenaftrek verhoogd met € 2123") 
 lid 5's cross-reference "In afwijking in zoverre van het tweede en vierde lid" still points at the two amount rules;
 art. 3.74 onderdeel a ("de zelfstandigenaftrek") unchanged. No onderdeel inserted.
 
+## Refactor
+
+Three reading-independent lemmas on the parametrised rule in
+ZelfstandigenaftrekAow.v: zsa_aftrek_met_onder_aow (lid 4's reading is
+irrelevant below the AOW age), zsa_aftrek_met_zonder_urencrit (and without
+the urencriterium), zsa_aftrek_met_totaal (the rule is total whenever the
+reading gives lid 4 an amount). zsa_lezingen_eens_onder_aow and the Green
+proofs zsa_nieuw_totaal, zsa_nieuw_gelijk_onder_aow and
+zsa_nieuw_gelijk_zonder_urencrit now go through them instead of unfolding.
+No statement changed: make statements-diff BASE=6324a06 (Green) reports all
+882 statements unchanged (885 now); against the PR base c26085c all 868
+unchanged. Audit 885/885 and 539/539 closed; check-admits clean; lint OK.
+
 ## Provenance
 
 * proved in Rocq: the QEX in both readings, the general gap, agreement below AOW age; the fix (QEX resolved, totality, unchanged elsewhere, equal to the wide reading).
