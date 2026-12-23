@@ -63,9 +63,32 @@ never lid 4's reference. The text of Stb. 2006, 682 itself was not
 opened (the fetch of stb-2006-682.xml returned an empty body); the
 attribution is from the BWB bron metadata.
 
+## Proposed amendment (suggested wetswijziging)
+
+> Artikel 3.76, vierde lid, van de Wet inkomstenbelasting 2001 wordt als volgt gewijzigd:
+> "het bedrag van de zelfstandigenaftrek volgens het tweede en derde lid" wordt vervangen door "het in het tweede lid vermelde bedrag, vermeerderd met de verhoging, bedoeld in het derde lid".
+
+Effect (`theories/ZelfstandigenaftrekAowWijziging.v`, proved in Rocq):
+
+* `zsa_nieuw_qex`: Gerrit € 600; the AOW-age starter € 1.661,50.
+* `zsa_nieuw_totaal`: every entrepreneur gets an amount.
+* `zsa_nieuw_gelijk_onder_aow`, `zsa_nieuw_gelijk_zonder_urencrit`: unchanged below the AOW age and without the urencriterium.
+* `zsa_nieuw_gelijk_ruim`: equal everywhere to the wide reading of the current text, i.e. the amendment writes the (presumed) practice into the statute; it is not a policy change.
+* `zsa_nieuw_aow`: at AOW age exactly lid 5 applied to half of € 1.200 plus the verhoging.
+
+Alternative, not chosen: drop "nog niet heeft bereikt" from lid 2 and make
+lid 4 an "in afwijking van" rule; larger change, same result.
+
+Lint (`make lint`, `docs/cycles/lint.tsv`, against sources/BWBR0011353_2026-01-01_1.xml): **OK, 5/5**.
+art. 3.76 lid 4: replaced words "50% van het bedrag van de zelfstandigenaftrek volgens het tweede en derde lid" verbatim, once;
+lid 2 (cited "vermelde bedrag": "nog niet heeft bereikt, bedraagt de zelfstandigenaftrek € 1.200") exists, verbatim;
+lid 3 (cited "verhoging": "wordt de zelfstandigenaftrek verhoogd met € 2123") exists, verbatim;
+lid 5's cross-reference "In afwijking in zoverre van het tweede en vierde lid" still points at the two amount rules;
+art. 3.74 onderdeel a ("de zelfstandigenaftrek") unchanged. No onderdeel inserted.
+
 ## Provenance
 
-* proved in Rocq: the QEX in both readings, the general gap, agreement below AOW age.
-* second reading: statute quotes of lid 1-5 checked verbatim against the 2026-01-01_1 XML (`make quotes`); version table regenerated from the 25 consolidations.
+* proved in Rocq: the QEX in both readings, the general gap, agreement below AOW age; the fix (QEX resolved, totality, unchanged elsewhere, equal to the wide reading).
+* second reading: statute quotes of lid 1-5 checked verbatim against the 2026-01-01_1 XML (`make quotes`); version table regenerated from the 25 consolidations; amendment lint (`make lint`) OK.
 * reading: that practice (and the Belastingdienst) applies the wide reading (€ 600); the attribution to Stb. 2006, 682.
 * Not checked: parliamentary history (MvT to Stb. 2006, 682), case law, Belastingdienst practice.

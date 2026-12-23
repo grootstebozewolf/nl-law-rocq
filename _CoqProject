@@ -55,4 +55,5 @@ theories/AhkDrempelVerwijzingWijziging.v
 theories/Meewerkaftrek.v
 theories/MeewerkaftrekWijziging.v
 theories/ZelfstandigenaftrekAow.v
+theories/ZelfstandigenaftrekAowWijziging.v
 theories/Assumptions.v

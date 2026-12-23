@@ -17,7 +17,7 @@ From NLLaw Require Import InflatiecorrectieGezinshulp InflatiecorrectieGezinshul
 From NLLaw Require Import Zorgkostendrempel ZorgkostendrempelWijziging.
 From NLLaw Require Import AhkDrempelVerwijzing AhkDrempelVerwijzingWijziging.
 From NLLaw Require Import Meewerkaftrek MeewerkaftrekWijziging.
-From NLLaw Require Import ZelfstandigenaftrekAow.
+From NLLaw Require Import ZelfstandigenaftrekAow ZelfstandigenaftrekAowWijziging.
 
 Print Assumptions ib_box1_nonneg.
 Print Assumptions levy_nonneg.
@@ -636,3 +636,8 @@ Print Assumptions zsa_qex_strikt.
 Print Assumptions zsa_qex_ruim.
 Print Assumptions zsa_gap.
 Print Assumptions zsa_lezingen_eens_onder_aow.
+Print Assumptions zsa_nieuw_qex.
+Print Assumptions zsa_nieuw_totaal.
+Print Assumptions zsa_nieuw_gelijk_onder_aow.
+Print Assumptions zsa_nieuw_gelijk_zonder_urencrit.
+Print Assumptions zsa_nieuw_gelijk_ruim.
