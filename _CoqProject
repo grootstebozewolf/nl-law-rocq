@@ -58,3 +58,4 @@ theories/ZelfstandigenaftrekAow.v
 theories/ZelfstandigenaftrekAowWijziging.v
 theories/Assumptions.v
 theories/BankspaarVerrekening.v
+theories/BankspaarVerrekeningWijziging.v

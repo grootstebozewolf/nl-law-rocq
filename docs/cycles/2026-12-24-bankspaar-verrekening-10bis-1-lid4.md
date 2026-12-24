@@ -31,3 +31,71 @@ Defect class: **circular definition**.
 > **Art. 10bis.9 lid 3.** Indien na verrekening op grond van artikel 3:265d van de Wet op het financieel toezicht van een spaarrekening eigen woning met een eigenwoningschuld uiterlijk het kalenderjaar volgend op het jaar waarin de verrekening heeft plaatsgehad opnieuw een schuld is aangegaan als bedoeld in artikel 10bis.1, vierde lid, wordt in de tussenliggende periode voor de toepassing van artikel 3.119aa tot het beloop van de verrekening geacht geen sprake te zijn van een vervreemding.
 
 Version history: `sources/IB2001_art10bis.1_lid4_10bis.2_lid6_bankspaar_2013-2026.txt`.
+
+## The QEX (`theories/BankspaarVerrekening.v`)
+
+Noor: her bank fails in March 2025; under art. 3:265d Wft her spaarrekening
+eigen woning (€ 40.000) is set off against her eigenwoningschuld. In
+September 2025 she opens a replacement spaarrekening eigen woning and takes
+out a new debt of € 40.000 in connection with it, in time and in samenhang.
+
+* `qex_10bis_twee_uitkomsten`: both (lid 4 applies, lid 6 applies) and (neither applies) satisfy the current text for Noor.
+* `qex_10bis_precies_twee`: no other outcome does; in particular no mixed outcome.
+* `qex_10bis_beschrijvend`: the descriptive reading gives Noor the restoration.
+* `bs_huidig_niet_eenduidig`: the current text does not determine one outcome for every case.
+* `bs_twee_uitkomsten_bij_feiten`: whenever the factual conditions hold, both outcomes are consistent.
+* `bs_geen_feiten_eenduidig`, `qex_10bis_zonder_rekening`: if a factual condition fails (e.g. no replacement account), the text decides: neither applies.
+
+Abstractions: the set-off under art. 3:265d Wft, the new debt and the
+replacement account within the statutory period, and "in samenhang" are
+input booleans. Amounts ("tot het beloop van die verrekening") are not
+modelled; the question is whether the provisions apply at all. Art. 10bis.9
+lid 3, which refers to a debt "als bedoeld in artikel 10bis.1, vierde lid",
+is not modelled separately; it inherits whichever reading is taken.
+
+## Amending act
+
+Art. 10bis.1 lid 4 (inserted) and art. 10bis.2 lid 6 and art. 10bis.9 lid 3
+(added) were introduced together by the **Wet maatregelen woningmarkt 2014 II**,
+**Stb. 2013, 583**, Wet van 18 december 2013, art. 3.3 onderdelen A, B and D
+(Kamerstukken 33 819; the text is identical to the earlier bill 33 756),
+in werking **2014-01-01** (BWB bron and inwerking of all three articles in
+the 2014-01-01_0 consolidation; the Staatsblad's own inwerkingtreding clause
+starts "Deze wet treedt in werking met ingang van 1 januari 2014"). The
+wording of the mutual references is unchanged since; Stb. 2021, 652 (in
+werking 2022-01-01) only changed "De eerste volzin" to "De eerste zin" in
+lid 4. Proved: not applicable. Reading of the Staatsblad text: second reading.
+
+The memorie van toelichting (Kamerstukken II 2013/14, 33 756, nr. 3, toelichting
+on art. 3.3 onderdelen A and B) says the taxpayer may restore the situation
+before the set-off, "Voorwaarde is wel dat het herstel van de oude situatie
+uiterlijk het kalenderjaar volgend op het kalenderjaar van de verrekening
+gebeurd is. Er dient dus uiterlijk in het eerstgenoemde kalenderjaar ook een
+vervangende spaarrekening eigen woning te zijn geopend." It describes the
+condition as factual. Reading.
+
+## Proposed amendment (suggested wetswijziging)
+
+> In artikel 10bis.1, vierde lid, tweede zin, van de Wet inkomstenbelasting 2001 vervallen de woorden "als bedoeld in artikel 10bis.2, zesde lid".
+
+The second sentence then reads: "De eerste zin vindt alleen toepassing voor
+zover in samenhang met de opnieuw aangegane schuld weer een spaarrekening
+eigen woning wordt geopend." Lid 4 then turns on the facts only. Lid 6 is
+unchanged; its reference to a debt "als bedoeld in artikel 10bis.1, vierde
+lid" now points at a lid 4 decided by the facts, and so does art. 10bis.9 lid 3.
+
+Effect (`theories/BankspaarVerrekeningWijziging.v`, proved in Rocq):
+
+* `bs_nieuw_qex`: for Noor both provisions apply; (neither applies) is no longer consistent.
+* `bs_nieuw_eenduidig`, `bs_nieuw_consistent`: exactly one outcome in every case, and it is consistent.
+* `bs_nieuw_gelijk_geen_feiten`: where the current text already decides (a factual condition fails), the outcome is unchanged.
+* `bs_nieuw_gelijk_beschrijvend`: everywhere equal to the descriptive reading of the current text.
+* `bs_nieuw_consistent_huidig`: always one of the outcomes consistent with the current text.
+* `bs_nieuw_qex_zonder_rekening`: without a replacement account nothing applies.
+
+Lint (`make lint`, `docs/cycles/lint.tsv`): 4/4 OK. Art. 10bis.1 lid 4 exists and
+the deleted words "wordt geopend als bedoeld in artikel 10bis.2, zesde lid"
+occur verbatim once (2026-01-01_1 and 2026-02-21_0); art. 10bis.2 lid 6 and
+art. 10bis.9 lid 3 exist and their references "als bedoeld in artikel 10bis.1,
+vierde lid" occur verbatim once and still point at the amended lid 4. No
+article, lid or onderdeel is inserted or renumbered.

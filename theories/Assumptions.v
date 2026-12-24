@@ -644,7 +644,7 @@ Print Assumptions zsa_nieuw_gelijk_ruim.
 Print Assumptions zsa_aftrek_met_onder_aow.
 Print Assumptions zsa_aftrek_met_zonder_urencrit.
 Print Assumptions zsa_aftrek_met_totaal.
-From NLLaw Require Import BankspaarVerrekening.
+From NLLaw Require Import BankspaarVerrekening BankspaarVerrekeningWijziging.
 Print Assumptions qex_10bis_twee_uitkomsten.
 Print Assumptions qex_10bis_precies_twee.
 Print Assumptions qex_10bis_beschrijvend.
@@ -652,3 +652,10 @@ Print Assumptions bs_huidig_niet_eenduidig.
 Print Assumptions bs_twee_uitkomsten_bij_feiten.
 Print Assumptions bs_geen_feiten_eenduidig.
 Print Assumptions qex_10bis_zonder_rekening.
+Print Assumptions bs_nieuw_qex.
+Print Assumptions bs_nieuw_eenduidig.
+Print Assumptions bs_nieuw_consistent.
+Print Assumptions bs_nieuw_gelijk_geen_feiten.
+Print Assumptions bs_nieuw_gelijk_beschrijvend.
+Print Assumptions bs_nieuw_consistent_huidig.
+Print Assumptions bs_nieuw_qex_zonder_rekening.
