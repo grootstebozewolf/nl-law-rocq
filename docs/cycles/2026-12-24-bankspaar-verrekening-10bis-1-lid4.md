@@ -99,3 +99,33 @@ occur verbatim once (2026-01-01_1 and 2026-02-21_0); art. 10bis.2 lid 6 and
 art. 10bis.9 lid 3 exist and their references "als bedoeld in artikel 10bis.1,
 vierde lid" occur verbatim once and still point at the amended lid 4. No
 article, lid or onderdeel is inserted or renumbered.
+
+## Refactor
+
+The current and the proposed text now share one consistency predicate in
+`theories/BankspaarVerrekening.v`: `bs_consistent_met kruis h u`, where
+`kruis = true` makes lid 4 depend on lid 6 (current text) and `kruis = false`
+makes lid 4 depend on the facts only (proposed text); lid 6 is the same in
+both. `bs_lid6_nieuw` and `bs_consistent_nieuw` in the Green file are defined
+through it, and `bs_consistent_huidig_met` records that the current
+consistency is the `kruis = true` instance. No existing theorem statement
+changed: `make statements-diff BASE=6a2cf61` reports all 899 statements of
+the Green commit unchanged (900 now, the new lemma).
+
+## What was and was not checked
+
+* Parliamentary history: the memorie van toelichting of bill 33 756
+  (Kamerstukken II 2013/14, 33 756, nr. 3) was read for art. 3.3 onderdelen A
+  and B; the MvT of 33 819 (nr. 3) says that bill has the same content. The
+  other Kamerstukken of 33 756 and 33 819, the Handelingen and the Raad van
+  State advice were not checked for this point.
+* Case law and Belastingdienst practice on art. 10bis.1 lid 4 and art. 10bis.2
+  lid 6 were not checked.
+* Statute quotes: `make quotes` reports "artikel 10bis not in ..." because
+  its article-number pattern does not accept "bis"; the three quotes were
+  checked verbatim by a separate script against 2026-01-01_1 and
+  2026-02-21_0, ignoring the space the XML puts before a period or comma
+  after a cross-reference (second reading).
+* Provenance: the two consistent outcomes and the fix are proved in Rocq;
+  the descriptive reading and the MvT are reading; statute quotes, lint and
+  the Staatsblad text are second reading.

@@ -659,3 +659,4 @@ Print Assumptions bs_nieuw_gelijk_geen_feiten.
 Print Assumptions bs_nieuw_gelijk_beschrijvend.
 Print Assumptions bs_nieuw_consistent_huidig.
 Print Assumptions bs_nieuw_qex_zonder_rekening.
+Print Assumptions bs_consistent_huidig_met.

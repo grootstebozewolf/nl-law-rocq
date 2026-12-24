@@ -17,11 +17,10 @@ From NLLaw Require Import BankspaarVerrekening.
 Definition bs_lid4_nieuw (h : Herstel) (_ : BsUitkomst) : bool := bs_feiten h.
 
 (** Lid 6 unchanged: facts and a debt "als bedoeld in" lid 4. *)
-Definition bs_lid6_nieuw (h : Herstel) (u : BsUitkomst) : bool :=
-  bs_feiten h && bs_lid4 u.
+Definition bs_lid6_nieuw (h : Herstel) (u : BsUitkomst) : bool := bs_lid6_met h u.
 
 Definition bs_consistent_nieuw (h : Herstel) (u : BsUitkomst) : Prop :=
-  bs_lid4 u = bs_lid4_nieuw h u /\ bs_lid6 u = bs_lid6_nieuw h u.
+  bs_consistent_met false h u.
 
 (** The outcome the amended text gives. *)
 Definition bs_nieuw (h : Herstel) : BsUitkomst := mkBsUitkomst (bs_feiten h) (bs_feiten h).
@@ -40,14 +39,15 @@ Qed.
 Theorem bs_nieuw_eenduidig : forall h u,
   bs_consistent_nieuw h u -> u = bs_nieuw h.
 Proof.
-  intros h [a b] [Ha Hb]. unfold bs_lid4_nieuw in Ha. unfold bs_lid6_nieuw in Hb.
-  simpl in Ha, Hb. subst a. simpl in Hb. rewrite andb_diag in Hb. subst b. reflexivity.
+  intros h [a b] [Ha Hb]. unfold bs_consistent_met, bs_lid4_met, bs_lid6_met in Ha, Hb. simpl in Ha, Hb.
+  rewrite andb_true_r in Ha. rewrite Ha in Hb. rewrite andb_diag in Hb. rewrite Ha, Hb. reflexivity.
 Qed.
 
 (** That outcome is consistent. *)
 Theorem bs_nieuw_consistent : forall h, bs_consistent_nieuw h (bs_nieuw h).
 Proof.
-  intros h. split; simpl; [reflexivity | symmetry; apply andb_diag].
+  intros h. unfold bs_consistent_nieuw, bs_consistent_met, bs_lid4_met, bs_lid6_met; simpl.
+  split; [symmetry; apply andb_true_r | symmetry; apply andb_diag].
 Qed.
 
 (** Where the current text already decides (a factual condition fails),

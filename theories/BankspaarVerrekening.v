@@ -91,6 +91,22 @@ Definition bs_consistent_huidig (h : Herstel) (u : BsUitkomst) : Prop :=
 Definition bs_beschrijvend (h : Herstel) : BsUitkomst :=
   mkBsUitkomst (bs_feiten h) (bs_feiten h).
 
+(** ** One consistency predicate for both texts.  [kruis] = true: lid 4
+    requires lid 6 to apply (current text); [kruis] = false: lid 4 depends
+    on the facts only (the proposed text).  Lid 6 is the same in both. *)
+Definition bs_lid4_met (kruis : bool) (h : Herstel) (u : BsUitkomst) : bool :=
+  bs_feiten h && (if kruis then bs_lid6 u else true).
+
+Definition bs_lid6_met (h : Herstel) (u : BsUitkomst) : bool :=
+  bs_feiten h && bs_lid4 u.
+
+Definition bs_consistent_met (kruis : bool) (h : Herstel) (u : BsUitkomst) : Prop :=
+  bs_lid4 u = bs_lid4_met kruis h u /\ bs_lid6 u = bs_lid6_met h u.
+
+Lemma bs_consistent_huidig_met : forall h u,
+  bs_consistent_huidig h u <-> bs_consistent_met true h u.
+Proof. intros h u. split; intros H; exact H. Qed.
+
 (** ** QEX: Noor restores her bankspaarrekening eigen woning *)
 
 (** Noor's bank fails in March 2025.  Under art. 3:265d Wft her
