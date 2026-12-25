@@ -45,22 +45,39 @@ From NLLaw Require Import InvesteringsaftrekCaribisch.
 
 Local Open Scope Z_scope.
 
-(** The table of art. 3.41 lid 2 (2026), as written. *)
-Definition kaf_tabel (i : Z) : Z :=
+(** The rows up to € 132.746, shared by the current and the proposed
+    table: € 0, 28%, and the flat € 20.072. *)
+Definition kaf_onder (i : Z) : Z :=
   if i <=? 290000 then 0
   else if i <=? 7168300 then i * 2800
-  else if i <=? 13274600 then 2007200 * S_kia
-  else if i <=? 39823600 then 2007200 * S_kia - (i - 13274600) * 756
-  else 0.
-
-Theorem kaf_tabel_is_kia_2026 : forall i, kaf_tabel i = kia_2026 i.
-Proof. reflexivity. Qed.
+  else 2007200 * S_kia.
 
 (** The formula of the phase-out row, read on past € 398.236.  It is not a
     rule of the current text above that amount; it is used only to say
     where the phase-out would reach nihil. *)
 Definition kaf_formule (i : Z) : Z :=
   2007200 * S_kia - (i - 13274600) * 756.
+
+(** The table of art. 3.41 lid 2 (2026), as written. *)
+Definition kaf_tabel (i : Z) : Z :=
+  if i <=? 13274600 then kaf_onder i
+  else if i <=? 39823600 then kaf_formule i
+  else 0.
+
+Theorem kaf_tabel_is_kia_2026 : forall i, kaf_tabel i = kia_2026 i.
+Proof.
+  intros i. unfold kaf_tabel, kaf_onder, kaf_formule, kia_2026.
+  destruct (i <=? 290000) eqn:E1.
+  { apply Z.leb_le in E1.
+    assert (E2 : (i <=? 7168300) = true) by (apply Z.leb_le; lia).
+    assert (E3 : (i <=? 13274600) = true) by (apply Z.leb_le; lia).
+    rewrite E3. reflexivity. }
+  destruct (i <=? 7168300) eqn:E2.
+  { apply Z.leb_le in E2.
+    assert (E3 : (i <=? 13274600) = true) by (apply Z.leb_le; lia).
+    rewrite E3. reflexivity. }
+  reflexivity.
+Qed.
 
 (** QEX.  Hanna is an entrepreneur, chooses the KIA, and her onderneming is
     not part of a samenwerkingsverband.  In 2026 she invests € 398.236.
@@ -91,11 +108,9 @@ Theorem kaf_venster_nihil_tot_nul :
     kaf_tabel i = 0 /\ 0 < kaf_formule i.
 Proof.
   intros i H1 H2. unfold kaf_tabel, kaf_formule.
-  assert (E1 : (i <=? 290000) = false) by (apply Z.leb_gt; lia).
-  assert (E2 : (i <=? 7168300) = false) by (apply Z.leb_gt; lia).
   assert (E3 : (i <=? 13274600) = false) by (apply Z.leb_gt; lia).
   assert (E4 : (i <=? 39823600) = false) by (apply Z.leb_gt; lia).
-  rewrite E1. rewrite E2. rewrite E3. rewrite E4.
+  rewrite E3. rewrite E4.
   unfold S_kia. constructor; [reflexivity | lia].
 Qed.
 

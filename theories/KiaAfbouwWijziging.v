@@ -28,9 +28,7 @@ Definition kaf_max0 (x : Z) : Z := if x <? 0 then 0 else x.
 
 (** The proposed table of art. 3.41 lid 2 (2026). *)
 Definition kaf_nieuw (i : Z) : Z :=
-  if i <=? 290000 then 0
-  else if i <=? 7168300 then i * 2800
-  else if i <=? 13274600 then 2007200 * S_kia
+  if i <=? 13274600 then kaf_onder i
   else kaf_max0 (kaf_formule i).
 
 Lemma kaf_formule_op_grens : kaf_formule 13274600 = 2007200 * S_kia.
@@ -59,8 +57,6 @@ Proof. intros x. unfold kaf_max0. destruct (x <? 0) eqn:E; [apply Z.ltb_lt in E;
 Theorem kaf_nieuw_gelijk_tot_grens : forall i, i <= 39823600 -> kaf_nieuw i = kaf_tabel i.
 Proof.
   intros i Hi. unfold kaf_nieuw, kaf_tabel.
-  destruct (i <=? 290000); [reflexivity|].
-  destruct (i <=? 7168300); [reflexivity|].
   destruct (i <=? 13274600); [reflexivity|].
   destruct (i <=? 39823600) eqn:E4.
   - (* inside the phase-out row the formula is at least € 0,956 *)
@@ -78,11 +74,9 @@ Theorem kaf_nieuw_boven_grens : forall i, 39823600 < i ->
   kaf_nieuw i = kaf_max0 (kaf_formule i) /\ kaf_tabel i <= kaf_nieuw i.
 Proof.
   intros i Hi.
-  assert (E1 : (i <=? 290000) = false) by (apply Z.leb_gt; lia).
-  assert (E2 : (i <=? 7168300) = false) by (apply Z.leb_gt; lia).
   assert (E3 : (i <=? 13274600) = false) by (apply Z.leb_gt; lia).
   assert (E4 : (i <=? 39823600) = false) by (apply Z.leb_gt; lia).
-  unfold kaf_nieuw, kaf_tabel. rewrite E1, E2, E3, E4.
+  unfold kaf_nieuw, kaf_tabel. rewrite E3. rewrite E4.
   split; [reflexivity | apply kaf_max0_nonneg].
 Qed.
 
@@ -90,9 +84,11 @@ Qed.
 Theorem kaf_nieuw_niet_negatief : forall i, 0 <= i -> 0 <= kaf_nieuw i.
 Proof.
   intros i Hi. unfold kaf_nieuw.
-  destruct (i <=? 290000); [lia|].
-  destruct (i <=? 7168300); [lia|].
-  destruct (i <=? 13274600); [unfold S_kia; lia|].
+  destruct (i <=? 13274600).
+  { unfold kaf_onder.
+    destruct (i <=? 290000); [lia|].
+    destruct (i <=? 7168300); [lia|].
+    unfold S_kia; lia. }
   apply kaf_max0_nonneg.
 Qed.
 
@@ -103,13 +99,9 @@ Theorem kaf_nieuw_daalt_na_plateau : forall i j,
   13274600 < i -> i <= j -> kaf_nieuw j <= kaf_nieuw i.
 Proof.
   intros i j Hi Hij.
-  assert (Ei1 : (i <=? 290000) = false) by (apply Z.leb_gt; lia).
-  assert (Ei2 : (i <=? 7168300) = false) by (apply Z.leb_gt; lia).
   assert (Ei3 : (i <=? 13274600) = false) by (apply Z.leb_gt; lia).
-  assert (Ej1 : (j <=? 290000) = false) by (apply Z.leb_gt; lia).
-  assert (Ej2 : (j <=? 7168300) = false) by (apply Z.leb_gt; lia).
   assert (Ej3 : (j <=? 13274600) = false) by (apply Z.leb_gt; lia).
-  unfold kaf_nieuw. rewrite Ei1, Ei2, Ei3, Ej1, Ej2, Ej3.
+  unfold kaf_nieuw. rewrite Ei3. rewrite Ej3.
   apply kaf_max0_monotoon. apply kaf_formule_daalt. exact Hij.
 Qed.
 
@@ -148,13 +140,11 @@ Proof.
   intros i Hi.
   destruct (kaf_nieuw_boven_grens i ltac:(lia)) as [Hn _].
   assert (E4 : (i <=? 39823600) = false) by (apply Z.leb_gt; lia).
-  assert (E1 : (i <=? 290000) = false) by (apply Z.leb_gt; lia).
-  assert (E2 : (i <=? 7168300) = false) by (apply Z.leb_gt; lia).
   assert (E3 : (i <=? 13274600) = false) by (apply Z.leb_gt; lia).
   assert (Hf : kaf_formule i <= kaf_formule 39824865) by (apply kaf_formule_daalt; lia).
   assert (He : kaf_formule 39824865 < 0) by (unfold kaf_formule, S_kia; lia).
   split.
   - rewrite Hn. unfold kaf_max0. destruct (kaf_formule i <? 0) eqn:E; [reflexivity|].
     apply Z.ltb_ge in E. lia.
-  - unfold kaf_tabel. rewrite E1, E2, E3, E4. reflexivity.
+  - unfold kaf_tabel. rewrite E3. rewrite E4. reflexivity.
 Qed.
