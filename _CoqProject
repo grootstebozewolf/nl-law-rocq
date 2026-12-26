@@ -61,3 +61,4 @@ theories/BankspaarVerrekening.v
 theories/BankspaarVerrekeningWijziging.v
 theories/KiaAfbouw.v
 theories/KiaAfbouwWijziging.v
+theories/LijfrenteWaardeaangroei.v
