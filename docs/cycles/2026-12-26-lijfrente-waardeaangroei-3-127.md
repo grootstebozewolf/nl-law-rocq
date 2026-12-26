@@ -119,7 +119,17 @@ lid or onderdeel is inserted or renumbered.
 
 ## Refactor
 
-PLACEHOLDER
+The test whether a lid names a quantity was written as `lw_bevat` in both
+files: `lw_object_in` in `theories/LijfrenteWaardeaangroei.v` tested the
+current object and the older word "aangroei", and `lw_object_nieuw_in` in
+`theories/LijfrenteWaardeaangroeiWijziging.v` tested the proposed object.
+Both now go through one definition, `lw_noemt`, in the Red file. The current
+test also goes through `lw_noemt_of_aangroei`, which adds the older word
+"aangroei" to the named object; the proposed test uses `lw_noemt` alone,
+because the proposed object is named by lid 4 in its own words. The comment
+of `lw_object_in` was moved back directly above that definition. No theorem
+statement changed: `make statements-diff BASE=e91ff87` reports all 930
+statements of the Green commit unchanged (930 now).
 
 ## What was and was not checked
 

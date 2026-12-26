@@ -30,8 +30,11 @@ Open Scope string_scope.
 Definition lw_lid6_object_nieuw : string :=
   "vermindering in verband met de opbouw van pensioenaanspraken".
 
+(** The proposed object is the vermindering, which lid 4 names in its
+    own words; the older word "aangroei" is not needed for it.  The test
+    is the shared [lw_noemt] of the Red file. *)
 Definition lw_object_nieuw_in (lid4 : list string) : bool :=
-  lw_bevat lid4 lw_lid6_object_nieuw.
+  lw_noemt lid4 lw_lid6_object_nieuw.
 
 (** ** The QEX is resolved: the proposed lid 6 has its object in lid 4. *)
 

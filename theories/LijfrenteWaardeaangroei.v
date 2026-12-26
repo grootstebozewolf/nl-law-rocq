@@ -95,10 +95,19 @@ Definition lw_lid4_2023 : list string :=
     bedoeld". *)
 Definition lw_lid6_object : string := "waardeaangroei".
 
+(** Whether [lid4] names the quantity [obj]. *)
+Definition lw_noemt (lid4 : list string) (obj : string) : bool :=
+  lw_bevat lid4 obj.
+
+(** Whether [lid4] names the object [obj] of a delegation, or the
+    aangroei that the older text of lid 4 used for it. *)
+Definition lw_noemt_of_aangroei (lid4 : list string) (obj : string) : bool :=
+  lw_noemt lid4 obj || lw_noemt lid4 "aangroei".
+
 (** Lid 6 has an object in the lid it cites when that lid names the
     waardeaangroei, or the aangroei that the older text of lid 4 used. *)
 Definition lw_object_in (lid4 : list string) : bool :=
-  lw_bevat lid4 lw_lid6_object || lw_bevat lid4 "aangroei".
+  lw_noemt_of_aangroei lid4 lw_lid6_object.
 
 (** The vermindering of the current lid 4: the premiums counted by it. *)
 Definition lw_vermindering (premies netto_gedeeld : Z) : Z :=
