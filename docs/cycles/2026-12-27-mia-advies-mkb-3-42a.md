@@ -112,7 +112,15 @@ renumbered.
 
 ## Refactor
 
-To be filled in the Refactor commit.
+Lid 5 is now a schema, `mia_lid5_met`, in `theories/MiaAdviesMkb.v`. The
+parameter `eis_in_werking` says whether the cited instrument must still be
+in force. The strict reading of the current text is the instance that
+requires Regulation 70/2001 to be in force. The wide reading is the
+instance that does not ask that question. The proposed lid 5 in
+`theories/MiaAdviesMkbWijziging.v` is the instance that requires Regulation
+651/2014 to be in force. No theorem statement changed: `make statements-diff
+BASE=3988cb3` reports all 944 statements of the Green commit unchanged
+(944 now).
 
 ## What was and was not checked
 

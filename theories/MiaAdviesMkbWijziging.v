@@ -31,7 +31,7 @@ Definition mia_6512014_in_werking : bool := true.
 (** Proposed lid 5: the cited regulation must be in force, and the
     enterprise must meet its annex I.  [mkb] remains an input. *)
 Definition mia_lid5_nieuw (mkb : bool) : bool :=
-  mia_lid5_strikt mia_6512014_in_werking mkb.
+  mia_lid5_met true mia_6512014_in_werking mkb.
 
 (** ** The QEX is resolved: Noor's advice costs enter the grondslag. *)
 

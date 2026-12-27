@@ -64,16 +64,24 @@ Open Scope Z_scope.
     by the strict reading of lid 5. *)
 Definition mia_702001_in_werking : bool := false.
 
+(** Lid 5 as a schema.  [eis_in_werking] says whether the cited
+    instrument must still be in force.  [in_werking] is the status of
+    that instrument.  [mkb] is the input "kleine of middelgrote
+    onderneming" under the annex that the reading uses. *)
+Definition mia_lid5_met (eis_in_werking in_werking mkb : bool) : bool :=
+  (negb eis_in_werking || in_werking) && mkb.
+
 (** Strict lid 5: the advice costs count only if the cited regulation
     is in force and the enterprise meets its annex I.  [mkb] is the
     input "kleine of middelgrote onderneming" under that annex. *)
 Definition mia_lid5_strikt (in_werking mkb : bool) : bool :=
-  in_werking && mkb.
+  mia_lid5_met true in_werking mkb.
 
 (** Wide lid 5: the SME test is applied to the historical annex, or to
     the annex of the successor regulation, without asking whether
     Regulation 70/2001 is still in force.  [mkb] is again an input. *)
-Definition mia_lid5_ruim (mkb : bool) : bool := mkb.
+Definition mia_lid5_ruim (mkb : bool) : bool :=
+  mia_lid5_met false false mkb.
 
 (** Lid 4 adds the advice costs when the entrepreneur chooses it, the
     other conditions of lid 4 hold, and lid 5 holds.  [lid4_voorwaarden]
