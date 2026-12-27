@@ -1,0 +1,54 @@
+Extract for cycle 22 (2026-12-27): Wet IB 2001 art. 3.42a lid 5, citation of Verordening EG nr. 70/2001.
+Official consolidated XML: sources/BWBR0011353_2026-01-01_1.xml and sources/BWBR0011353_2026-02-21_0.xml.
+Historical consolidations downloaded from https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/.
+
+=== Art. 3.42a, consolidation 2026-02-21_0 (same lid 5 in 2026-01-01_1) ===
+Artikel 3.42a Milieu-investeringsaftrek 1 Indien in een kalenderjaar in een onderneming die de ondernemer voor eigen rekening drijft, wordt geïnvesteerd in niet eerder gebruikte bedrijfsmiddelen met betrekking waartoe op een door de ondernemer gedaan verzoek door Onze Minister van Infrastructuur en Waterstaat is verklaard dat sprake is van milieu-investeringen, en de ondernemer daarvoor bij de aangifte kiest, wordt een in het derde lid aangewezen percentage van het bedrag aan milieu-investeringen in de onderscheiden categorieën ten laste gebracht van de winst over dat jaar (milieu-investeringsaftrek). 2 Milieu-investeringen zijn investeringen, behorend tot categorie I, II respectievelijk III, die door Onze Minister van Infrastructuur en Waterstaat in overeenstemming met Onze Minister en na overleg met Onze Minister van Economische Zaken en Klimaat en Onze Minister van Landbouw, Natuur en Voedselkwaliteit bij ministeriële regeling zijn aangewezen in het belang van de bescherming van het Nederlandse milieu. 3 De milieu-investeringsaftrek bedraagt voor milieu-investeringen die behoren tot categorie I 45 percent, voor milieu-investeringen die behoren tot categorie II 36 percent en voor milieu-investeringen die behoren tot categorie III 27 percent. 4 Onder de aanschaffings- of voortbrengingskosten ter zake van een milieu-investering als bedoeld in het eerste lid, worden, indien de ondernemer daarvoor bij de aangifte kiest, tevens begrepen de kosten van een advies ter zake van: a. vermindering van emissies, veroorzaakt door bestaande en toekomstige activiteiten in een door de onderneming beheerd, bestaand object; b. het ontwikkelen en aanpassen van processen en producten die leiden tot een vermindering van de belasting van het milieu; mits dat advies op de aangewezen investering of mede op de aangewezen investering betrekking heeft en voldoet aan bij ministeriële regeling te stellen eisen. 5 Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 6 Voorzover met betrekking tot een investering bij de aangifte wordt gekozen voor energie-investeringsaftrek, blijft toepassing van de milieu-investeringsaftrek achterwege. 7 De milieu-investeringsaftrek is van toepassing indien de milieu-investering langs de daartoe geopende elektronische weg is aangemeld bij Onze Minister van Infrastructuur en Waterstaat. Daarbij kan worden afgeweken van de artikelen 2:7, tweede lid, en 2:8 van de Algemene wet bestuursrecht. 8 Bij ministeriële regeling kunnen door Onze Minister van Infrastructuur en Waterstaat in overeenstemming met Onze Minister: a. regels worden gesteld met betrekking tot de verklaring, bedoeld in het eerste lid; en b. regels worden gesteld met betrekking tot het zevende lid. 9 Tegen een uitspraak van het College van Beroep voor het bedrijfsleven inzake beroep tegen de verklaring, bedoeld in het eerste lid, kunnen de belanghebbende en Onze Minister van Infrastructuur en Waterstaat beroep in cassatie instellen ter zake van schending of verkeerde toepassing van de begrippen investeren en bedrijfsmiddelen. Op dit beroep zijn de voorschriften betreffende het beroep in cassatie tegen uitspraken van de gerechtshoven inzake beroepen in belastingzaken van overeenkomstige toepassing, waarbij het College van Beroep voor het bedrijfsleven de plaats inneemt van een gerechtshof. 2023 183 07-06-2023 10-05-2023 35261 2023 501 27-12-2023 20-12-2023 36420 2025 408 05-12-2025 27-11-2025 01-01-2026
+
+=== lid 5, consolidation 2002-09-26_0 ===
+5 Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 6 Voorzover met betrekking tot een investeri
+
+=== lid 5, consolidation 2003-01-01_0 ===
+5 Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 6 Voorzover met betrekking tot een investeri
+
+=== lid 5, consolidation 2008-01-01_0 ===
+5 Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 6 Voorzover met betrekking tot een investeri
+
+=== lid 5, consolidation 2009-01-01_0 ===
+5 Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 6 Voorzover met betrekking tot een investeri
+
+=== lid 5, consolidation 2014-01-01_0 ===
+5 Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 6 Voorzover met betrekking tot een investeri
+
+=== lid 5, consolidation 2015-01-01_0 ===
+5 Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 6 Voorzover met betrekking tot een investeri
+
+=== Stb. 2001, 642 (Wet van 14 december 2001, Belastingplan 2002-III), art. I onderdeel D ===
+Source: https://zoek.officielebekendmakingen.nl/stb-2001-642.html (retrieved 2026-12-27).
+D. 1. In artikel 3.42a worden na het derde lid, onder vernummering van het vierde tot en met zesde lid in zesde tot en met achtste lid, twee nieuwe leden ingevoegd, luidende: 4. Onder de aanschaffings- of voortbrengingskosten ter zake van een milieu-investering als bedoeld in het eerste lid, worden, indien de ondernemer daarvoor bij de aangifte kiest, tevens begrepen de kosten van een advies ter zake van: a. vermindering van emissies, veroorzaakt door bestaande en toekomstige activiteiten in een door de onderneming beheerd, bestaand object; b. het ontwikkelen en aanpassen van processen en producten die leiden tot een vermindering van de belasting van het milieu; mits dat advies op de aangewezen investering of mede op de aangewezen investering betrekking heeft en voldoet aan bij ministeriële regeling te stellen eisen. 5. Het vierde lid is slechts van toepassing indien het advies betrekking heeft op een kleine of middelgrote onderneming als bedoeld in bijlage I van Verordening EG nr. 70/2001. 2. In het tot achtste lid vernummerde zesde lid wordt «vijfde lid» vervangen door: zevende lid
+
+=== Stb. 2002, 477 (Besluit van 10 september 2002), inwerkingtreding ===
+Source: https://zoek.officielebekendmakingen.nl/stb-2002-477.html (retrieved 2026-12-27).
+ARTIKEL I Ondertekening NOTA VAN TOELICHTING Toon meer van: Extra informatie Informatie over publicatie Toon meer van: Gerelateerd Geconsolideerde regelgeving Publicaties referendum Authentieke versie (PDF) bestandsgrootte: 16 Kb , opent in nieuw venster Informatie Printen Delen Besluit van 10 september 2002 tot inwerkingtreding van de aanpassing van de milieu-investeringsaftrek Wij Beatrix, bij de gratie Gods, Koningin der Nederlanden, Prinses v
+
+Nota van toelichting, first paragraph:
+De milieu-investeringsaftrek (artikel 3.42a van de Wet IB 2001) bestaat sinds 1 januari 2000. In het inmiddels tot wet verheven voorstel van wet tot wijziging van belastingwetten c.a. (Belastingplan 2002-III Natuur, milieu en vervoer), Stb. 642 is in artikel I, onderdeel D, een wijziging van genoemd artikel 3.42a opgenomen welke de mogelijkheid biedt om – indien de ondernemer daarvoor kiest – tot de investeringskosten van een milieu-investering tevens te rekenen de kosten van een milieuadvies mits dat ook op deze milieu-investering betrekking heeft. Deze mogelijkheid is uitsluitend van toepassing voor een kleine of middelgrote onderneming als bedoeld in Bijlage I Verordening (EG) nr. 70/2001
+
+=== Verordening (EG) nr. 70/2001 ===
+EUR-Lex CELEX 32001R0070, retrieved 2026-12-27: Legal force "Not in force".
+Article 10(1), as amended: "It shall apply until 30 June 2008."
+End of validity: 30 June 2008.
+Annex I, last consolidated text, is an extract from Commission Recommendation 2003/361/EC: SMEs employ fewer than 250 persons and have an annual turnover not exceeding EUR 50 million and/or an annual balance-sheet total not exceeding EUR 43 million.
+
+=== Verordening (EG) nr. 800/2008 ===
+Article 43: "Any references to the repealed Regulation and to Regulation (EC) No 68/2001, Regulation (EC) No 70/2001 and Regulation (EC) No 2204/2002 shall be construed as references to this Regulation."
+EUR-Lex: no longer in force, end of validity 30 June 2014, repealed by 32014R0651.
+
+=== Verordening (EU) nr. 651/2014 ===
+Article 57: "Regulation (EC) No 800/2008 shall be repealed."
+Article 59: enters into force 1 July 2014; consolidated text retrieved 2026-12-27: "It shall apply until 31 December 2026."
+No sentence was found in arts. 57-59 that construes references to Regulation 70/2001 or 800/2008 as references to Regulation 651/2014.
+Annex I, art. 2(1): SMEs employ fewer than 250 persons and have an annual turnover not exceeding EUR 50 million and/or an annual balance-sheet total not exceeding EUR 43 million.
+
+=== Meldingsregeling milieu-investeringsaftrek 2001, art. 3a (BWBR0012056), reading ===
+Art. 3a sets content and timing rules for a milieu-advies of art. 3.42a lid 4. It does not replace the citation of Verordening EG nr. 70/2001.
