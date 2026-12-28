@@ -65,3 +65,4 @@ theories/LijfrenteWaardeaangroei.v
 theories/LijfrenteWaardeaangroeiWijziging.v
 theories/MiaAdviesMkb.v
 theories/MiaAdviesMkbWijziging.v
+theories/InkomensverklaringRestant.v
