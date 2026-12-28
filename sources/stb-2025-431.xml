@@ -1,0 +1,1290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<officiele-publicatie xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:noNamespaceSchemaLocation="http://technische-documentatie.oep.overheid.nl/repository/schemas/op-consolidated/op-consolidated_2014-05-15/xsd/op-xsd-2014-05-15.xsd">
+   <metadata>
+      <meta name="DCTERMS.publisher" scheme="OVERHEID.Ministerie"
+            content="Ministerie van Justitie en Veiligheid"/>
+      <meta name="DC.creator" scheme="OVERHEID.Ministerie"
+            content="Ministerie van Financiën"/>
+      <meta name="DCTERMS.isReplacedBy" scheme="OVERHEIDop.StbID" content=""/>
+      <meta name="OVERHEIDop.configuratie" scheme=""
+            content="https://repository.officiele-overheidspublicaties.nl/MasterConfiguraties/MC-OEP-StbWet-Web/1.13/xml/MC-OEP-StbWet-Web.xml"/>
+      <meta name="OVERHEIDop.steltVast" scheme="" content=""/>
+      <meta name="DCTERMS.hasPart" scheme="" content=""/>
+      <meta name="DCTERMS.isRequiredBy" scheme="OVERHEIDop.StbID" content=""/>
+      <meta name="OVERHEIDop.ketenID" scheme="" content=""/>
+      <meta name="DC.type" scheme="OVERHEIDop.Staatsblad" content="Wet"/>
+      <meta name="DCTERMS.relation" scheme="" content=""/>
+      <meta name="OVERHEIDop.materieelUitgewerkt" scheme="DCTERMS.W3CDTF" content=""/>
+      <meta name="OVERHEIDop.versieInformatie" scheme="" content=""/>
+      <meta name="DCTERMS.language" scheme="DCTERMS.RFC4646" content="nl"/>
+      <meta name="OVERHEIDop.doctype" scheme="" content="Officiële Publicaties, versie 1.1"/>
+      <meta name="DC.type" scheme="OVERHEID.Informatietype" content="officiële publicatie"/>
+      <meta name="OVERHEIDop.publicationName" scheme="" content="Staatsblad"/>
+      <meta name="OVERHEID.organisationType" scheme="OVERHEID.Organisatietype"
+            content="ministerie"/>
+      <meta name="OVERHEID.category" scheme="OVERHEID.TaxonomieBeleidsagenda"
+            content="Financiën | Belasting"/>
+      <meta name="DC.title"
+            content="Wet van 4 december 2025 tot wijziging van enkele belastingwetten en enige andere wetten (Fiscale verzamelwet 2026)"/>
+      <meta name="OVERHEIDop.jaargang" scheme="DCTERMS.W3CDTF" content="2025"/>
+      <meta name="DC.identifier" scheme="OVERHEIDop.StbID" content="stb-2025-431"/>
+      <meta name="OVERHEIDop.publicationIssue" content="431"/>
+      <meta name="DCTERMS.alternative" content="Fiscale verzamelwet 2026"/>
+      <meta name="OVERHEIDop.datumOndertekening" scheme="DCTERMS.W3CDTF"
+            content="2025-12-04"/>
+      <meta name="DCTERMS.available" scheme="DCTERMS.W3CDTF" content="2025-12-12"/>
+      <meta name="DCTERMS.issued" scheme="DCTERMS.W3CDTF" content="2025-12-12"/>
+      <meta name="OVERHEIDop.behandeldDossier" content="36446"/>
+      <meta name="OVERHEIDop.behandeldDossier" content="36735"/>
+   </metadata>
+   <kop>
+      <titel>Staatsblad</titel>
+      <subtitel>van het Koninkrijk der Nederlanden</subtitel>
+   </kop>
+   <staatsblad>
+      <intitule>Wet van 4 december 2025 tot wijziging van enkele belastingwetten en enige andere wetten (Fiscale verzamelwet 2026)</intitule>
+      <wet-besluit>
+         <aanhef>
+            <wij>Wij Willem-Alexander, bij de gratie Gods, Koning der Nederlanden, Prins van Oranje-Nassau, enz. enz. enz.</wij>
+            <considerans>
+               <considerans.al>Allen, die deze zullen zien of horen lezen, saluut! doen te weten:</considerans.al>
+               <considerans.al>Alzo Wij in overweging genomen hebben dat het in het kader van het fiscale beleid voor het jaar 2026 wenselijk is in een aantal belastingwetten en enige andere wetten wijzigingen aan te brengen;</considerans.al>
+            </considerans>
+            <afkondiging>
+               <al>Zo is het, dat Wij, de Afdeling advisering van de Raad van State gehoord, en met gemeen overleg der Staten-Generaal, hebben goedgevonden en verstaan, gelijk Wij goedvinden en verstaan bij deze:</al>
+            </afkondiging>
+         </aanhef>
+         <wettekst>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">I</nr>
+               </kop>
+               <wat type="wijziging">De Wet inkomstenbelasting 2001 wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>In artikel 2.8, tweede lid, wordt «7.2, achtste lid» vervangen door «7.2, achtste of twintigste lid».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Aan artikel 2.9 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">3.</lidnr>
+                           <al>In afwijking van het eerste lid is de verschuldigde belasting over inkomen dat op grond van artikel 7.2, twintigste lid, in aanmerking wordt genomen en dat op grond van artikel 2.8, tweede lid, wordt aangemerkt als te conserveren inkomen gelijk aan het bedrag dat volgt uit de overeenkomstige toepassing van artikel 2.12, geldend in het kalenderjaar van de omzetting, bedoeld in artikel 3.65, eerste lid, op dat te conserveren inkomen, na vermindering van dat inkomen met het bedrag dat volgt uit de toepassing op dat te conserveren inkomen van artikel 22 van de Wet op de vennootschapsbelasting 1969, geldend in het jaar van de omzetting.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>Aan artikel 3.100 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">4.</lidnr>
+                           <al>Het eerste lid, onderdeel b, is van overeenkomstige toepassing op termijnen of uitkeringen van een niet of niet langer kwalificerende lijfrente, tenzij ter zake van die lijfrente negatieve uitgaven voor inkomensvoorzieningen in aanmerking zijn genomen. Onder een niet of een niet langer kwalificerende lijfrente wordt verstaan: een aanspraak waarvoor uitgaven voor inkomensvoorzieningen in aanmerking zijn genomen als bedoeld in artikel 3.124, eerste lid, onderdeel a, en:</al>
+                           <?xpp qa?><?xpp lead;-1?><lijst type="expliciet" nummerbreedte="2-cijferig" start="1" level="single"
+                                  nr-sluiting=".">
+                              <li>
+                                 <li.nr>a.</li.nr>
+                                 <al>die niet of niet langer voldoet aan de voorwaarden die in deze wet en de daarop berustende bepalingen aan de aftrek van uitgaven voor inkomensvoorzieningen worden gesteld; of</al>
+                              </li>
+                              <li>
+                                 <li.nr>b.</li.nr>
+                                 <al>waarbij zich een omstandigheid heeft voorgedaan als bedoeld in artikel 3.133, tweede of derde lid, anders dan bedoeld in onderdeel a.</al>
+                              </li>
+                           </lijst>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">D</lidnr>
+                  <wat>Artikel 3.111 wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In het vierde lid, tweede zin, wordt «het achtste lid» vervangen door «het negende lid».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In het zesde lid, aanhef, wordt «tenminste» vervangen door «ten minste».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">3.</nr>
+                     <wat>Onder vernummering van het zevende tot en met tiende lid tot achtste tot en met elfde lid wordt een lid ingevoegd, luidende:</wat>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">7.</lidnr>
+                           <al>Voor de toepassing van het zesde lid, onderdeel a, wordt indien de woning om niet ter beschikking wordt gesteld niet als derde aangemerkt:</al>
+                           <lijst type="expliciet" nummerbreedte="2-cijferig" start="1" level="single"
+                                  nr-sluiting=".">
+                              <li>
+                                 <li.nr>a.</li.nr>
+                                 <al>een bloed- of aanverwant in de rechte neergaande lijn van de belastingplichtige, een bloed- of aanverwant in de rechte neergaande lijn van diens partner of een bloed- of aanverwant in de rechte neergaande lijn van degene die direct voorafgaand aan de periode, bedoeld in het zesde lid, de partner van de belastingplichtige was;</al>
+                              </li>
+                              <li>
+                                 <li.nr>b.</li.nr>
+                                 <al>de partner van de belastingplichtige of degene die direct voorafgaand aan de periode, bedoeld in het zesde lid, de partner van de belastingplichtige was;</al>
+                              </li>
+                              <li>
+                                 <li.nr>c.</li.nr>
+                                 <al>de persoon die direct voorafgaand aan de periode, bedoeld in het zesde lid, gedurende ten minste twaalf aaneengesloten maanden behoorde tot het huishouden van de belastingplichtige.</al>
+                              </li>
+                           </lijst>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">E</lidnr>
+                  <wat>In artikel 3.112, zesde lid, wordt «artikel 3.111, achtste lid» vervangen door «artikel 3.111, negende lid».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">F</lidnr>
+                  <wat>Artikel 3.125, eerste lid, wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In onderdeel a wordt «ingaan» vervangen door «waarvan de eerste termijn wordt uitgekeerd» en wordt «en uitsluitend» vervangen door «en waarvan de termijnen uitsluitend».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In onderdeel c wordt «, een looptijd» vervangen door «en een looptijd» en wordt «, niet eerder ingaan» vervangen door «en waarvan de eerste termijn niet eerder wordt uitgekeerd». Voorts wordt «uiterlijk ingaan» vervangen door «uiterlijk wordt uitgekeerd».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">G</lidnr>
+                  <wat>In artikel 3.126, tweede lid, wordt «c, en d» vervangen door «c en d,». Voorts wordt aan het lid toegevoegd «, met dien verstande dat deze premies ook in aanmerking worden genomen indien zij zijn verschuldigd aan het Uitvoeringsinstituut Werknemersverzekeringen».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">H</lidnr>
+                  <wat>Artikel 3.126a wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In het vierde lid, onderdeel a, onder 4°, vervalt «, verminderd met het aantal jaren dat de leeftijd van de belastingplichtige op het tijdstip van het uitkeren van de eerste termijn hoger is dan de leeftijd die 15 jaar hoger is dan de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In het zesde lid wordt voor «zijn erfgenamen of legatarissen» ingevoegd «een of meer van».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">I</lidnr>
+                  <wat>In artikel 3.127, vierde lid, wordt «partnerpensioen op of na pensioendatum» vervangen door «partnerpensioen bij overlijden op of na pensioendatum als bedoeld in artikel 18a, eerste lid, van de Wet op de loonbelasting 1964, voor zover deze ingelegde premies het gevolg zijn van de toeneming van de diensttijd in dat kalenderjaar».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">J</lidnr>
+                  <wat>Artikel 3.133 wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>Het derde lid komt te luiden:</wat>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">3.</lidnr>
+                           <al>Een aanspraak op lijfrente die nog niet tot uitkering van termijnen is gekomen omdat de omvang van die termijnen nog moet worden vastgesteld, wordt op de eerste dag direct volgend op de hierna aangeduide uiterste datum geacht te zijn afgekocht indien op die uiterste datum nog geen termijn is uitgekeerd. De uiterste datum bij leven is 31 december van het kalenderjaar volgend op het kalenderjaar waarin de belastingplichtige de leeftijd heeft bereikt die vijf jaar hoger is dan de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet. De uiterste datum bij overlijden is 31 december van het tweede kalenderjaar volgend op het kalenderjaar van het overlijden. De termijnen, bedoeld in de tweede en derde zin, kunnen door de inspecteur worden verlengd wanneer door bijzondere omstandigheden geen termijnen zijn uitgekeerd.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>Er wordt een lid toegevoegd, luidende:</wat>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">13.</lidnr>
+                           <al>Dit artikel is van overeenkomstige toepassing op een niet of niet langer kwalificerende lijfrente als bedoeld in artikel 3.100, vierde lid, die is ondergebracht bij een verzekeraar als bedoeld in artikel 3.126, eerste lid, onderdeel a, onder 2°, en waarvan de termijnen niet of niet langer overeenkomstig het derde lid en artikel 3.125 worden uitgekeerd.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">K</lidnr>
+                  <wat>Aan artikel 6.5 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">5.</lidnr>
+                           <al>Dit artikel is van overeenkomstige toepassing met betrekking tot bedragen die worden overgemaakt naar een lijfrenterekening of een lijfrentebeleggingsrecht bij een bank, een beleggingsonderneming, een beheerder van een beleggingsinstelling of een instelling voor collectieve belegging in effecten als bedoeld in artikel 3.126a, tweede lid, waarbij in afwijking van het tweede lid, onderdeel c, bij overlijden van de gewezen echtgenoot het recht op de nog niet uitgekeerde termijnen overgaat op een of meer erfgenamen of legatarissen van de gewezen echtgenoot.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">L</lidnr>
+                  <wat>Aan artikel 6.6 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">6.</lidnr>
+                           <al>Dit artikel is van overeenkomstige toepassing met betrekking tot bedragen die worden overgemaakt naar een lijfrenterekening of een lijfrentebeleggingsrecht bij een bank, een beleggingsonderneming, een beheerder van een beleggingsinstelling of een instelling voor collectieve belegging in effecten als bedoeld in artikel 3.126a, tweede lid.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">M</lidnr>
+                  <wat>Aan artikel 7.2 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">20.</lidnr>
+                           <al>Indien een onderneming door een buitenlandse belastingplichtige met toepassing van artikel 3.65, eerste lid, wordt omgezet in de vorm van een door een naamloze vennootschap of besloten vennootschap met beperkte aansprakelijkheid gedreven onderneming, wordt in afwijking van artikel 3.65, eerste lid, voor de toepassing van het tweede lid, onderdeel a, onder de belastbare winst uit Nederlandse onderneming mede begrepen de waarde in het economische verkeer van de omgezette onderneming op het tijdstip van die omzetting, verminderd met de boekwaarde van die onderneming op dat tijdstip van omzetting, alsmede verminderd met de positieve voordelen dan wel vermeerderd met de negatieve voordelen die, zonder de toepassing van artikel 3.65, eerste lid, zouden zijn vrijgesteld door de toepassing van de artikelen 3.11 of 3.12.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">N</lidnr>
+                  <wat>In artikel 7.8, zesde lid, wordt «verstrekt. Bij algemene maatregel van bestuur kunnen eisen worden gesteld » vervangen door «verstrekt ingeval de inspecteur daarom verzoekt. De inspecteur kan die belastingplichtige na dat verzoek alsnog de mogelijkheid bieden op een andere wijze aannemelijk te maken dat aan de voorwaarden, bedoeld in de eerste zin, aanhef en onderdelen a of b, is voldaan» en vervalt «en kunnen regels worden gesteld op grond waarvan om doelmatigheidsredenen de verklaring achterwege kan blijven».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">O</lidnr>
+                  <wat>Artikel 10a.27 vervalt.</wat>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">II</nr>
+               </kop>
+               <wat type="wijziging">In de Invoeringswet Wet inkomstenbelasting 2001 wordt in hoofdstuk 2 aan artikel I, onderdeel O, zesde lid, een zin toegevoegd, luidende: Voor de toepassing van de eerste zin is artikel 3.133, derde lid, van de Wet inkomstenbelasting 2001 van overeenkomstige toepassing, mits niet een latere contractueel overeengekomen einddatum voor de aanspraak op lijfrente van toepassing is dan de uiterste datum, genoemd in artikel 3.133, derde lid, van de Wet inkomstenbelasting 2001, en indien dat wel het geval is, is op die aanspraak op lijfrente artikel 3.133, derde lid, van de Wet inkomstenbelasting 2001 zoals dat artikel luidde op 31 december 2025 van toepassing.</wat>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">III</nr>
+               </kop>
+               <wat type="wijziging">De Wet op de loonbelasting 1964 wordt als volgt gewijzigd:</wat>
+               <wijziging>
+                  <wijzig-lid>
+                     <lidnr status="officieel">aA</lidnr>
+                     <wat>In artikel 18, eerste lid, onderdeel a, onder 4°, vervalt «die de leeftijd van 25 jaar nog niet hebben bereikt».</wat>
+                  </wijzig-lid>
+                  <wijzig-lid>
+                     <lidnr status="officieel">bA</lidnr>
+                     <wat>Artikel 18a, derde lid, vierde zin, vervalt.</wat>
+                  </wijzig-lid>
+                  <wijzig-lid>
+                     <lidnr status="officieel">cA</lidnr>
+                     <wat>Aan artikel 18c wordt een lid toegevoegd, luidende:</wat>
+                     <wijziging>
+                        <artikeltekst>
+                           <lid>
+                              <lidnr status="officieel">5.</lidnr>
+                              <al>Een wezenpensioen eindigt niet later dan op de laatste dag van de kalendermaand waarin de wees de leeftijd van 25 jaar heeft bereikt.</al>
+                           </lid>
+                        </artikeltekst>
+                     </wijziging>
+                  </wijzig-lid>
+                  <wijzig-lid>
+                     <lidnr status="officieel">A</lidnr>
+                     <wat>In artikel 18f, onderdeel d, aanhef, wordt aan het begin ingevoegd «onder overeenkomstige toepassing van artikel 18d, derde lid,».</wat>
+                  </wijzig-lid>
+                  <wijzig-lid>
+                     <lidnr status="officieel">B.</lidnr>
+                     <wat>Aan artikel 18g, tweede lid, worden, onder vervanging van de punt aan het slot van onderdeel c door een puntkomma, twee onderdelen toegevoegd, luidende:</wat>
+                     <wijziging>
+                        <artikeltekst>
+                           <lijst type="expliciet" nummerbreedte="2-cijferig" start="1" level="single"
+                                  nr-sluiting=".">
+                              <li>
+                                 <li.nr>d.</li.nr>
+                                 <al>de situatie waarin de werknemer in een dienstbetrekking in deeltijd werkt, anders dan bedoeld in onderdeel e;</al>
+                              </li>
+                              <li>
+                                 <li.nr>e.</li.nr>
+                                 <al>de situatie waarin de werknemer aan het eind van zijn loopbaan zijn arbeidsduur vermindert.</al>
+                              </li>
+                           </lijst>
+                        </artikeltekst>
+                     </wijziging>
+                  </wijzig-lid>
+               </wijziging>
+               <wijziging>
+                  <wijzig-lid>
+                     <lidnr status="officieel">C</lidnr>
+                     <wat>Artikel 38p wordt als volgt gewijzigd:</wat>
+                     <wijziging>
+                        <nr status="officieel">1.</nr>
+                        <wat>In het tweede lid, onderdeel b, onder 2°, wordt na »uitgekeerd aan» ingevoegd «een of meer van».</wat>
+                     </wijziging>
+                     <wijziging>
+                        <nr status="officieel">2.</nr>
+                        <wat>In het derde lid wordt na «over op» ingevoegd «een of meer van».</wat>
+                     </wijziging>
+                  </wijzig-lid>
+                  <wijzig-lid>
+                     <lidnr status="officieel">D</lidnr>
+                     <wat>Aan artikel 38r wordt een lid toegevoegd, luidende:</wat>
+                     <wijziging>
+                        <artikeltekst>
+                           <lid>
+                              <lidnr status="officieel">5.</lidnr>
+                              <al>Artikel 18a, derde lid, vijfde zin, is van overeenkomstige toepassing voor de situatie waarin een lager percentage per dienstjaar wordt toegepast dan de percentages, genoemd in de tabel in het eerste lid.</al>
+                           </lid>
+                        </artikeltekst>
+                     </wijziging>
+                  </wijzig-lid>
+               </wijziging>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">IV</nr>
+               </kop>
+               <wat type="wijziging">De Wet op de vennootschapsbelasting 1969 wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A.</lidnr>
+                  <wat>Artikel 8, vijfde lid, wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In de tweede zin wordt «belastbare loon in de zin van artikel 9 van de Wet op de loonbelasting 1964» vervangen door «loon waarover met toepassing van de artikelen 20a, 20b, 26 en 26b van de Wet op de loonbelasting 1964 belasting wordt geheven».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In de derde zin wordt «volzin» vervangen door «zin».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Aan artikel 23c wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">9.</lidnr>
+                           <al>Rechtsmiddelen tegen een beschikking als bedoeld in het zevende lid kunnen uitsluitend betrekking hebben op de grootte van het over te brengen bedrag voor zover dat niet eerder is vastgesteld.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>Aan artikel 23d wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">7.</lidnr>
+                           <al>Rechtsmiddelen tegen een beschikking als bedoeld in het vijfde lid kunnen uitsluitend betrekking hebben op de grootte van het over te brengen bedrag voor zover dat niet eerder is vastgesteld.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">D</lidnr>
+                  <wat>Aan artikel 23e wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">7.</lidnr>
+                           <al>Rechtsmiddelen tegen een beschikking als bedoeld in het vijfde lid kunnen uitsluitend betrekking hebben op de grootte van het over te brengen bedrag voor zover dat niet eerder is vastgesteld.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">V</nr>
+               </kop>
+               <wat type="wijziging">De Wet op de omzetbelasting 1968 wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>Aan artikel 11 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">9.</lidnr>
+                           <al>Bij algemene maatregel van bestuur kan worden bepaald dat de vrijstelling, bedoeld in het eerste lid, onderdeel f, in afwijking in zoverre van dat onderdeel, ook toepassing vindt ten aanzien van aldaar nader te bepalen ondernemers die winst beogen.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Aan artikel 25e worden drie leden toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">4.</lidnr>
+                           <al>De te verstrekken informatie bevat geen informatie die de ondernemer reeds eerder ingevolge artikel 25c, eerste lid, in samenhang met artikel 25d heeft verstrekt.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">5.</lidnr>
+                           <al>Indien het individuele nummer met het achtervoegsel «EX» wordt medegedeeld in het kalenderkwartaal dat volgt op het kalenderkwartaal waarin de voorafgaande kennisgeving is ingediend, verstrekt de ondernemer de informatie, bedoeld in het eerste lid, voor de periode vanaf de voorafgaande kennisgeving tot en met het einde van het kalenderkwartaal waarin de voorafgaande kennisgeving is ingediend.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">6.</lidnr>
+                           <al>De ondernemer verstrekt de informatie, bedoeld in het vijfde lid, op een door de inspecteur voorgeschreven wijze binnen één maand te rekenen vanaf het einde van het kalenderkwartaal waarin het individuele nummer met het achtervoegsel «EX» is medegedeeld.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>Aan hoofdstuk VI, afdeling 5, worden twee artikelen toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikel status="goed">
+                        <kop>
+                           <label>Artikel</label>
+                           <nr status="officieel">39bis</nr>
+                        </kop>
+                        <al>Een uitspraak van de inspecteur op het bezwaarschrift tegen of een rechterlijke uitspraak ten aanzien van een voldoening op aangifte kan leiden tot een teruggaaf van op aangifte voldane belasting of een teruggaaf van niet in aftrek gebrachte belasting als bedoeld in artikel 2.</al>
+                     </artikel>
+                     <artikel status="goed">
+                        <kop>
+                           <label>Artikel</label>
+                           <nr status="officieel">39ter</nr>
+                        </kop>
+                        <lid>
+                           <lidnr status="officieel">1.</lidnr>
+                           <al>Voor de toepassing van artikel 26, tweede lid, van de Algemene wet inzake rijksbelastingen en artikel 39bis wordt onder voldoening op aangifte mede verstaan een voldoening van nihil, mits de ondernemer de aangifte over het tijdvak tijdig heeft ingediend.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">2.</lidnr>
+                           <al>Bij een de voldoening van nihil vangt de termijn voor het instellen van bezwaar, bedoeld in artikel 22j, aanhef en onderdeel b, van de Algemene wet inzake rijksbelastingen, aan met ingang van de dag na afloop van de termijn, bedoeld in artikel 19, eerste lid, van die wet, in samenhang met het vierde lid van dat artikel.</al>
+                        </lid>
+                     </artikel>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">D</lidnr>
+                  <wat>In tabel I, onderdeel a, post 6, wordt «onderdelen a tot en met g» vervangen door «onderdelen a tot en met g en onderdeel i».</wat>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">VI</nr>
+               </kop>
+               <wat type="wijziging">De Wet belastingen op milieugrondslag wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>In artikel 22, eerste lid, onderdeel b, wordt «bijlage 1, tabel 1, van het Besluit stralingsbescherming» telkens vervangen door «bijlage 3, onderdeel B, tabel A, deel 1, van het Besluit basisveiligheidsnormen stralingsbescherming».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Aan hoofdstuk IV, afdeling 2, wordt een artikel toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikel status="goed">
+                        <kop>
+                           <label>Artikel</label>
+                           <nr status="officieel">24a</nr>
+                        </kop>
+                        <lid>
+                           <lidnr status="officieel">1.</lidnr>
+                           <al>Voor de toepassing van artikel 24, onderdeel b, stelt de kennisgever, indien hij niet in Nederland is gevestigd en aldaar geen vaste inrichting heeft, een fiscaal vertegenwoordiger aan. De fiscaal vertegenwoordiger treedt namens hem op en treedt in zijn plaats met betrekking tot alle rechten en verplichtingen die hij heeft inzake de belasting.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">2.</lidnr>
+                           <al>De fiscaal vertegenwoordiger is in het bezit van een daartoe door de inspecteur verstrekte vergunning.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">3.</lidnr>
+                           <al>Degene die een vergunning als fiscaal vertegenwoordiger wil verkrijgen, dient daartoe een verzoek in bij de inspecteur.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">4.</lidnr>
+                           <al>Bij het verzoek, bedoeld in het derde lid, wordt een verklaring overgelegd van degene aan wie de toestemming, bedoeld in artikel 23, eerste lid, onderdeel c, is verleend, waaruit blijkt dat deze degene die het verzoek indient, machtigt op te treden als zijn fiscaal vertegenwoordiger.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">5.</lidnr>
+                           <al>Bij algemene maatregel van bestuur worden nadere regels gesteld met betrekking tot de gegevens die het verzoek, bedoeld in het derde lid, moet bevatten alsmede met betrekking tot voorwaarden waaronder de vergunning wordt verleend, gewijzigd en ingetrokken.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">6.</lidnr>
+                           <al>Bij ministeriële regeling worden nadere regels gesteld ten behoeve van de uitvoering van dit artikel.</al>
+                        </lid>
+                     </artikel>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>In artikel 28, eerste lid, onderdeel c, wordt «Wet algemene bepalingen omgevingsrecht» vervangen door «Omgevingswet».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">D</lidnr>
+                  <wat>Artikel 47 wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>Het eerste lid, onderdeel p, vervalt, onder verlettering van de onderdelen q tot en met ad tot p tot en met ac.</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>Het vijfde lid vervalt, onder vernummering van het zesde tot en met achtste lid tot vijfde tot en met zevende lid.</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">E</lidnr>
+                  <wat>In artikel 56, eerste lid, onderdeel a, onder 2°, wordt «artikel 47, zevende lid» vervangen door «artikel 47, zesde lid».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">F</lidnr>
+                  <wat>In artikel 59c wordt «artikel 47, eerste lid, onderdelen v tot en met z» vervangen door «artikel 47, eerste lid, onderdelen u tot en met y».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">G</lidnr>
+                  <wat>In artikel 61a wordt «artikel 47, achtste lid, onderdeel b» vervangen door «artikel 47, zevende lid, onderdeel b».</wat>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">VII</nr>
+               </kop>
+               <wat type="wijziging">De Algemene douanewet wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>Artikel 1:33 wordt vernummerd tot artikel 1:37a en wordt ingevoegd voor artikel 1:38.</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Paragraaf 1.2.5, aanhef, komt te luiden:</wat>
+                  <wijziging>
+                     <wijzig-divisie soort="paragraaf" opmaak="default">
+                        <kop>
+                           <label>Paragraaf</label>
+                           <nr status="officieel">1.2.5</nr>
+                           <titel>Verstrekking van gegevens en inlichtingen.</titel>
+                        </kop>
+                     </wijzig-divisie>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>In artikel 8:2 wordt onder vernummering van het derde tot en met zevende lid tot vierde tot en met achtste lid een lid ingevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">3.</lidnr>
+                           <al>Indien de bedragen van een uitnodiging tot betaling en van een andere beschikking als bedoeld in het tweede lid op één aanslagbiljet zijn vermeld, wordt die beschikking voor de toepassing van de wettelijke voorschriften over bezwaar en beroep geacht onderdeel uit te maken van de uitnodiging tot betaling.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">VIII</nr>
+               </kop>
+               <wat type="wijziging">De Algemene wet inkomensafhankelijke regelingen wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>In artikel 7, zesde lid, wordt na «of een pleegkind is van de belanghebbende, van zijn partner, of van een medebewoner» ingevoegd «, of een persoon is voor wie de belanghebbende, zijn partner of een medebewoner in enig jaar een pleegvergoeding heeft ontvangen op grond van de Wet op de jeugdzorg of de Jeugdwet dan wel voor wie de belanghebbende, zijn partner of een medebewoner in enig jaar kinderbijslag heeft ontvangen op grond van de Algemene Kinderbijslagwet».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Artikel 13 wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In het eerste lid wordt na «belanghebbenden» ingevoegd «of partijen als bedoeld in artikel 38, eerste, vierde of negende lid,».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In het derde lid wordt na «groepen van belanghebbenden» ingevoegd «of partijen als bedoeld in artikel 38, eerste, vierde of negende lid,».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>Aan artikel 22 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">8.</lidnr>
+                           <al>Indien op grond van artikel 26, tweede lid, de beschikking tot terugvordering tot een lager bedrag is vastgesteld, wordt een daaropvolgend voorschot slechts uitbetaald voor zover het uit te betalen bedrag hoger is dan het bedrag waarmee de beschikking tot terugvordering is verlaagd.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">D</lidnr>
+                  <wat>Aan artikel 24 wordt een lid toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">4.</lidnr>
+                           <al>Indien op grond van artikel 26, tweede lid, de beschikking tot terugvordering tot een lager bedrag is vastgesteld, wordt een daaropvolgende tegemoetkoming slechts uitbetaald voor zover het uit te betalen bedrag hoger is dan het bedrag waarmee de beschikking tot terugvordering is verlaagd.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">VIIIA</nr>
+               </kop>
+               <wat type="wijziging">Na artikel 221 van de Gemeentewet wordt een artikel ingevoegd, luidende:</wat>
+               <wijziging>
+                  <artikel status="goed">
+                     <kop>
+                        <label>Artikel</label>
+                        <nr status="officieel">221a</nr>
+                     </kop>
+                     <lid>
+                        <lidnr status="officieel">1.</lidnr>
+                        <al>Ter zake van binnen de gemeente gelegen woningen als bedoeld in artikel 1, onderdeel a, van de Leegstandwet die voor een langere periode dan twaalf maanden leegstaan als bedoeld in artikel 1, onderdeel d, van die wet, kan door de gemeente, onder de naam leegstandbelasting, een belasting worden geheven van degenen die bij het begin van het kalenderjaar van deze woningen het genot hebben krachtens eigendom, bezit of beperkt recht.</al>
+                     </lid>
+                     <lid>
+                        <lidnr status="officieel">2.</lidnr>
+                        <al>De heffingsmaatstaf voor de leegstandbelasting wordt vastgesteld door de gemeente.</al>
+                     </lid>
+                  </artikel>
+               </wijziging>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">IX</nr>
+               </kop>
+               <wat type="wijziging">In de Provinciewet wordt artikel 222, derde lid, als volgt gewijzigd:</wat>
+               <wijziging>
+                  <nr status="officieel">1.</nr>
+                  <wat>In onderdeel b wordt «, c en f, en artikel 23a, eerste lid» vervangen door «en c».</wat>
+               </wijziging>
+               <wijziging>
+                  <nr status="officieel">2.</nr>
+                  <wat>In onderdeel c vervalt «, tweede lid,».</wat>
+               </wijziging>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">X</nr>
+               </kop>
+               <wat type="wijziging">De Algemene wet inzake rijksbelastingen wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>Artikel 3a wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In het eerste lid wordt «belastingplichtigen of inhoudingsplichtigen» vervangen door «belastingplichtigen, inhoudingsplichtigen, administratieplichtigen of algemeen nut beogende instellingen».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In het derde lid wordt «groepen van belastingplichtigen of inhoudingsplichtigen» vervangen door «groepen van belastingplichtigen inhoudingsplichtigen of administratieplichtigen, of algemeen nut beogende instellingen».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>In artikel 5b, tiende lid, vervalt «door grotere instellingen».</wat>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>Artikel 67c, vierde lid, komt te luiden:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">4.</lidnr>
+                           <al>Artikel 20, eerste lid, tweede zin, en tweede lid, is van overeenkomstige toepassing.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">D</lidnr>
+                  <wat>Artikel 67f, zesde lid, komt te luiden:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">6.</lidnr>
+                           <al>Artikel 20, eerste lid, tweede zin, en tweede lid, is van overeenkomstige toepassing.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XI</nr>
+               </kop>
+               <wat type="wijziging">De Invorderingswet 1990 wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>Artikel 7c wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In het eerste lid wordt na «belastingschuldigen» ingevoegd «of aansprakelijk gestelden».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In het derde lid wordt na «belastingschuldigen» ingevoegd «of aansprakelijk gestelden».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Artikel 25, achtste lid, wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In de aanhef wordt na «artikel 4.16, eerste lid, onderdeel h, van die wet» ingevoegd «, artikel 7.2, twintigste lid, van die wet».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In onderdeel b wordt «waarin de belastingschuldige de aandelen of winstbewijzen houdt, reserves aan de belastingschuldige heeft uitgedeeld» vervangen door «op de aandelen of winstbewijzen die aan het uitstel ten grondslag liggen, reserves heeft uitgedeeld».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C.</lidnr>
+                  <wat>Artikel 26 wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>In het vierde lid wordt na «dividendbelasting» ingevoegd «op de aandelen of winstbewijzen die aan het uitstel ten grondslag liggen».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In het vijfde lid, onderdeel c, wordt «belastingschuldige» vervangen door «aandeelhouder of houder van winstbewijzen».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">D</lidnr>
+                  <wat>Na artikel 34 wordt een artikel ingevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikel status="goed">
+                        <kop>
+                           <label>Artikel</label>
+                           <nr status="officieel">34a</nr>
+                        </kop>
+                        <lid>
+                           <lidnr status="officieel">1.</lidnr>
+                           <al>De hoogte van de aansprakelijkheid van de inlener voor de door de uitlener verschuldigde loonbelasting, sociale verzekeringspremies en omzetbelasting, bedoeld in artikel 34, eerste lid, of – ingeval doorlening plaatsvindt – voor de door de doorlener verschuldigde omzetbelasting, bedoeld in artikel 34, eerste lid, wordt vermoed per tijdvak 35 percent van het bedrag te zijn van de factuur die de uitlener, onderscheidenlijk de doorlener, de inlener ter zake van de geleverde prestatie of prestaties heeft doen toekomen. De hoogte van deze aansprakelijkheid wordt verminderd met het bedrag dat de inlener op de betreffende factuur heeft betaald door overmaking van dat bedrag naar de rekening van de uitlener, onderscheidenlijk doorlener, bedoeld in artikel 34, derde lid. Indien de som van de berekende aansprakelijkheid van de bij de ontvanger bekende inleners het openstaande bedrag van de aanslag over het betreffende belastingtijdvak overstijgt, vindt vermindering van de aansprakelijkheid van de inlener naar evenredigheid plaats. Bij toepassing van de vorige zin worden in de aanslag begrepen bestuurlijke boetes buiten beschouwing gelaten.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">2.</lidnr>
+                           <al>Voor de toepassing van het eerste lid en artikel 34 wordt degene die beschikt over een toelating voor het ter beschikking stellen van arbeidskrachten als bedoeld in artikel 12i, eerste lid, van de Wet allocatie arbeidskrachten door intermediairs vermoed een uitlener te zijn als bedoeld in artikel 34, eerste lid, vanaf de dag waarop de toelating is opgenomen in een openbaar register als bedoeld in artikel 12v, eerste lid, van de Wet allocatie arbeidskrachten door intermediairs. De vorige zin vindt toepassing met betrekking tot de belastingtijdvakken die zijn aanvangen voor de dag waarop het besluit tot intrekking van de toelating in werking is getreden als bedoeld in artikel 12n, eerste lid, van de Wet allocatie arbeidskrachten door intermediairs.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">3.</lidnr>
+                           <al>Bij ministeriële regeling worden nadere regels gesteld met betrekking tot de toepassing van het eerste lid.</al>
+                        </lid>
+                     </artikel>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">E</lidnr>
+                  <wat>In artikel 45, eerste lid, wordt «belastingschuldige de aandelen of winstbewijzen heeft vervreemd» vervangen door «aandelen of winstbewijzen die aan het uitstel van betaling ten grondslag liggen zijn vervreemd» en wordt «voor zover aandelen of winstbewijzen nadien zijn geschonken waarbij het uitstel op grond van artikel 25, achtste lid, onderdeel a, is voortgezet» vervangen door «voor zover voor de aandelen of winstbewijzen die nadien zijn geschonken het uitstel op grond van artikel 25, achtste lid, is voortgezet».</wat>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XII</nr>
+               </kop>
+               <wat type="wijziging">Overige fiscale maatregelen 2018 wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>Artikel XVII wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>Onderdeel C komt te luiden:</wat>
+                     <wijzig-lid>
+                        <lidnr status="officieel">C</lidnr>
+                        <wat>Artikel 23 wordt als volgt gewijzigd:</wat>
+                        <wijziging>
+                           <nr status="officieel">1.</nr>
+                           <wat>In het eerste lid wordt in de tabel «eigen massa» telkens vervangen door «massa rijklaar» en worden de getallen in de eerste en vierde kolom verhoogd met 100.</wat>
+                        </wijziging>
+                        <wijziging>
+                           <nr status="officieel">2.</nr>
+                           <wat>In het tweede lid, onderdeel a, wordt «eigen massa van 500 kg» vervangen door «massa rijklaar van 600 kg» en wordt «eigen massa van 600 kg» vervangen door «massa rijklaar van 700 kg». Voorts wordt «eigen massa van 700 kg» vervangen door «massa rijklaar van 800 kg» en wordt «eigen massa van 800 kg» vervangen door «massa rijklaar van 900 kg». Ten slotte wordt «eigen massa van 900 kg» vervangen door «massa rijklaar van 1.000 kg» en wordt «eigen massa boven 900 kg» vervangen door «massa rijklaar boven 1.000 kg».</wat>
+                        </wijziging>
+                        <wijziging>
+                           <nr status="officieel">3.</nr>
+                           <wat>In het tweede lid, onderdeel b, wordt «eigen massa van 500 kg» vervangen door «massa rijklaar van 600 kg» en wordt «eigen massa van 600 kg» vervangen door «massa rijklaar van 700 kg». Voorts wordt «eigen massa van 700 kg» vervangen door «massa rijklaar van 800 kg» en wordt «eigen massa van 800 kg» vervangen door «massa rijklaar van 900 kg». Ten slotte wordt «eigen massa van 900 kg» vervangen door «massa rijklaar van 1.000 kg» en wordt «eigen massa boven 900 kg» vervangen door «massa rijklaar boven 1.000 kg».</wat>
+                        </wijziging>
+                     </wijzig-lid>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">1a.</nr>
+                     <wat>Onderdeel D vervalt.</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>Onderdeel E komt te luiden:</wat>
+                     <wijzig-lid>
+                        <lidnr status="officieel">E</lidnr>
+                        <wat>In artikel 24a, eerste lid, wordt in de tabel «eigen massa» vervangen door «massa rijklaar» en worden de getallen in de eerste en vierde kolom verhoogd met 100.</wat>
+                     </wijzig-lid>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">3.</nr>
+                     <wat>Onderdeel F komt te luiden:</wat>
+                     <wijzig-lid>
+                        <lidnr status="officieel">F</lidnr>
+                        <wat>In artikel 24b, eerste lid, wordt in de tabel «eigen massa» telkens vervangen door «massa rijklaar» en worden de getallen in de eerste en vierde kolom verhoogd met 100.</wat>
+                     </wijzig-lid>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">4.</nr>
+                     <wat>Onderdeel G komt te luiden:</wat>
+                     <wijzig-lid>
+                        <lidnr status="officieel">G</lidnr>
+                        <wat>In artikel 25c, eerste lid, wordt in de tabel «eigen massa» telkens vervangen door «massa rijklaar» en worden de getallen in de eerste en vierde kolom verhoogd met 100.</wat>
+                     </wijzig-lid>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Artikel XIX komt te luiden:</wat>
+                  <wijziging>
+                     <wijzig-artikel status="goed">
+                        <kop>
+                           <label>ARTIKEL</label>
+                           <nr status="officieel">XIX</nr>
+                        </kop>
+                        <wat type="wijziging">Artikel 222 van de Provinciewet wordt als volgt gewijzigd:</wat>
+                        <wijziging>
+                           <nr status="officieel">1.</nr>
+                           <wat>In het tweede lid vervalt «voor de belastingtijdvakken die na 31 december 2011 aanvangen».</wat>
+                        </wijziging>
+                        <wijziging>
+                           <nr status="officieel">2.</nr>
+                           <wat>Het derde lid komt te luiden:</wat>
+                           <artikeltekst>
+                              <lid>
+                                 <lidnr status="officieel">3.</lidnr>
+                                 <al>Voor de berekening van het aan opcenten verschuldigde bedrag wordt uitgegaan van de volgende tarieven voor de motorrijtuigenbelasting:</al>
+                                 <lijst type="expliciet" nummerbreedte="2-cijferig" start="1" level="single"
+                                        nr-sluiting=".">
+                                    <li>
+                                       <li.nr>a.</li.nr>
+                                       <al>voor personenauto’s:</al>
+                                       <table tabstyle="xml2" frame="topbot" pgwide="1" rowsep="0" colsep="0">
+                                          <tgroup tgroupstyle="xml2" cols="4" char="" charoff="50" align="left">
+                                             <colspec colnum="1" colname="col1" colwidth="25*"/>
+                                             <colspec colnum="2" colname="col2" colwidth="25*" align="right"/>
+                                             <colspec colnum="3" colname="col3" colwidth="25*" align="right"/>
+                                             <colspec colnum="4" colname="col4" colwidth="25*" align="right"/>
+                                             <thead valign="bottom">
+                                                <row rowsep="1">
+                                                   <entry colsep="0" valign="top" align="left" colname="col1" morerows="0" rotate="0">
+                                                      <al>
+                                                         <nadruk type="halfvet">bij een massa rijklaar in kilogrammen van</nadruk>
+                                                      </al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="top" align="right" colname="col2" morerows="0" rotate="0">
+                                                      <al>
+                                                         <nadruk type="halfvet">over een tijdvak van drie maanden</nadruk>
+                                                      </al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="top" align="right" colname="col3" morerows="0" rotate="0">
+                                                      <al>
+                                                         <nadruk type="halfvet">vermeerderd met</nadruk>
+                                                      </al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="top" align="right" colname="col4" morerows="0" rotate="0">
+                                                      <al>
+                                                         <nadruk type="halfvet">per 100 kg massa rijklaar boven</nadruk>
+                                                      </al>
+                                                   </entry>
+                                                </row>
+                                             </thead>
+                                             <tbody valign="top">
+                                                <row rowsep="0">
+                                                   <entry colsep="0" valign="top" align="left" colname="col1" morerows="0" rotate="0">
+                                                      <al>600 of minder</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col2" morerows="0" rotate="0">
+                                                      <al>€ 14,50</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col3" morerows="0" rotate="0"/>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col4" morerows="0" rotate="0"/>
+                                                </row>
+                                                <row rowsep="0">
+                                                   <entry colsep="0" valign="top" align="left" colname="col1" morerows="0" rotate="0">
+                                                      <al>700</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col2" morerows="0" rotate="0">
+                                                      <al>€ 17,33</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col3" morerows="0" rotate="0"/>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col4" morerows="0" rotate="0"/>
+                                                </row>
+                                                <row rowsep="0">
+                                                   <entry colsep="0" valign="top" align="left" colname="col1" morerows="0" rotate="0">
+                                                      <al>800</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col2" morerows="0" rotate="0">
+                                                      <al>€ 20,40</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col3" morerows="0" rotate="0"/>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col4" morerows="0" rotate="0"/>
+                                                </row>
+                                                <row rowsep="0">
+                                                   <entry colsep="0" valign="top" align="left" colname="col1" morerows="0" rotate="0">
+                                                      <al>900</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col2" morerows="0" rotate="0">
+                                                      <al>€ 26,98</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col3" morerows="0" rotate="0"/>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col4" morerows="0" rotate="0"/>
+                                                </row>
+                                                <row rowsep="0">
+                                                   <entry colsep="0" valign="top" align="left" colname="col1" morerows="0" rotate="0">
+                                                      <al>1.000</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col2" morerows="0" rotate="0">
+                                                      <al>€ 34,12</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col3" morerows="0" rotate="0"/>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col4" morerows="0" rotate="0"/>
+                                                </row>
+                                                <row rowsep="0">
+                                                   <entry colsep="0" valign="top" align="left" colname="col1" morerows="0" rotate="0">
+                                                      <al>1.100 en meer</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col2" morerows="0" rotate="0">
+                                                      <al>€ 45,81</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col3" morerows="0" rotate="0">
+                                                      <al>€ 11,68</al>
+                                                   </entry>
+                                                   <entry colsep="0" valign="bottom" align="right" colname="col4" morerows="0" rotate="0">
+                                                      <al>1.100 kg</al>
+                                                   </entry>
+                                                </row>
+                                             </tbody>
+                                          </tgroup>
+                                       </table>
+                                       <al>met dien verstande dat:</al>
+                                       <?xpp qa?><?xpp lead;-1?><lijst type="expliciet" start="1" level="single" nr-sluiting=".">
+                                          <li>
+                                             <li.nr>1°.</li.nr>
+                                             <al>dit tarief voor motorrijtuigen als bedoeld in artikel 23a van de Wet op de motorrijtuigenbelasting 1994 wordt gedeeld door twee;</al>
+                                          </li>
+                                          <li>
+                                             <li.nr>2°.</li.nr>
+                                             <al>dit tarief voor motorrijtuigen als bedoeld in artikel 23b, eerste lid, van de Wet op de motorrijtuigenbelasting 1994 wordt gedeeld door 10 en vermenigvuldigd met zeven en een half;</al>
+                                          </li>
+                                          <li>
+                                             <li.nr>3°.</li.nr>
+                                             <al>dit tarief voor motorrijtuigen als bedoeld in artikel 30, eerste lid, onderdelen b en c, van de Wet op de motorrijtuigenbelasting 1994 wordt gedeeld door vier;</al>
+                                          </li>
+                                       </lijst>
+                                    </li>
+                                    <li>
+                                       <li.nr>b.</li.nr>
+                                       <al>voor motorrijwielen: € 7,80; </al>
+                                    </li>
+                                    <li>
+                                       <li.nr>c.</li.nr>
+                                       <al>voor een kenteken als bedoeld in artikel 37, derde lid, van de Wegenverkeerswet 1994: € 45,81.</al>
+                                    </li>
+                                 </lijst>
+                              </lid>
+                           </artikeltekst>
+                        </wijziging>
+                        <wijziging>
+                           <nr status="officieel">3.</nr>
+                           <wat>Na het derde lid wordt, onder vernummering van het vierde tot en met zesde lid tot vijfde tot en met zevende lid, een lid ingevoegd, luidende:</wat>
+                           <artikeltekst>
+                              <lid>
+                                 <lidnr status="officieel">4.</lidnr>
+                                 <al>Indien de hoofdsom en de provinciale opcenten zonder toepassing van artikel 84a, tweede lid, van de Wet op de motorrijtuigenbelasting 1994 samen meer bedragen dan het maximum, bedoeld in dat tweede lid, wordt voor de berekening van de provinciale opcenten, het maximum verminderd met de hoofdsom, waarbij het aandeel van de hoofdsom ten hoogste het genoemde maximum kan bedragen.</al>
+                              </lid>
+                           </artikeltekst>
+                        </wijziging>
+                        <wijziging>
+                           <nr status="officieel">4.</nr>
+                           <wat>In het vijfde lid (nieuw) wordt «Vanaf 1 januari 2013 wordt bij het begin van het kalenderjaar» vervangen door «Bij het begin van het kalenderjaar wordt».</wat>
+                        </wijziging>
+                     </wijzig-artikel>
+                  </wijziging>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XIII</nr>
+               </kop>
+               <wat type="wijziging">Overige fiscale maatregelen 2020 wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>Artikel II wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>Onderdeel A wordt als volgt gewijzigd:</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">a.</nr>
+                     <wat>In het in onderdeel 2 opgenomen artikel 13, eerste lid, wordt «Een belanghebbende heeft» vervangen door «In afwijking van artikel 2:8 van de Algemene wet bestuursrecht heeft een belanghebbende».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">b.</nr>
+                     <wat>In het in onderdeel 3 opgenomen artikel 13, derde lid, wordt «Bij ministeriële regeling kunnen» vervangen door «In afwijking van de artikelen 2:7, tweede lid, en 2:8 van de Algemene wet bestuursrecht kunnen bij ministeriële regeling».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In onderdeel B wordt in het opgenomen artikel 13a, eerste lid, «Bij ministeriële regeling kunnen berichten, groepen van belanghebbenden» vervangen door «In afwijking van artikel 2:7, tweede lid, van de Algemene wet bestuursrecht kunnen bij ministeriële regeling berichten, groepen van belanghebbenden of partijen als bedoeld in artikel 38, eerste, vierde of negende lid,» en wordt na «een belanghebbende» ingevoegd «of een partij als bedoeld in artikel 38, eerste, vierde of negende lid,».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Artikel XI wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>Onderdeel A wordt als volgt gewijzigd:</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">a.</nr>
+                     <wat>In het in onderdeel 1 opgenomen artikel 3a, eerste lid, wordt «Een belastingplichtige of inhoudingsplichtige heeft» vervangen door «In afwijking van artikel 2:8 van de Algemene wet bestuursrecht heeft een belastingplichtige, inhoudingsplichtige of algemeen nut beogende instelling».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">b.</nr>
+                     <wat>In het in onderdeel 2 opgenomen artikel 3a, derde lid, wordt «Bij ministeriële regeling kunnen» vervangen door «In afwijking van de artikelen 2:7, tweede lid, en 2:8 van de Algemene wet bestuursrecht kunnen bij ministeriële regeling» en wordt «of inhoudingsplichtigen» vervangen door «, inhoudingsplichtigen, algemeen nut beogende instellingen». Voorts wordt «een belastingplichtige of inhoudingsplichtige» vervangen door «een belastingplichtige, inhoudingsplichtige of algemeen nut beogende instelling».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In onderdeel B wordt in het opgenomen artikel 3b, eerste lid, «Bij ministeriële regeling kunnen berichten, groepen van belastingplichtigen of inhoudingsplichtigen» vervangen door «In afwijking van artikel 2:7, tweede lid, van de Algemene wet bestuursrecht kunnen bij ministeriële regeling berichten, groepen van belastingplichtigen, inhoudingsplichtigen, administratieplichtigen of algemeen nut beogende instellingen» en wordt «belastingplichtige of inhoudingsplichtige» vervangen door «belastingplichtige, inhoudingsplichtige, administratieplichtige of een algemeen nut beogende instelling».</wat>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>Artikel XII wordt als volgt gewijzigd:</wat>
+                  <wijziging>
+                     <nr status="officieel">1.</nr>
+                     <wat>Onderdeel A wordt als volgt gewijzigd:</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">a.</nr>
+                     <wat>In het in onderdeel 1 opgenomen artikel 7c, eerste lid, wordt «Een belastingschuldige heeft» vervangen door «In afwijking van artikel 2:8 van de Algemene wet bestuursrecht heeft een belastingschuldige».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">b.</nr>
+                     <wat>In het in onderdeel 2 opgenomen artikel 7c, derde lid, wordt «Bij ministeriële regeling kunnen» vervangen door «In afwijking van de artikelen 2:7, tweede lid, en 2:8 van de Algemene wet bestuursrecht kunnen bij ministeriële regeling».</wat>
+                  </wijziging>
+                  <wijziging>
+                     <nr status="officieel">2.</nr>
+                     <wat>In onderdeel B wordt in het opgenomen artikel 7d, eerste lid, «Bij ministeriële regeling kunnen berichten, groepen van belastingschuldigen» vervangen door «In afwijking van artikel 2:7, tweede lid, van de Algemene wet bestuursrecht kunnen bij ministeriële regeling berichten, groepen van belastingschuldigen of aansprakelijk gestelden» en wordt na «een belanghebbende» ingevoegd «of aansprakelijk gestelde».</wat>
+                  </wijziging>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XIV</nr>
+               </kop>
+               <wat type="wijziging">De Wet compensatie wegens selectie aan de poort wordt als volgt gewijzigd:</wat>
+               <wijzig-lid>
+                  <lidnr status="officieel">A</lidnr>
+                  <wat>In artikel 1 wordt in de alfabetische volgorde ingevoegd:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <definitielijst plaatsing="inline" type="ongemarkeerd" nr-sluiting=".">
+                           <definitie-item>
+                              <term>nabestaande:</term>
+                              <definitie>
+                                 <lijst type="expliciet" nummerbreedte="2-cijferig" start="1" level="single"
+                                        nr-sluiting=".">
+                                    <li>
+                                       <li.nr>a.</li.nr>
+                                       <al>de partner, bedoeld in artikel 5a van de Algemene wet inzake rijksbelastingen, van de belanghebbende op het moment dat die belanghebbende is komen te overlijden;</al>
+                                    </li>
+                                    <li>
+                                       <li.nr>b.</li.nr>
+                                       <al>bij ontstentenis van de onder a bedoelde persoon, het kind, zijnde bloedverwant of aanverwant in de neergaande lijn, van de belanghebbende;.</al>
+                                    </li>
+                                 </lijst>
+                              </definitie>
+                           </definitie-item>
+                        </definitielijst>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">B</lidnr>
+                  <wat>Na artikel 2 wordt een artikel ingevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikel status="goed">
+                        <kop>
+                           <label>Artikel</label>
+                           <nr status="officieel">2a</nr>
+                           <titel>Toekenning bij overlijden belanghebbende</titel>
+                        </kop>
+                        <lid>
+                           <lidnr status="officieel">1.</lidnr>
+                           <al>De inspecteur kent de compensatie, bedoeld in artikel 2, eerste, tweede en derde lid, ambtshalve toe aan de nabestaanden, indien de belanghebbende is overleden voordat de compensatie waarop deze belanghebbende recht zou hebben bij leven aan hem bij voor bezwaar vatbare beschikking is toegekend.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">2.</lidnr>
+                           <al>Indien meerdere kinderen op grond van het eerste lid aanspraak maken op de compensatie, wordt het bedrag van de compensatie verdeeld naar evenredigheid van het aantal kinderen dat in aanmerking komt voor die compensatie.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">3.</lidnr>
+                           <al>Nabestaanden die niet bekend zijn bij de inspecteur kunnen een gemotiveerde aanvraag doen tot toekenning van de compensatie.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">4.</lidnr>
+                           <al>De aanvraag wordt voor 1 januari 2027 ingediend.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">5.</lidnr>
+                           <al>De inspecteur beslist op de aanvraag binnen een termijn van zes weken na ontvangst van de aanvraag. Deze termijn kan eenmaal met maximaal zes weken worden verlengd.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">6.</lidnr>
+                           <al>Bij toekenning van de compensatie aan een nabestaande als bedoeld in het derde lid is de hoogte van de compensatie gelijk aan het bedrag dat aan een andere nabestaande van de overledene op grond van het eerste en tweede, onderscheidenlijk dit lid, is toegekend. Indien bij toepassing van dit lid nog geen compensatie is toegekend aan een nabestaande van de overledene op grond van het eerste en tweede, onderscheidenlijk dit lid, wordt het bedrag van de compensatie naar evenredigheid verdeeld over de nabestaanden die op grond van het eerste lid in aanmerking komen en waarbij de tegemoetkoming nog niet aan die nabestaanden is toegekend en de nabestaanden die op grond van het derde lid een aanvraag tot toekenning van de compensatie hebben gedaan en de inspecteur op die aanvragen nog geen besluit heeft genomen.</al>
+                        </lid>
+                     </artikel>
+                  </wijziging>
+               </wijzig-lid>
+               <wijzig-lid>
+                  <lidnr status="officieel">C</lidnr>
+                  <wat>Aan artikel 6 worden twee leden toegevoegd, luidende:</wat>
+                  <wijziging>
+                     <artikeltekst>
+                        <lid>
+                           <lidnr status="officieel">3.</lidnr>
+                           <al>De uitbetaling van de compensatie, bedoeld in artikel 2, eerste, tweede en derde lid, aan een nabestaande vindt plaats op een daartoe door die nabestaande bestemde bankrekening die op diens naam staat, binnen zes weken nadat de compensatie is toegekend en het bankrekeningnummer van de nabestaande bij de inspecteur bekend is geworden. Indien de nabestaande minderjarig is, vindt de uitbetaling plaats op een bankrekening die daartoe is bestemd door diens wettelijke vertegenwoordiger en die op naam staat van de nabestaande of diens wettelijke vertegenwoordiger.</al>
+                        </lid>
+                        <lid>
+                           <lidnr status="officieel">4.</lidnr>
+                           <al>De inspecteur betaalt de compensatie, bedoeld in artikel 2, eerste, tweede en derde lid, niet uit aan een nabestaande als het bankrekeningnummer van de nabestaande niet binnen zes weken na toekenning van de compensatie aan deze nabestaande bij de inspecteur bekend is geworden.</al>
+                        </lid>
+                     </artikeltekst>
+                  </wijziging>
+               </wijzig-lid>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XV</nr>
+               </kop>
+               <wat type="wijziging">In artikel XLVIII van het Belastingplan 2025 wordt «artikel 222, derde lid, onderdeel d» vervangen door «artikel 222, derde lid, onderdeel a, onder 2°».</wat>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XVI</nr>
+               </kop>
+               <wat type="wijziging">In de Wet aanpak fraude toeslagen en fiscaliteit vervalt artikel II, onderdelen D, F en G.</wat>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XVIA</nr>
+               </kop>
+               <wat type="wijziging">In de Pensioenwet wordt in artikel 16, eerste lid, onderdeel d, «het wezenpensioen wordt uitgekeerd tot het kind 25 jaar wordt» vervangen door «het kind aanspraak maakt op wezenpensioen tot het kind 25 jaar wordt en dat het wezenpensioen wordt uitgekeerd tot en met de kalendermaand waarin het kind 25 jaar wordt».</wat>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XVIB</nr>
+               </kop>
+               <wat type="wijziging">In de Wet verplichte beroepspensioenregeling wordt in artikel 32, eerste lid, onderdeel d, «het wezenpensioen wordt uitgekeerd tot het kind 25 jaar wordt» vervangen door «het kind aanspraak maakt op wezenpensioen tot het kind 25 jaar wordt en dat het wezenpensioen wordt uitgekeerd tot en met de kalendermaand waarin het kind 25 jaar wordt».</wat>
+            </wijzig-artikel>
+            <wijzig-artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XVII</nr>
+               </kop>
+               <wat type="wijziging">Aan een op basis van artikel III, onderdeel B, ingevolge artikel 18g, tweede lid, aanhef en onderdelen d en e, van de Wet op de loonbelasting 1964 vast te stellen algemene maatregel van bestuur kan terugwerkende kracht worden verleend tot en met 1 juli 2023.</wat>
+            </wijzig-artikel>
+            <artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XVIII</nr>
+               </kop>
+               <lid>
+                  <lidnr status="officieel">1.</lidnr>
+                  <al>Deze wet treedt in werking met ingang van 1 januari 2026, met dien verstande dat:</al>
+                  <lijst type="expliciet" nummerbreedte="2-cijferig" start="1" level="single"
+                         nr-sluiting=".">
+                     <li>
+                        <li.nr>a.</li.nr>
+                        <al>artikel I, onderdeel H, onder 1, terugwerkt tot en met 1 januari 2023;</al>
+                     </li>
+                     <li>
+                        <li.nr>b.</li.nr>
+                        <al>artikel I, onderdeel I, en artikel III, onderdelen aA, cA en A, terugwerken tot en met 1 juli 2023;</al>
+                     </li>
+                     <li>
+                        <li.nr>c.</li.nr>
+                        <al>artikel I, onderdelen C en J, onder 2, terugwerkt tot en met 25 april 2025;</al>
+                     </li>
+                     <li>
+                        <li.nr>d.</li.nr>
+                        <al>artikel IV voor het eerst toepassing vindt met betrekking tot boekjaren die aanvangen op of na 1 januari 2026;</al>
+                     </li>
+                     <li>
+                        <li.nr>e.</li.nr>
+                        <al>artikel VI, onderdeel A, terugwerkt tot en met 6 februari 2018;</al>
+                     </li>
+                     <li>
+                        <li.nr>f.</li.nr>
+                        <al>artikel VI, onderdeel C, terugwerkt tot en met 1 januari 2024;</al>
+                     </li>
+                     <li>
+                        <li.nr>g.</li.nr>
+                        <al>artikel X, onderdelen C en D, voor het eerst toepassing vindt op beboetbare gedragingen die zijn begaan op of na 1 januari 2026.</al>
+                     </li>
+                  </lijst>
+               </lid>
+               <lid>
+                  <lidnr status="officieel">2.</lidnr>
+                  <al>In afwijking van het eerste lid treden de artikelen I, onderdeel O, VIIIA en XV in werking op een bij koninklijk besluit te bepalen tijdstip.</al>
+               </lid>
+               <lid>
+                  <lidnr status="officieel">3.</lidnr>
+                  <al>In afwijking van het eerste lid treedt artikel XI, onderdeel D, in werking op het tijdstip waarop het bij koninklijke boodschap van 6 oktober 2023 ingediende voorstel van wet tot wijziging van de Wet allocatie arbeidskrachten door intermediairs en enige andere wetten in verband met de invoering van regels voor het verlenen van toelating voor het ter beschikking stellen van arbeidskrachten (Wet toelating terbeschikkingstelling van arbeidskrachten) (Kamerstukken <dossierref dossier="36446">36 446</dossierref>) tot wet is of wordt verheven en die wet in werking treedt, met dien verstande dat het in artikel XI, onderdeel D, van deze wet opgenomen artikel 34a, eerste lid, van de Invorderingswet 1990 eerst toepassing vindt met betrekking tot belastingtijdvakken die zijn aangevangen op of na dat tijdstip.</al>
+               </lid>
+               <lid>
+                  <lidnr status="officieel">4.</lidnr>
+                  <al>In afwijking van het eerste lid treedt artikel XIII in werking met ingang van de dag waarop artikel I, onderdeel D, van de Wet modernisering elektronisch bestuurlijk verkeer in werking treedt.</al>
+               </lid>
+            </artikel>
+            <artikel status="goed">
+               <kop>
+                  <label>ARTIKEL</label>
+                  <nr status="officieel">XIX</nr>
+               </kop>
+               <al>Deze wet wordt aangehaald als: Fiscale verzamelwet 2026.</al>
+            </artikel>
+         </wettekst>
+         <wetsluiting status="goed">
+            <slotformulering>
+               <al>Lasten en bevelen dat deze in het Staatsblad zal worden geplaatst en dat alle ministeries, autoriteiten, colleges en ambtenaren die zulks aangaat, aan de nauwkeurige uitvoering de hand zullen houden.</al>
+            </slotformulering>
+            <histnoot type="parlementair">
+               <al>Kamerstuk <dossierref dossier="36735">36 735</dossierref>
+               </al>
+            </histnoot>
+            <gegeven>
+               <label>Gegeven te </label>
+               <dagtekening>
+                  <plaats>’s-Gravenhage,</plaats>
+                  <datum isodatum="2025-12-04">4 december 2025</datum>
+               </dagtekening>
+               <koning>Willem-Alexander</koning>
+            </gegeven>
+            <ondertekening>
+               <functie>De Staatssecretaris van Financiën,</functie>
+               <naam>
+                  <voornaam>E.H.J.</voornaam>
+                  <achternaam>Heijnen</achternaam>
+               </naam>
+            </ondertekening>
+            <ondertekening>
+               <functie>De Staatssecretaris van Financiën,</functie>
+               <naam>
+                  <voornaam>S.Th.P.H.</voornaam>
+                  <achternaam>Palmen-Schlangen</achternaam>
+               </naam>
+            </ondertekening>
+            <uitgifte>
+               <datum isodatum="2025-12-12">Uitgegeven de <nadruk type="cur">twaalfde</nadruk> december 2025</datum>
+               <ondertekening>
+                  <functie>De Minister van Justitie en Veiligheid,</functie>
+		                <naam>
+                     <voornaam>F. van</voornaam>
+                     <achternaam>Oosten</achternaam>
+                  </naam>
+		             </ondertekening>
+            </uitgifte>
+         </wetsluiting>
+      </wet-besluit>
+   </staatsblad>
+</officiele-publicatie>
