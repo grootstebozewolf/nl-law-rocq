@@ -32,7 +32,9 @@ Proof. discriminate. Qed.
 (** Under the amended sentence the leftover words are absent, so the
     reading that attached them has nothing to attach.  The amended rule
     is the reading that ignores the leftover words. *)
-Definition ikv_nieuw (g : ikv_geval) : bool := ikv_negeer_restant g.
+(** Proposed lid 6: the leftover words are gone, so the alternative
+    route is the route of the sentence written by the amending act. *)
+Definition ikv_nieuw (g : ikv_geval) : bool := ikv_met true g.
 
 (** ** The QEX is resolved: Lena qualifies. *)
 
@@ -55,7 +57,7 @@ Theorem ikv_nieuw_gelijk_hecht_buiten_alternatieve_route :
     ikv_nieuw g = ikv_hecht_restant eisen g.
 Proof.
   intros eisen g H.
-  unfold ikv_nieuw, ikv_negeer_restant, ikv_hecht_restant.
+  unfold ikv_nieuw, ikv_hecht_restant, ikv_met.
   destruct (ikv_basis g) as [b|].
   - reflexivity.
   - exfalso. apply H. reflexivity.
@@ -66,7 +68,7 @@ Theorem ikv_nieuw_zonder_voorwaarden : forall g,
   ikv_inwoner_en_belast g && ikv_inkomen_voorwaarde g = false ->
   ikv_nieuw g = false.
 Proof.
-  intros g H. unfold ikv_nieuw, ikv_negeer_restant, ikv_basis.
+  intros g H. unfold ikv_nieuw, ikv_met, ikv_basis.
   rewrite H. reflexivity.
 Qed.
 
@@ -78,6 +80,6 @@ Theorem ikv_nieuw_zonder_verzoek : forall g,
   ikv_inspecteur_verzoekt g = false ->
   ikv_nieuw g = true.
 Proof.
-  intros g H1 H2 H3. unfold ikv_nieuw, ikv_negeer_restant, ikv_basis.
+  intros g H1 H2 H3. unfold ikv_nieuw, ikv_met, ikv_basis.
   rewrite H1, H2, H3. reflexivity.
 Qed.

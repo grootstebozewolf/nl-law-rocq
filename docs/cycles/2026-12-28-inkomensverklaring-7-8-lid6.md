@@ -69,7 +69,21 @@ Effect (`theories/InkomensverklaringRestantWijziging.v`, proved in Rocq):
 Lint (`make lint`, `docs/cycles/lint.tsv`): 5/5 OK for this cycle, 117/117 OK in total.
 Art. 7.8 lid 6 exists. The words to be deleted, "aan de inhoud en de vormgeving van de inkomensverklaring", occur verbatim once in lid 6 of 2026-02-21_0 and of 2026-01-01_1. "is voldaan aan de inhoud en de vormgeving van de inkomensverklaring" occurs once, so the deletion leaves "is voldaan." Lid 6 refers to "de eerste zin, aanhef en onderdelen a of b"; onderdelen a and b of lid 6 exist. Lid 7 exists and refers to "het zesde lid". No article, lid or onderdeel is inserted or renumbered. The leading space in the quoted deletion is the space before "aan"; it is not part of the lint anchor.
 
+## Refactor
+
+The two readings and the proposed rule are now instances of one scheme,
+`ikv_met`, in `theories/InkomensverklaringRestant.v`. Its parameter
+`route_open` says whether the alternative route of the last sentence can
+succeed. The reading that ignores the leftover words, and the proposed
+lid 6 in `theories/InkomensverklaringRestantWijziging.v`, are the instance
+with `route_open = true`. The reading that attaches the leftover words is
+the instance whose `route_open` is whether content-and-form requirements
+exist. No theorem statement changed: `make statements-diff BASE=5a7634e`
+reports all 958 statements of the Green commit unchanged (958 now).
+
 ## What was and was not checked
 
 * Parliamentary history: Kamerstukken II 2024/25, 36 735, nr. 3 (memorie van toelichting) and nr. 4 (advies Afdeling advisering Raad van State) were read on the inkomensverklaring. The MvT says the statement is no longer a precondition unless the inspector asks, that the inspector may allow other proof that the conditions of the KBB scheme are met, and that the delegation and the provision based on it lapse. It does not discuss the leftover words. Other Kamerstukken of the dossier were not read in full. Case law was not checked.
 * Belastingdienst practice on the leftover words was not checked.
+* Statute quotes: the 2026 lid 6 quote is verbatim in consolidation 2026-02-21_0; the 2025 quote is verbatim in consolidation 2025-08-25_2 (`make quotes`).
+* Provenance: the QEX and the fix are proved in Rocq; the attaching reading of the leftover words, the amending act, and the parliamentary explanation are reading; the statute quotes, the comparison of the amending instruction with the consolidation, and the lint are second reading.

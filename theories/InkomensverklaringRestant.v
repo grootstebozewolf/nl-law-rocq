@@ -111,23 +111,25 @@ Definition ikv_basis (g : ikv_geval) : option bool :=
 Definition ikv_andere_route (g : ikv_geval) : bool :=
   ikv_inspecteur_biedt_andere_wijze g && ikv_andere_wijze_aannemelijk g.
 
-(** Reading that ignores the leftover words: the last sentence allows
-    other proof of the conditions of the first sentence. *)
-Definition ikv_negeer_restant (g : ikv_geval) : bool :=
+(** Shared scheme.  [route_open] says whether the alternative route of
+    the last sentence can succeed.  Outside that route the first sentence
+    and the request rule decide. *)
+Definition ikv_met (route_open : bool) (g : ikv_geval) : bool :=
   match ikv_basis g with
   | Some b => b
-  | None => ikv_andere_route g
+  | None => route_open && ikv_andere_route g
   end.
+
+(** Reading that ignores the leftover words: the last sentence allows
+    other proof of the conditions of the first sentence. *)
+Definition ikv_negeer_restant (g : ikv_geval) : bool := ikv_met true g.
 
 (** Reading that attaches the leftover words: the other proof must show
     compliance with requirements on content and form of the statement.
     [inhoud_vorm_eisen_bestaan] records whether such requirements exist.
     Onderdeel N removed the delegation under which they could be set. *)
 Definition ikv_hecht_restant (inhoud_vorm_eisen_bestaan : bool) (g : ikv_geval) : bool :=
-  match ikv_basis g with
-  | Some b => b
-  | None => inhoud_vorm_eisen_bestaan && ikv_andere_route g
-  end.
+  ikv_met inhoud_vorm_eisen_bestaan g.
 
 (** Reading of the amending act: the delegation "kunnen eisen worden
     gesteld aan de inhoud en de vormgeving" was removed, so no such
@@ -157,7 +159,7 @@ Theorem ikv_lezingen_verschillen_alleen_op_alternatieve_route :
     ikv_basis g = None /\ ikv_andere_route g = true.
 Proof.
   intros g _ H.
-  unfold ikv_negeer_restant, ikv_hecht_restant in H.
+  unfold ikv_negeer_restant, ikv_hecht_restant, ikv_met in H.
   destruct (ikv_basis g) as [b|].
   - exfalso. apply H. reflexivity.
   - split; [reflexivity|].
