@@ -57,23 +57,32 @@ Inductive cg_rol : Type :=
 | cg_bewijs           (** evidence rule for gifts in kind; no deduction maximum *)
 | cg_geen.
 
+(** The role of each lid of art. 6.39, given the lid that contains the
+    partner rule and the lid that contains the evidence rule (if any).
+    Lid 1 states the maximum in both versions. *)
+Definition cg_rol_met (partnerlid : cg_lid) (bewijslid : option cg_lid)
+    (l : cg_lid) : cg_rol :=
+  let eqb (x y : cg_lid) :=
+    match x, y with
+    | cg_L1, cg_L1 | cg_L2, cg_L2 | cg_L3, cg_L3
+    | cg_L4, cg_L4 | cg_L5, cg_L5 => true
+    | _, _ => false
+    end in
+  if eqb l cg_L1 then cg_maximum
+  else if eqb l partnerlid then cg_partnermaximum
+  else match bewijslid with
+       | Some b => if eqb l b then cg_bewijs else cg_geen
+       | None => cg_geen
+       end.
+
 (** Art. 6.39 on 31 December 2023: lid 2 was the partner rule. *)
 Definition cg_rol_2023 (l : cg_lid) : cg_rol :=
-  match l with
-  | cg_L1 => cg_maximum
-  | cg_L2 => cg_partnermaximum
-  | _ => cg_geen
-  end.
+  cg_rol_met cg_L2 None l.
 
 (** Art. 6.39 from 1 January 2024: lid 2 is the evidence rule, lid 4 the
     partner rule. *)
 Definition cg_rol_2026 (l : cg_lid) : cg_rol :=
-  match l with
-  | cg_L1 => cg_maximum
-  | cg_L2 => cg_bewijs
-  | cg_L4 => cg_partnermaximum
-  | _ => cg_geen
-  end.
+  cg_rol_met cg_L4 (Some cg_L2) l.
 
 (** The two leden of art. 6.39 named by art. 6.39a lid 3: the first for
     the increase of art. 6.39a lid 1, the second for that of lid 2. *)
@@ -111,13 +120,15 @@ Definition cg_gekozen (refs : cg_lid * cg_lid) (g : cg_geval) : cg_lid :=
 Definition cg_aftrek (g : cg_geval) (maximum : Q) : Q :=
   Qmin (Qmax 0 (cg_gift g + cg_verhoging g - cg_drempel g)) maximum.
 
+(** The maximum, with or without the increase of art. 6.39a lid 3. *)
+Definition cg_maximum_met (verhoogd : bool) (g : cg_geval) : Q :=
+  if verhoogd then cg_basismaximum g + cg_verhoging g else cg_basismaximum g.
+
 (** The paired reading: the case's maximum is increased when the lid that
     art. 6.39a lid 3 names for that case holds that maximum. *)
 Definition cg_maximum_gepaard (rol : cg_lid -> cg_rol)
     (refs : cg_lid * cg_lid) (g : cg_geval) : Q :=
-  if cg_past rol (cg_partner g) (cg_gekozen refs g)
-  then cg_basismaximum g + cg_verhoging g
-  else cg_basismaximum g.
+  cg_maximum_met (cg_past rol (cg_partner g) (cg_gekozen refs g)) g.
 
 Definition cg_gepaard (rol : cg_lid -> cg_rol) (refs : cg_lid * cg_lid)
     (g : cg_geval) : Q :=
@@ -127,7 +138,7 @@ Definition cg_gepaard (rol : cg_lid -> cg_rol) (refs : cg_lid * cg_lid)
     reaches every case that applies lid 1, partners included. *)
 Definition cg_maximum_gedeeld (refs : cg_lid * cg_lid) (g : cg_geval) : Q :=
   match fst refs with
-  | cg_L1 => cg_basismaximum g + cg_verhoging g
+  | cg_L1 => cg_maximum_met true g
   | _ => cg_maximum_gepaard cg_rol_2026 refs g
   end.
 

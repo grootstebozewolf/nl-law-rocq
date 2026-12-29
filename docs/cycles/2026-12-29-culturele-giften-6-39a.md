@@ -60,15 +60,26 @@ Art. 6.39a lid 3 then reads: "Het in artikel 6.39, eerste en vierde lid, bedoeld
 
 The words "het eerste lid, onderscheidenlijk tweede lid" at the end refer to art. 6.39a lid 1 and lid 2 themselves and stay as they are.
 
-Effect (\`theories/CultureleGiftenVerwijzingWijziging.v\`, proved in Rocq):
+Effect (`theories/CultureleGiftenVerwijzingWijziging.v`, proved in Rocq):
 
-* \`cg_nieuw_verwijst_naar_partnerlid\`: the amended reference names lid 1, which states the maximum, and lid 4, the partner rule.
-* \`cg_nieuw_qex_anna_bram\`: Anna and Bram deduct € 6.650.
-* \`cg_nieuw_gelijk_2023\`: in every modelled case the amended rule gives the result under the 2023 numbering.
-* \`cg_nieuw_gelijk_gedeeld\`: in every modelled case it agrees with the shared reading of the current text.
-* \`cg_nieuw_zonder_partner\`: for a taxpayer without a partner it equals both readings of the current text.
-* \`cg_nieuw_gelijk_als_lezingen_gelijk\`: where the two current readings agree, the amended rule gives that amount.
-* \`cg_nieuw_maximum\`: the amended maximum is 10% of the relevant income plus the cultural gift increase.
+* `cg_nieuw_verwijst_naar_partnerlid`: the amended reference names lid 1, which states the maximum, and lid 4, the partner rule.
+* `cg_nieuw_qex_anna_bram`: Anna and Bram deduct € 6.650.
+* `cg_nieuw_gelijk_2023`: in every modelled case the amended rule gives the result under the 2023 numbering.
+* `cg_nieuw_gelijk_gedeeld`: in every modelled case it agrees with the shared reading of the current text.
+* `cg_nieuw_zonder_partner`: for a taxpayer without a partner it equals both readings of the current text.
+* `cg_nieuw_gelijk_als_lezingen_gelijk`: where the two current readings agree, the amended rule gives that amount.
+* `cg_nieuw_maximum`: the amended maximum is 10% of the relevant income plus the cultural gift increase.
 
-Lint (\`make lint\`, \`docs/cycles/lint.tsv\`): 6/6 OK for this cycle, 123/123 OK in total.
+Lint (`make lint`, `docs/cycles/lint.tsv`): 6/6 OK for this cycle, 123/123 OK in total.
 Art. 6.39a lid 3 exists in 2026-02-21_0 and 2026-01-01_1, and "artikel 6.39, eerste en tweede lid," occurs verbatim once in it. Art. 6.39 lid 1 exists and states the maximum of 10%. Art. 6.39 lid 4 exists, and its onderdeel a applies lid 1 to partners with joint income. Art. 6.39 lid 2 exists and is the evidence rule, which the amendment no longer names. Art. 6.35, retained at the end of the sentence, defines andere giften. No article, lid or onderdeel is inserted or renumbered.
+
+## Refactor
+
+The two versions of art. 6.39 are now instances of `cg_rol_met`, which takes the lid containing the partner rule and the lid containing the evidence rule. `cg_maximum_met` gives the maximum with or without the increase and is used by both readings and, through the paired definition, by the proposed rule. No theorem statement changed: `make statements-diff BASE=994cd92` reports all 971 statements of the Green commit unchanged (971 now).
+
+## What was and was not checked
+
+* Parliamentary history: Kamerstukken II 36 342, nr. 3 (memorie van toelichting) was searched for art. 6.39 and art. 6.39a. The passages found describe the new art. 6.39 lid 2 as an evidence requirement and call its € 10.000 an "ondergrens". The only mention of art. 6.39a is an example about the multiplier. Those passages do not discuss the reference in art. 6.39a lid 3. Other Kamerstukken of the dossier were not read. Case law and Belastingdienst practice were not checked.
+* Later legislation: the BWB consolidations up to 2026-02-21_0 and art. I of Stb. 2026, 376 (Fiscale verzamelwet 2027) were checked. Other laws adopted for 2027 were not checked in full.
+* Statute quotes: the 2026 quotes were checked with `make quotes` against 2026-02-21_0 and the text was re-read in a fresh download of that consolidation; the 2023 quote was checked against 2023-07-01_5.
+* Provenance: the QEX and the fix are proved in Rocq. The statute quotes, the attribution to Stb. 2023, 498 and the lint are second reading. The paired and shared readings and the content of the memorie van toelichting are reading.
