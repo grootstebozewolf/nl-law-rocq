@@ -1,6 +1,6 @@
 # Cycle 24 (2026-12-29): art. 6.39a lid 3 Wet IB 2001 still cites art. 6.39 lid 2 for the partners' maximum on cultural gifts
 
-Stacked on the open cycle-23 PR #27 (branch \`cycle/2026-12-28-inkomensverklaring-7-8-lid6\`), which was still open and unmerged when this cycle started. Base commit \`4050769\`.
+Stacked on the open cycle-23 PR #27 (branch `cycle/2026-12-28-inkomensverklaring-7-8-lid6`), which was still open and unmerged when this cycle started. Base commit `4050769`.
 
 ## Defect in plain language
 
@@ -32,15 +32,15 @@ Consolidation 2023-07-01_5, in force until 31 December 2023:
 
 > **Art. 6.39 lid 2.** Indien de belastingplichtige gedurende het gehele kalenderjaar een partner heeft worden andere giften samengevoegd. Over deze periode geldt voor de toepassing van het eerste lid, in plaats van het verzamelinkomen vóór toepassing van de persoonsgebonden aftrek het gezamenlijke bedrag van de verzamelinkomens van de belastingplichtige en zijn partner vóór toepassing van de persoonsgebonden aftrek.
 
-## The QEX (\`theories/CultureleGiftenVerwijzing.v\`)
+## The QEX (`theories/CultureleGiftenVerwijzing.v`)
 
 Anna and Bram are partners during the whole year 2026. Their verzamelinkomens before persoonsgebonden aftrek are € 40.000 and € 20.000. They give € 6.000 in money to a cultural institution, with written evidence.
 
-* \`cg_qex_lid2_zonder_maximum\`: the second lid named by art. 6.39a lid 3 is now the evidence rule; in 2023 it was the partner rule.
-* \`cg_qex_gepaard\`: under the paired reading the deduction is € 6.000.
-* \`cg_qex_gedeeld\`: under the shared reading the deduction is € 6.650.
-* \`cg_qex_twee_lezingen\`: the two readings differ.
-* \`cg_qex_2023\` and \`cg_qex_verschil_met_2023\`: under the 2023 numbering the paired reading gives € 6.650, which differs from the current paired reading.
+* `cg_qex_lid2_zonder_maximum`: the second lid named by art. 6.39a lid 3 is now the evidence rule; in 2023 it was the partner rule.
+* `cg_qex_gepaard`: under the paired reading the deduction is € 6.000.
+* `cg_qex_gedeeld`: under the shared reading the deduction is € 6.650.
+* `cg_qex_twee_lezingen`: the two readings differ.
+* `cg_qex_2023` and `cg_qex_verschil_met_2023`: under the 2023 numbering the paired reading gives € 6.650, which differs from the current paired reading.
 
 Proved in Rocq.
 
@@ -51,3 +51,24 @@ The wording "artikel 6.39, eerste en tweede lid" of art. 6.39a lid 3 was already
 > Onder vernummering van het tweede en derde lid tot vierde en vijfde lid worden twee leden ingevoegd, luidende: [...]
 
 Onderdeel F updated the internal reference in the renumbered art. 6.39 lid 5. It did not amend art. 6.39a. Art. 6.39a has the same text in every consolidation from 2024-01-01_0 through 2026-02-21_0. The Fiscale verzamelwet 2027 (Stb. 2026, 376, art. I) does not amend art. 6.39 or art. 6.39a.
+
+## Proposed amendment (suggested wetswijziging)
+
+> In artikel 6.39a, derde lid, van de Wet inkomstenbelasting 2001 wordt "artikel 6.39, eerste en tweede lid," vervangen door "artikel 6.39, eerste en vierde lid,".
+
+Art. 6.39a lid 3 then reads: "Het in artikel 6.39, eerste en vierde lid, bedoelde maximum wordt verhoogd met het bedrag waarmee het bedrag van giften als bedoeld in artikel 6.35 ingevolge het eerste lid, onderscheidenlijk tweede lid, wordt verhoogd."
+
+The words "het eerste lid, onderscheidenlijk tweede lid" at the end refer to art. 6.39a lid 1 and lid 2 themselves and stay as they are.
+
+Effect (\`theories/CultureleGiftenVerwijzingWijziging.v\`, proved in Rocq):
+
+* \`cg_nieuw_verwijst_naar_partnerlid\`: the amended reference names lid 1, which states the maximum, and lid 4, the partner rule.
+* \`cg_nieuw_qex_anna_bram\`: Anna and Bram deduct € 6.650.
+* \`cg_nieuw_gelijk_2023\`: in every modelled case the amended rule gives the result under the 2023 numbering.
+* \`cg_nieuw_gelijk_gedeeld\`: in every modelled case it agrees with the shared reading of the current text.
+* \`cg_nieuw_zonder_partner\`: for a taxpayer without a partner it equals both readings of the current text.
+* \`cg_nieuw_gelijk_als_lezingen_gelijk\`: where the two current readings agree, the amended rule gives that amount.
+* \`cg_nieuw_maximum\`: the amended maximum is 10% of the relevant income plus the cultural gift increase.
+
+Lint (\`make lint\`, \`docs/cycles/lint.tsv\`): 6/6 OK for this cycle, 123/123 OK in total.
+Art. 6.39a lid 3 exists in 2026-02-21_0 and 2026-01-01_1, and "artikel 6.39, eerste en tweede lid," occurs verbatim once in it. Art. 6.39 lid 1 exists and states the maximum of 10%. Art. 6.39 lid 4 exists, and its onderdeel a applies lid 1 to partners with joint income. Art. 6.39 lid 2 exists and is the evidence rule, which the amendment no longer names. Art. 6.35, retained at the end of the sentence, defines andere giften. No article, lid or onderdeel is inserted or renumbered.
