@@ -67,3 +67,5 @@ theories/MiaAdviesMkb.v
 theories/MiaAdviesMkbWijziging.v
 theories/InkomensverklaringRestant.v
 theories/InkomensverklaringRestantWijziging.v
+theories/CultureleGiftenVerwijzing.v
+theories/CultureleGiftenVerwijzingWijziging.v
