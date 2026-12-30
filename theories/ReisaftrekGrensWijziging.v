@@ -19,13 +19,9 @@ From Stdlib Require Import ZArith Lia.
 From NLLaw Require Import ReisaftrekGrens.
 Local Open Scope Z_scope.
 
-Definition rg_reisaftrek_nieuw (w : rg_week) (km dagen : Z) : Z :=
-  match w with
-  | RG_vier_of_meer => rg_tabel km
-  | _ =>
-      if km <=? 90 then rg_aandeel w (rg_tabel km)
-      else Z.min (rg_aandeel w (rg_tabel 90) + 29 * (km - 90) * dagen) 264900
-  end.
+Definition rg_reisaftrek_nieuw : rg_week -> Z -> Z -> Z :=
+  rg_reisaftrek_met (fun w km dagen =>
+    Z.min (rg_aandeel w (rg_tabel 90) + 29 * (km - 90) * dagen) rg_maximum).
 
 (** ** QEX cases. *)
 Theorem rg_nieuw_qex_eva :
@@ -47,7 +43,7 @@ Theorem rg_nieuw_gelijk_tot_90 : forall w km dagen,
   km <= 90 -> rg_reisaftrek_nieuw w km dagen = rg_reisaftrek w km dagen.
 Proof.
   intros w km dagen H. destruct w; try reflexivity;
-  unfold rg_reisaftrek_nieuw, rg_reisaftrek;
+  unfold rg_reisaftrek_nieuw, rg_reisaftrek; cbn [rg_reisaftrek_met];
   apply Z.leb_le in H; rewrite H; reflexivity.
 Qed.
 
@@ -65,7 +61,7 @@ Lemma rg_nieuw_formule : forall w km dagen,
 Proof.
   intros w km dagen Hw Hk.
   destruct w; try contradiction;
-  unfold rg_reisaftrek_nieuw;
+  unfold rg_reisaftrek_nieuw; cbn [rg_reisaftrek_met];
   destruct (km <=? 90) eqn:E.
   all: try apply Z.leb_le in E.
   all: try reflexivity.

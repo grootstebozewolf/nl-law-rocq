@@ -59,14 +59,24 @@ Definition rg_aandeel (w : rg_week) (bedrag : Z) : Z :=
   | RG_vier_of_meer => bedrag
   end.
 
-(** Art. 3.87 leden 4 and 5 as written for 2026. *)
-Definition rg_reisaftrek (w : rg_week) (km dagen : Z) : Z :=
+(** Dispatch between the full amount of lid 4, the fractional amounts of
+    lid 5 onderdeel a, and a rule [boven] for more than 90 kilometer. *)
+Definition rg_reisaftrek_met (boven : rg_week -> Z -> Z -> Z)
+    (w : rg_week) (km dagen : Z) : Z :=
   match w with
   | RG_vier_of_meer => rg_tabel km
   | _ =>
       if km <=? 90 then rg_aandeel w (rg_tabel km)
-      else Z.min (29 * km * dagen) 264900
+      else boven w km dagen
   end.
+
+(** The maximum of art. 3.87 lid 5 onderdeel b (2026), equal to the last
+    amount of the table of lid 4. *)
+Definition rg_maximum : Z := rg_tabel 90.
+
+(** Art. 3.87 leden 4 and 5 as written for 2026. *)
+Definition rg_reisaftrek : rg_week -> Z -> Z -> Z :=
+  rg_reisaftrek_met (fun _ km dagen => Z.min (29 * km * dagen) rg_maximum).
 
 (** QEX 1.  Eva works three days a week and travels by public transport to
     one workplace throughout 2026: 46 weeks, 138 days. *)
