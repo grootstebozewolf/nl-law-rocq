@@ -1,0 +1,55 @@
+Wet IB 2001 (BWBR0011353), art. 3.87, extract for cycle 25 (2026-12-30)
+
+Source: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/<version>/xml/BWBR0011353_<version>.xml
+
+Consolidation 2026-02-21_0 (latest in the BWB manifest on 2026-12-30):
+Artikel 3.87 Reisaftrek
+1 De reisaftrek geldt bij ten minste eenmaal per week plegen te reizen tussen de woning of verblijfplaats en de plaats of plaatsen van werkzaamheden waarbij binnen een tijdsbestek van 24 uur zowel heen als terug wordt gereisd en wordt in aanmerking genomen voor de per openbaar vervoer afgelegde reisafstand, voor zover dat vervoer niet vanwege de inhoudingsplichtige plaatsvindt.
+2 In dit artikel en daarop berustende bepalingen wordt onder reisafstand verstaan: de afstand tussen de woning of verblijfplaats en de plaats van de werkzaamheden gemeten langs de meest gebruikelijke weg.
+3 De op basis van de volgende leden bepaalde reisaftrek wordt verminderd met de voor de per openbaar vervoer afgelegde reisafstand ontvangen reiskostenvergoedingen.
+4 Indien de belastingplichtige op ten minste vier dagen per week naar dezelfde plaats van werkzaamheden pleegt te reizen, bedraagt de reisaftrek: bij een reisafstand per openbaar vervoer van meer dan maar niet meer dan op jaarbasis – 10 km - 10 km 15 km € 574 15 km 20 km € 762 20 km 30 km € 1.268 30 km 40 km € 1.572 40 km 50 km € 2.047 50 km 60 km € 2.279 60 km 70 km € 2.527 70 km 80 km € 2.614 80 km – € 2.649
+5 Indien de belastingplichtige op drie dagen, twee dagen of één dag per week naar dezelfde plaats van werkzaamheden pleegt te reizen, bedraagt de reisaftrek: a. indien de reisafstand niet meer beloopt dan 90 kilometer: driekwart, de helft respectievelijk een kwart van het in de tabel aangegeven bedrag; b. indien de reisafstand meer beloopt dan 90 kilometer: € 0,29 per kilometer van die reisafstand vermenigvuldigd met het aantal dagen waarop wordt gereisd, maar niet meer dan € 2.649 per jaar.
+6 Indien de belastingplichtige naar verschillende plaatsen van werkzaamheden pleegt te reizen, vinden het vierde en vijfde lid afzonderlijk toepassing met betrekking tot het reizen naar elk van die plaatsen, waarbij de som van de volgens deze leden bepaalde reisaftrek niet meer bedraagt dan € 2.649 per jaar.
+7 Indien de belastingplichtige op dezelfde dag naar verschillende plaatsen van werkzaamheden pleegt te reizen, zijn de vorige leden uitsluitend van toepassing op het reizen naar de meest bereisde plaats van werkzaamheden. Indien de plaatsen van werkzaamheden even vaak plegen te worden bereisd, geldt de grootste reisafstand.
+8 Voor de toepassing van het eerste lid pleegt de belastingplichtige in ieder geval ten minste eenmaal per week te reizen indien hij in het kalenderjaar op 40 dagen of meer van zijn woning of verblijfplaats naar de plaats of plaatsen van werkzaamheden heeft gereisd.
+9 De per openbaar vervoer afgelegde reisafstand blijkt slechts uit een op een tijdvak van 12 maanden betrekking hebbende verklaring die is afgegeven door de desbetreffende openbaar-vervoersonderneming (de openbaar-vervoerverklaring) of, in die gevallen dat door de gebruikte kaartsoort de openbaar-vervoerverklaring niet kan worden verstrekt, een aan een openbaar-vervoerverklaring gelijk te stellen andere tot de persoon van de belastingplichtige herleidbare verklaring omtrent het gereisd hebben met openbaar vervoer (de reisverklaring).
+10 Bij ministeriële regeling worden regels gesteld met betrekking tot de inhoud van de openbaar-vervoerverklaring en van de reisverklaring en voor de uitvoering van dit artikel.
+
+Wet van 11 mei 2000 tot vaststelling van de Wet inkomstenbelasting 2001 (Belastingherziening 2001), Stb. 2000, 215, published 30 May 2000.
+Original art. 3.87 lid 3 (last row) and lid 4:
+80 km –- euro 1602 (f 3530) 4. Indien de belastingplichtige op drie dagen, twee dagen of één dag per week naar dezelfde plaats van werkzaamheden pleegt te reizen, bedraagt de reisaftrek: a. indien de reisafstand niet meer beloopt dan 90 kilometer: driekwart, de helft respectievelijk een kwart van het in de tabel aangegeven bedrag; b. indien de reisafstand meer beloopt dan 90 kilometer: 0,17 (f 0,37) per kilometer van die reisafstand vermenigvuldigd met het aantal dagen waarop wordt gereisd, maar niet meer dan 1602 (f 3530) per jaar.
+
+Wet van 11 mei 2000 tot vaststelling van de Invoeringswet Wet inkomstenbelasting 2001, Stb. 2000, 216, published 30 May 2000, hoofdstuk 3 slotbepalingen, artikel II, lid 1:
+1. Deze wet en de Wet inkomstenbelasting 2001 treden in werking met ingang van 1 januari 2001, met uitzondering van de artikelen 3.16, tiende lid, 3.120, tiende lid, 4.15, tweede lid, en 5.4, eerste tot en met vierde lid van de Wet inkomstenbelasting 2001, die in werking treden op een bij koninklijk besluit te bepalen tijdstip.
+
+BWB metadata of art. 3.87 in consolidation 2026-02-21_0: Stcrt. 2025, 40487, published 24 December 2025, in force 1 January 2026.
+
+Wet van 18 december 2003, houdende wijziging van enkele belastingwetten c.a. (Belastingplan 2004), Stb. 2003, 526, published 29 December 2003, art. I onderdeel M, in force 1 January 2004:
+M. Artikel 3.87 wordt als volgt gewijzigd: 1. Onder vernummering van het tweede tot en met het tiende lid tot respectievelijk derde tot en met elfde lid, wordt een nieuw tweede lid ingevoegd, luidende: 2. In dit artikel en daarop berustende bepalingen wordt onder reisafstand verstaan: de afstand tussen de woning of verblijfplaats en de plaats van de werkzaamheden gemeten langs de meest gebruikelijke weg.
+
+First consolidation of each year listed in the BWB manifest, and 2026-02-21_0:
+2003-01-01_0: table end: 80 km – € 1773 | lid 4; wording apart from figures same; figures: € 0,20, € 1773
+2004-01-01_0: table end: 80 km – € 1816 | lid 5; wording apart from figures same; figures: € 0,20, € 1816
+2005-01-01_0: table end: 80 km – € 1842 | lid 5; wording apart from figures same; figures: € 0,20, € 1842
+2006-01-01_0: table end: 80 km – € 1859 | lid 5; wording apart from figures same; figures: € 0,21, € 1859
+2007-01-01_0: table end: 80 km – € 1889 | lid 5; wording apart from figures same; figures: € 0,21, € 1889
+2008-01-01_0: table end: 80 km - € 1918 | lid 5; wording apart from figures same; figures: € 0,21, € 1918
+2009-01-01_0: table end: 80 km – € 1951 | lid 5; wording apart from figures same; figures: € 0,22, € 1951
+2010-01-01_0: table end: 80 km – € 1989 | lid 5; wording apart from figures same; figures: € 0,22, € 1989
+2011-01-01_0: table end: 80 km – € 2001 | lid 5; wording apart from figures same; figures: € 0,22, € 2001
+2012-01-01_0: table end: 80 km – € 2036 | lid 5; wording apart from figures same; figures: € 0,23, € 2036
+2013-01-01_0: table end: 80 km – € 2036 | lid 5; wording apart from figures same; figures: € 0,23, € 2036
+2014-01-01_0: table end: 80 km – € 2036 | lid 5; wording apart from figures same; figures: € 0,23, € 2036
+2015-01-01_0: table end: 80 km – € 2.055 | lid 5; wording apart from figures same; figures: € 0,23, € 2.055
+2016-01-01_0: table end: 80 km - € 2066 | lid 5; wording apart from figures same; figures: € 0,23, € 2.066
+2017-01-01_0: table end: 80 km – € 2.073 | lid 5; wording apart from figures same; figures: € 0,23, € 2.073
+2018-01-01_0: table end: 80 km – € 2.090 | lid 5; wording apart from figures same; figures: € 0,23, € 2.090
+2019-01-01_0: table end: 80 km – € 2.116 | lid 5; wording apart from figures same; figures: € 0,23, € 2.116
+2020-01-01_0: table end: 80 km – € 2.150 | lid 5; wording apart from figures same; figures: € 0,24, € 2.150
+2021-01-01_0: table end: 80 km – € 2.185 | lid 5; wording apart from figures same; figures: € 0,24, € 2.185
+2022-01-01_0: table end: 80 km – € 2.214 | lid 5; wording apart from figures same; figures: € 0,24, € 2.214
+2023-01-01_0: table end: 80 km – € 2.354 | lid 5; wording apart from figures same; figures: € 0,26, € 2.354
+2024-01-01_0: table end: 80 km – € 2.578 | lid 5; wording apart from figures same; figures: € 0,28, € 2.578
+2025-01-01_0: table end: 80 km – € 2.609 | lid 5; wording apart from figures same; figures: € 0,29, € 2.609
+2026-01-01_0: table end: 80 km – € 2.649 | lid 5; wording apart from figures same; figures: € 0,29, € 2.649
+2026-02-21_0: table end: 80 km – € 2.649 | lid 5; wording apart from figures same; figures: € 0,29, € 2.649
