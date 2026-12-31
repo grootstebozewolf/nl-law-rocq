@@ -28,13 +28,7 @@ Theorem sw_nieuw_opgelost : forall b basis andere,
     sw_nieuw_winst b basis andere = Some w.
 Proof.
   intros b basis andere.
-  assert (H : forall o, sw_nieuwe_verwijzing o = Some (sw_huidig_schip o)) by reflexivity.
-  unfold sw_nieuw_zeescheepvaart, sw_nieuw_winst, sw_zeescheepvaart_met, sw_winst_met.
-  destruct b as [[o|] | o m | q]; cbn [sw_nieuwe_verwijzing sw_verwijs sw_schepenwet_juli sw_zoek Nat.eqb].
-  - destruct (sw_huidig_schip o); eauto 10.
-  - eauto 10.
-  - destruct m; destruct (sw_huidig_schip o); eauto 10.
-  - eauto 10.
+  exact (sw_met_opgelost sw_huidig_schip sw_nieuwe_verwijzing b basis andere (fun _ => eq_refl)).
 Qed.
 
 Theorem sw_nieuw_definitie : forall o,
@@ -48,9 +42,12 @@ Theorem sw_nieuw_luchtvaartuig : forall o,
   sw_nieuw_zeescheepvaart (SW_slepen o false) = Some false /\
   sw_nieuw_zeescheepvaart (SW_heffen (SW_hef_voorwerp o)) = Some false.
 Proof.
-  intros o H. unfold sw_nieuw_zeescheepvaart, sw_zeescheepvaart_met,
-    sw_nieuwe_verwijzing, sw_verwijs, sw_schepenwet_juli, sw_zoek.
-  cbn [Nat.eqb]. unfold sw_huidig_schip. rewrite H. split; reflexivity.
+  intros o H.
+  assert (E : sw_nieuwe_verwijzing o = Some false).
+  { rewrite sw_nieuw_definitie, H. reflexivity. }
+  change (sw_nieuw_zeescheepvaart (SW_slepen o false)) with (sw_nieuwe_verwijzing o).
+  change (sw_nieuw_zeescheepvaart (SW_heffen (SW_hef_voorwerp o))) with (sw_nieuwe_verwijzing o).
+  split; exact E.
 Qed.
 
 (** Wherever the current literal text already decides, the proposal agrees. *)
@@ -81,11 +78,11 @@ Theorem sw_nieuw_als_juni : forall b basis andere,
   sw_nieuw_winst b basis andere = sw_winst_met sw_juni_verwijzing b basis andere.
 Proof.
   intros b basis andere H.
-  unfold sw_nieuw_zeescheepvaart, sw_nieuw_winst, sw_zeescheepvaart_met, sw_winst_met.
-  destruct b as [[o|] | o m | q]; try (split; reflexivity);
-    change (sw_nieuwe_verwijzing o) with (Some (sw_huidig_schip o));
-    change (sw_juni_verwijzing o) with (Some (sw_oud_schip o));
-    rewrite H; split; reflexivity.
+  apply sw_met_gelijk.
+  destruct b as [[o|] | o m | q]; cbn [sw_genoemd_voorwerp];
+    try exact I.
+  - change (Some (sw_huidig_schip o) = Some (sw_oud_schip o)). now rewrite H.
+  - change (Some (sw_huidig_schip o) = Some (sw_oud_schip o)). now rewrite H.
 Qed.
 
 (** The two definitions differ for some objects: a self-propelled ship that

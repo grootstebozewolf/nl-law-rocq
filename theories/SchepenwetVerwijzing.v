@@ -57,10 +57,10 @@ Fixpoint sw_zoek (a : sw_artikel) (lid : nat) : option sw_definitie :=
   | (n, d) :: rest => if Nat.eqb n lid then Some d else sw_zoek rest lid
   end.
 
-(** Former lid 1 and lid 3 defined other terms or did not define "schip";
-    only the presence of the entries and the content of lid 2 matter here. *)
+(** Only the leden that define "schip" are listed.  Former lid 1 and lid 3
+    defined other terms. *)
 Definition sw_schepenwet_juni : sw_artikel :=
-  [(1%nat, fun _ => false); (2%nat, sw_oud_schip); (3%nat, fun _ => false)].
+  [(2%nat, sw_oud_schip)].
 Definition sw_schepenwet_juli : sw_artikel :=
   [(1%nat, sw_huidig_schip)].
 
@@ -82,6 +82,13 @@ Inductive sw_bestemming :=
 (** Other destinations of art. 3.22 lid 4; the boolean says whether the
     destination qualifies as sea shipping. *)
 | SW_anders (kwalificeert : bool).
+
+(** The object whose classification both articles take from the Schepenwet. *)
+Definition sw_genoemd_voorwerp (b : sw_bestemming) : option sw_object :=
+  match b with
+  | SW_heffen (SW_hef_voorwerp o) | SW_slepen o _ => Some o
+  | SW_heffen SW_hef_installatie | SW_anders _ => None
+  end.
 
 (** Art. 3.22 lid 4, with the meaning of the reference to ships left open. *)
 Definition sw_zeescheepvaart_met (r : sw_object -> option bool) (b : sw_bestemming) : option bool :=
@@ -113,6 +120,38 @@ Definition sw_winst_met (r : sw_object -> option bool) (b : sw_bestemming)
   | SW_slepen o _ => voeg (r o)
   | SW_anders _ => Some basis
   end.
+
+(** Both articles depend on the reference only through the object named. *)
+Lemma sw_met_gelijk : forall r1 r2 b basis andere,
+  (match sw_genoemd_voorwerp b with
+   | Some o => r1 o = r2 o
+   | None => True
+   end) ->
+  sw_zeescheepvaart_met r1 b = sw_zeescheepvaart_met r2 b /\
+  sw_winst_met r1 b basis andere = sw_winst_met r2 b basis andere.
+Proof.
+  intros r1 r2 b basis andere H.
+  destruct b as [[o|] | o [|] | q]; try (split; reflexivity);
+    cbn [sw_genoemd_voorwerp] in H;
+    unfold sw_zeescheepvaart_met, sw_winst_met;
+    rewrite H; split; reflexivity.
+Qed.
+
+(** A reference that yields an answer for every object yields answers in both articles. *)
+Lemma sw_met_opgelost : forall (d : sw_definitie) r b basis andere,
+  (forall o, r o = Some (d o)) ->
+  exists z w,
+    sw_zeescheepvaart_met r b = Some z /\
+    sw_winst_met r b basis andere = Some w.
+Proof.
+  intros d r b basis andere H.
+  destruct (sw_met_gelijk r (fun o => Some (d o)) b basis andere) as [E1 E2].
+  - destruct (sw_genoemd_voorwerp b); [apply H | exact I].
+  - rewrite E1, E2.
+    destruct b as [[o|] | o [|] | q];
+      cbn [sw_zeescheepvaart_met sw_winst_met];
+      try (destruct (d o)); eexists _, _; split; reflexivity.
+Qed.
 
 Definition sw_huidige_verwijzing := sw_verwijs sw_schepenwet_juli 2.
 Definition sw_juni_verwijzing := sw_verwijs sw_schepenwet_juni 2.
