@@ -1,0 +1,67 @@
+Wet IB 2001 (BWBR0011353), art. 3.22 and 3.23, and Schepenwet (BWBR0001876), art. 1, extract for cycle 26 (2026-12-31)
+
+Source: https://repository.officiele-overheidspublicaties.nl/BWB/<id>/<version>/xml/<id>_<version>.xml
+
+Wet IB 2001, consolidation 2026-02-21_0 (latest in the BWB manifest on 2026-12-31):
+Artikel 3.22 Winst uit zeescheepvaart aan de hand van tonnage
+1 Op verzoek van de belastingplichtige wordt, in afwijking van de artikelen 3.8 tot en met 3.20, 3.25 tot en met 3.65, en 3.79, de winst uit zeescheepvaart bepaald aan de hand van de tonnage van de schepen waarmee die winst wordt behaald.
+4 Voor de toepassing van dit artikel, artikel 3.23 en artikel 3.24 wordt onder de winst uit zeescheepvaart verstaan: a. de winst behaald met de exploitatie van een schip bestemd voor: 1°. het vervoer van zaken of personen in het internationale verkeer over zee; 2°. het vervoer van zaken of personen over zee ten behoeve van de exploratie of exploitatie van natuurlijke rijkdommen op zee; 3°. de exploratie van de zeebodem; 4°. het leggen van kabels dan wel pijpen op de zeebodem, of 5°. het verrichten van takel- en hefwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet of aan installaties ten behoeve van de exploratie of exploitatie van natuurlijke rijkdommen op zee; b. de winst behaald met de exploitatie van een schip bestemd voor: 1°. baggerwerkzaamheden op zee waarvan de jaarlijkse bedrijfstijd grotendeels uit zeevervoer bestaat, of 2°. het verrichten van sleep- en hulpwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, niet zijnde een schip waarvan het geheel van werkzaamheden en activiteiten grotendeels bestaat uit het meren, ontmeren en verhalen van zeeschepen die gebruik maken van eigen voortstuwing en die inkomen van of uitgaan naar zee, en c. de winst behaald met de werkzaamheden die direct samenhangen met de in onderdeel a en b bedoelde exploitatie van een schip.
+Artikel 3.23 Bepaling van de winst aan de hand van de tonnage
+1 Bij inwilliging van het in artikel 3.22, eerste lid, bedoelde verzoek wordt de in een kalenderjaar genoten winst uit zeescheepvaart per schip vastgesteld aan de hand van de in de volgende tabel aangegeven bedragen per dag. Bedrag per dag per 1000 nettoton € 9,08 tot en met 1000 nettoton € 6,81 voor het meerdere tot en met 10 000 nettoton € 4,54 voor het meerdere tot en met 25 000 nettoton € 2,27 voor het meerdere tot en met 50 000 nettoton € 0,50 voor het meerdere boven 50 000 nettoton De volgens de eerste volzin vastgestelde winst wordt vermeerderd met € 1,77 per dag per 1000 nettoton voor het meerdere boven 50 000 nettoton, tenzij het schepen betreft: a. die na 31 december 2008 voor het eerst een vlag zijn gaan voeren en waarvan de winst die daarmee wordt behaald vanaf dat moment wordt bepaald volgens dit artikel, of; b. die gedurende de vijf jaar onmiddellijk voorafgaande aan het tijdstip vanaf hetwelk de winst wordt bepaald volgens dit artikel, de vlag voerden van een land dat geen lidstaat is van de Europese Unie en geen partij is bij de Overeenkomst betreffende de Europese Economische Ruimte. In geval van exploitatie van een schip als bedoeld in artikel 3.22, vijfde lid, onderdeel d, wordt de volgens de vorige volzinnen vastgestelde winst verminderd met 75%. De volgens de vorige volzinnen vastgestelde winst wordt met betrekking tot schepen bestemd voor: 1°. het vervoer van zaken of personen in het internationale verkeer over zee: vermeerderd met de winst die is behaald met werkzaamheden andere dan dat vervoer, indien de bruto-omzet behaald met de exploitatie van dat schip grotendeels met die werkzaamheden is behaald; 2°. de exploratie van de zeebodem: vermeerderd met de winst die is behaald met werkzaamheden andere dan vervoer van zaken dan wel personen over zee ten behoeve van de exploratie van de zeebodem; 3°. het leggen van kabels dan wel pijpen op de zeebodem: vermeerderd met de winst die is behaald met werkzaamheden andere dan vervoer van zaken dan wel personen over zee ten behoeve van het leggen van kabels dan wel pijpen op de zeebodem; 4°. het verrichten van takel- en hefwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet of aan installaties ten behoeve van de exploratie of exploitatie van natuurlijke rijkdommen op zee: vermeerderd met de winst die is behaald met werkzaamheden andere dan vervoer van zaken dan wel personen over zee ten behoeve van takel- en hefwerkzaamheden op zee; 5°. baggerwerkzaamheden op zee: vermeerderd met de winst die is behaald met werkzaamheden andere dan vervoer van opgebaggerd materiaal over zee; 6°. het verrichten van sleep- en hulpwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet: vermeerderd met de winst die is behaald met werkzaamheden andere dan sleep- en hulpverleningswerkzaamheden op zee.
+
+Schepenwet, consolidation 2020-01-01_0 (ended 2026-06-30); art. 1 metadata: Stb.2010-339, in force 2010-10-10; numbered leden: 1, 2, 3
+2 Voor de toepassing van deze rijkswet wordt onder "schip" begrepen een vaartuig, een sleepschip, een dok en elk ander dergelijk drijvend voorwerp, hetwelk over zee naar zijne bestemming wordt gesleept.
+
+Schepenwet, consolidation 2026-07-01_0 (current on 2026-12-31); art. 1 metadata: Stb.2026-39, in force 2026-07-01; numbered leden: 1
+1 Voor de toepassing van deze rijkswet en daarop berustende bepalingen wordt verstaan onder: ... – schip: elke zaak, geen luchtvaartuig zijnde, die blijkens zijn constructie bestemd is om te drijven en drijft of heeft gedreven;
+
+Rijkswet van 4 februari 2026 tot wijziging van de Schepenwet, Stb. 2026, 39, signed 4 February 2026, published 19 February 2026:
+ARTIKEL I De Schepenwet wordt als volgt gewijzigd: A Artikel 1 komt te luiden: Artikel 1 1
+ARTIKEL II De Rijkswet nationaliteit zeeschepen wordt als volgt gewijzigd: 1. In artikel 1 wordt in de begripsbepaling zeeschip in bedrijfsmatig gebruik «uitsluitend» geschrapt. 2. In artikel 10, onderdeel a, wordt «is in niet-bedrijfsmatig gebruik» vervangen door «is uitsluitend in niet-bedrijfsmatig gebruik».
+ARTIKEL III Deze rijkswet treedt in werking op een bij koninklijk rijksbesluit te bepalen tijdstip dat voor de verschillende artikelen of onderdelen daarvan, alsmede voor de verschillende landen van het Koninkrijk verschillend kan worden gesteld.
+
+Wet van 11 mei 2000 tot vaststelling van de Wet inkomstenbelasting 2001, Stb. 2000, 215, original art. 3.22 lid 4:
+4. Voor de toepassing van dit artikel, artikel 3.23 en artikel 3.24 wordt onder winst uit zeescheepvaart verstaan: a. de winst behaald met de exploitatie van een schip voor het vervoer van zaken of personen in het internationale verkeer over zee dan wel voor het vervoer van zaken of personen over zee ten behoeve van de exploratie of exploitatie van natuurlijke rijkdommen op zee, alsmede de winst behaald met de exploitatie van een schip voor het verrichten van sleep- of hulpverleningswerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet en b. de winst behaald met de werkzaamheden die direct samenhangen met de in onderdeel a bedoelde exploitatie van een schip.
+
+First consolidation of each year listed in the BWB manifest, and 2026-02-21_0:
+===== BWBR0011353 2002-04-01_7; occurrences: 1 =====
+--- art. 3.22 lid 4: ten van sleep- of hulpverleningswerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet en b. de winst behaald met de
+===== BWBR0011353 2003-01-01_7; occurrences: 1 =====
+--- art. 3.22 lid 4: ten van sleep- of hulpverleningswerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet en b. de winst behaald met de
+===== BWBR0011353 2004-01-01_7; occurrences: 1 =====
+===== BWBR0011353 2005-01-01_7; occurrences: 1 =====
+--- art. 3.22 lid 4: ten van sleep- of hulpverleningswerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, niet zijnde een schip waarva
+===== BWBR0011353 2006-01-01_7; occurrences: 2 =====
+--- art. 3.22 lid 4: t verrichten van sleep- of hulpwerkzaamheden, op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, niet zijnde een schip waarva
+--- art. 3.23 lid 1: ten van sleep- of hulpverleningswerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, wordt de volgens de eerste v
+===== BWBR0011353 2007-01-01_6; occurrences: 2 =====
+===== BWBR0011353 2008-01-01_6; occurrences: 2 =====
+--- art. 3.22 lid 4: en van sleep- en hulpverleningswerkzaamheden, op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, niet zijnde een schip waarva
+--- art. 3.23 lid 1: ten van sleep- en hulpverleningswerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, wordt de volgens de eerste v
+===== BWBR0011353 2009-01-01_8; occurrences: 2 =====
+===== BWBR0011353 2010-01-01_6; occurrences: 2 =====
+--- art. 3.22 lid 4: en van sleep- en hulpverleningswerkzaamheden, op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, niet zijnde een schip waarva
+--- art. 3.23 lid 1: ten van sleep- en hulpverleningswerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, wordt de volgens de vorige v
+===== BWBR0011353 2011-01-01_5; occurrences: 4 =====
+--- art. 3.22 lid 4: het verrichten van takel- en hefwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet of aan installaties ten behoe || et verrichten van sleep- en hulpwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet, niet zijnde een schip waarva
+--- art. 3.23 lid 1: het verrichten van takel- en hefwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet of aan installaties ten behoe || et verrichten van sleep- en hulpwerkzaamheden op zee aan schepen als bedoeld in artikel 1, tweede lid, van de Schepenwet: vermeerderd met de winst die
+===== BWBR0011353 2012-01-01_4; occurrences: 4 =====
+===== BWBR0011353 2013-01-01_6; occurrences: 4 =====
+===== BWBR0011353 2014-01-01_3; occurrences: 4 =====
+===== BWBR0011353 2015-01-01_4; occurrences: 4 =====
+===== BWBR0011353 2016-01-01_7; occurrences: 4 =====
+===== BWBR0011353 2017-01-01_6; occurrences: 4 =====
+===== BWBR0011353 2018-01-01_3; occurrences: 4 =====
+===== BWBR0011353 2019-01-01_3; occurrences: 4 =====
+===== BWBR0011353 2020-01-01_5; occurrences: 4 =====
+===== BWBR0011353 2021-01-01_5; occurrences: 4 =====
+===== BWBR0011353 2022-01-01_5; occurrences: 4 =====
+===== BWBR0011353 2023-01-01_6; occurrences: 4 =====
+===== BWBR0011353 2024-01-01_5; occurrences: 4 =====
+===== BWBR0011353 2025-01-01_4; occurrences: 4 =====
+===== BWBR0011353 2026-01-01_1; occurrences: 4 =====
+===== BWBR0011353 2026-02-21_0; occurrences: 4 =====
+
+Kamerstukken 36 647, nr. 3 (memorie van toelichting), artikelsgewijze toelichting bij ARTIKEL I, onderdeel A:
+Zo wordt voor de omschrijvingen van «Onze Minister», «kapitein», «schip» (verplaatst vanaf het tweede lid, tevens aangesloten bij de formulering in de Rijkswet nationaliteit zeeschepen) en «eigenaar» (verplaatst vanaf het derde lid, tevens verduidelijkt)
+Als gevolg van het opnemen van de begrippen «schip» en «eigenaar» in het eerste lid, kunnen het tweede en derde lid vervallen. Doordat er in andere regelgeving wordt verwezen naar artikel 1, eerste lid, (met name voor het begrip «vissersvaartuig») blijft het eerste lid genummerd.
