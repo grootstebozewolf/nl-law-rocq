@@ -16,6 +16,8 @@ The explanatory memorandum says the exception was meant for an independent works
 
 Defect class: vacuous condition.
 
+Provenance: the results for Sanne and Tom are **proved in Rocq**. The explanation of the provisions and the alternative reading are **reading**; the statute quotes are **second reading**.
+
 ## Statute
 
 Consolidation BWBR0011353 2027-01-01_0:
@@ -60,3 +62,16 @@ Lint result: `make lint` passes; all 6 new entries for 2027-01-01 in `docs/cycle
 * `hw_nieuw_behoudt`: deduction and the decision under art. 3.19 lid 1 stay as under the current text for every list in which no workspace meets the exception of lid 1 (**proved in Rocq**).
 * `hw_nieuw_buiten_bereik` and `hw_nieuw_blijft_uitgesloten`: costs outside the scope of lid 13 are unchanged; other costs of the dwelling and costs of a workspace that is not separate remain excluded (**proved in Rocq**).
 * `hw_nieuw_sluit_niet_meer_uit`: the proposal excludes no cost that the literal current text allows (**proved in Rocq**).
+
+## Refactor
+
+`hw_lid13_met` defines art. 3.16 lid 13 with the combination of lid 1 onderdelen a and b as an argument: the current lid 13 is `hw_lid13_met andb` and the proposed lid 13 is `hw_lid13_met orb`. `hw_bijtelling_met` computes the decision under art. 3.19 lid 1 for both. `hw_aftrek_bijtelling_gelijk` lifts agreement on individual costs to the deduction and the addition for a whole list, and replaces the two separate proofs in the Green file. `make statements-diff BASE=1d3aa20` reports all 1011 statements of Green unchanged (1012 now).  No existing theorem was renamed.
+
+## What was and wasn't checked
+
+* Parliamentary history: 70 XML documents of Kamerstukken 34 552 (Belastingplan 2017), retrieved through the official publications repository, were searched for "3.16". Only nr. 20, the derde nota van wijziging of 4 November 2016, contained it; that document was read in full. Its introduction says the costs of a rented dwelling are excluded "met uitzondering van de kosten en lasten die zien op een zogenoemde zelfstandige werkruimte (eigen opgang en sanitair)". Its article-by-article explanation repeats "onderdelen a en b". Nr. 14 was also found when searching for "huurrecht"; only the passages around that word were read. Documents of that dossier without an XML file, the debates, and the parliamentary history of lid 1 and of lid 14 were not read.
+* Case law: two web searches were made. They found references to HR 12 augustus 2016, ECLI:NL:HR:2016:1899, the judgment that led to lid 13, which is described here only as nr. 20 describes it. The judgment itself was not read. One other page about a rental workspace returned an error when fetched. No case-law database was searched systematically.
+* Belastingdienst practice: not checked.
+* Later legislation: the latest consolidation in the BWB manifest on 2027-01-01 was Wet IB 2001 2027-01-01_0, in force that day; the manifest listed no future consolidation. Legislation adopted but not yet consolidated was not checked.
+* Second reading: art. 3.16 leden 1, 11, 13 and 14 and art. 3.19 lid 1 were read again in a fresh download of the official 2027-01-01_0 consolidation, which is byte-identical to the saved file. Lid 11 equates persons in the taxpayer's household with the taxpayer; the model does not treat them separately. Lid 14, added from 1 January 2025 for a dwelling that belongs to the business assets, refers to the exclusion of lid 1 as a whole (**second reading**).
+* Provenance: the QEX and the fix are **proved in Rocq**. The statute quotes and the existence of the cited provisions are **second reading**. The description of the alternative distributive reading, the attribution to Stb. 2016, 544, and the content of the parliamentary explanation are **reading**.

@@ -11,18 +11,13 @@ From NLLaw Require Import WerkruimteHuurrecht.
 Import ListNotations.
 Local Open Scope Z_scope.
 
-Definition hw_nieuw_uitgesloten (ondernemingshuur : bool) (p : hw_post) : bool :=
-  ondernemingshuur &&
-  match hw_soort_van p with
-  | HW_werkruimte w => negb (hw_zelfstandig w && (hw_lid1_a w || hw_lid1_b w))
-  | HW_overig => true
-  end.
+Definition hw_nieuw_uitgesloten := hw_lid13_met orb.
 
 Definition hw_nieuw_aftrek (ondernemingshuur : bool) (ps : list hw_post) : Z :=
   hw_aftrek (hw_nieuw_uitgesloten ondernemingshuur) ps.
 
 Definition hw_nieuw_bijtelling (ondernemingshuur : bool) (ps : list hw_post) : bool :=
-  negb (existsb (fun p => hw_nieuw_uitgesloten ondernemingshuur p && negb (Z.eqb (hw_bedrag p) 0)) ps).
+  hw_bijtelling_met (hw_nieuw_uitgesloten ondernemingshuur) ps.
 
 Theorem hw_nieuw_qex :
   hw_nieuw_aftrek true hw_sanne = 300000 /\
@@ -58,7 +53,7 @@ Theorem hw_nieuw_post_behoudt : forall h p,
   hw_nieuw_uitgesloten h p = hw_lid13_uitgesloten h p.
 Proof.
   intros h [s c] H. cbn [hw_soort_van] in H.
-  unfold hw_nieuw_uitgesloten, hw_lid13_uitgesloten. cbn [hw_soort_van].
+  unfold hw_nieuw_uitgesloten, hw_lid13_uitgesloten, hw_lid13_met. cbn [hw_soort_van].
   destruct s as [w|]; [|reflexivity].
   rewrite hw_a_en_b_sluiten_elkaar_uit.
   specialize (H w eq_refl). unfold hw_lid1_uitzondering in H.
@@ -70,15 +65,9 @@ Theorem hw_nieuw_behoudt : forall h ps,
   hw_nieuw_aftrek h ps = hw_aftrek_lid13 h ps /\
   hw_nieuw_bijtelling h ps = hw_bijtelling h ps.
 Proof.
-  intros h ps. induction ps as [|p rest IH]; intro H.
-  - split; reflexivity.
-  - assert (E : hw_nieuw_uitgesloten h p = hw_lid13_uitgesloten h p).
-    { apply hw_nieuw_post_behoudt. intros w W. exact (H p w (or_introl eq_refl) W). }
-    destruct (IH (fun q w I W => H q w (or_intror I) W)) as [I1 I2].
-    unfold hw_nieuw_aftrek, hw_aftrek_lid13, hw_nieuw_bijtelling, hw_bijtelling in *.
-    cbn [hw_aftrek existsb]. rewrite E. split.
-    { now rewrite I1. }
-    { apply (f_equal negb) in I2. rewrite !Bool.negb_involutive in I2. now rewrite I2. }
+  intros h ps H. apply hw_aftrek_bijtelling_gelijk.
+  intros p I. apply hw_nieuw_post_behoudt.
+  intros w W. exact (H p w I W).
 Qed.
 
 (** Costs outside the scope of lid 13 keep their treatment for any list. *)
@@ -86,10 +75,7 @@ Theorem hw_nieuw_buiten_bereik : forall ps,
   hw_nieuw_aftrek false ps = hw_aftrek_lid13 false ps /\
   hw_nieuw_bijtelling false ps = hw_bijtelling false ps.
 Proof.
-  intro ps. unfold hw_nieuw_aftrek, hw_aftrek_lid13, hw_nieuw_bijtelling, hw_bijtelling.
-  change (hw_nieuw_uitgesloten false) with (fun _ : hw_post => false).
-  change (hw_lid13_uitgesloten false) with (fun _ : hw_post => false).
-  split; reflexivity.
+  intro ps. apply hw_aftrek_bijtelling_gelijk. reflexivity.
 Qed.
 
 (** Other dwelling costs stay excluded, as do costs of a workspace that is
@@ -100,17 +86,16 @@ Theorem hw_nieuw_blijft_uitgesloten : forall w c c',
    hw_nieuw_uitgesloten true (HW_post (HW_werkruimte w) c) = true).
 Proof.
   intros w c c'. split; [reflexivity|].
-  intro H. unfold hw_nieuw_uitgesloten. cbn [hw_soort_van]. rewrite H. reflexivity.
+  intro H. unfold hw_nieuw_uitgesloten, hw_lid13_met. cbn [hw_soort_van]. rewrite H. reflexivity.
 Qed.
 
 (** The proposal never excludes a cost that the literal current text allows. *)
 Theorem hw_nieuw_sluit_niet_meer_uit : forall h p,
   hw_lid13_uitgesloten h p = false -> hw_nieuw_uitgesloten h p = false.
 Proof.
-  intros h [s c] H.
-  destruct h.
-  - destruct s as [w|].
-    + rewrite hw_lid13_uitzondering_vacuous in H. discriminate H.
-    + discriminate H.
-  - reflexivity.
+  intros h [s c] H. unfold hw_nieuw_uitgesloten, hw_lid13_uitgesloten, hw_lid13_met in *.
+  cbn [hw_soort_van] in *.
+  destruct h; [|reflexivity].
+  destruct s as [w|]; [|exact H].
+  destruct (hw_zelfstandig w), (hw_lid1_a w), (hw_lid1_b w); try reflexivity; discriminate H.
 Qed.

@@ -67,12 +67,17 @@ Record hw_post := HW_post {
     [ondernemingshuur] means the cost relates to a rental right or similar
     right concerning a dwelling, belongs to the business assets, and is for
     the taxpayer himself. *)
-Definition hw_lid13_uitgesloten (ondernemingshuur : bool) (p : hw_post) : bool :=
+(** [verbind] combines the two onderdelen of lid 1.  The current lid 13
+    uses conjunction. *)
+Definition hw_lid13_met (verbind : bool -> bool -> bool)
+    (ondernemingshuur : bool) (p : hw_post) : bool :=
   ondernemingshuur &&
   match hw_soort_van p with
-  | HW_werkruimte w => negb (hw_zelfstandig w && (hw_lid1_a w && hw_lid1_b w))
+  | HW_werkruimte w => negb (hw_zelfstandig w && verbind (hw_lid1_a w) (hw_lid1_b w))
   | HW_overig => true
   end.
+
+Definition hw_lid13_uitgesloten := hw_lid13_met andb.
 
 Fixpoint hw_aftrek (regel : hw_post -> bool) (ps : list hw_post) : Z :=
   match ps with
@@ -93,8 +98,26 @@ Definition hw_lid1_uitgesloten (w : hw_ruimte) : bool :=
     deductible under art. 3.16 lid 13.  True means that the addition of the
     first sentence applies, assuming the dwelling is a main residence.
     A zero amount is not treated as a non-deductible cost. *)
+Definition hw_bijtelling_met (regel : hw_post -> bool) (ps : list hw_post) : bool :=
+  negb (existsb (fun p => regel p && negb (Z.eqb (hw_bedrag p) 0)) ps).
+
 Definition hw_bijtelling (ondernemingshuur : bool) (ps : list hw_post) : bool :=
-  negb (existsb (fun p => hw_lid13_uitgesloten ondernemingshuur p && negb (Z.eqb (hw_bedrag p) 0)) ps).
+  hw_bijtelling_met (hw_lid13_uitgesloten ondernemingshuur) ps.
+
+(** Two exclusion rules that agree on every item of a list give the same
+    deduction and the same decision under art. 3.19 lid 1. *)
+Lemma hw_aftrek_bijtelling_gelijk : forall r1 r2 ps,
+  (forall p, In p ps -> r1 p = r2 p) ->
+  hw_aftrek r1 ps = hw_aftrek r2 ps /\ hw_bijtelling_met r1 ps = hw_bijtelling_met r2 ps.
+Proof.
+  intros r1 r2 ps. induction ps as [|p rest IH]; intro H.
+  - split; reflexivity.
+  - assert (E : r1 p = r2 p) by (apply H; left; reflexivity).
+    destruct (IH (fun q I => H q (or_intror I))) as [I1 I2].
+    unfold hw_bijtelling_met in *.
+    apply (f_equal negb) in I2. rewrite !Bool.negb_involutive in I2.
+    cbn [hw_aftrek existsb]. rewrite E, I1, I2. split; reflexivity.
+Qed.
 
 (** QEX, 2027.  Sanne is a physiotherapist.  The right to rent her dwelling
     belongs to her business assets.  Her workspace has its own entrance and
@@ -148,7 +171,7 @@ Proof. repeat split; reflexivity. Qed.
 Theorem hw_lid13_uitzondering_vacuous : forall w c,
   hw_lid13_uitgesloten true (HW_post (HW_werkruimte w) c) = true.
 Proof.
-  intros w c. unfold hw_lid13_uitgesloten. cbn [hw_soort_van].
+  intros w c. unfold hw_lid13_uitgesloten, hw_lid13_met. cbn [hw_soort_van].
   rewrite hw_a_en_b_sluiten_elkaar_uit.
   destruct (hw_zelfstandig w); reflexivity.
 Qed.
