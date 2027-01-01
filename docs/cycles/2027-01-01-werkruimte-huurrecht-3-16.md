@@ -37,3 +37,26 @@ Amounts are in cents.
 ## Amending act
 
 Art. 3.16 lid 13 was added by art. I onderdeel Db of the Wet van 21 december 2016, houdende wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2017), Stb. 2016, 544, signed 21 December 2016 and published 29 December 2016. Art. XVI lid 1 brought it into force on 1 January 2017. It was absent from the consolidation 2016-01-01_0 and present in 2017-01-01_0. The current wording of lid 1 is already present in 2005-01-01_0. In the cached first consolidations of each year from 2017 to 2026 and in 2027-01-01_0, lid 13 is unchanged. Later changes to other parts of art. 3.16, most recently Stb. 2024, 434 from 1 January 2025, left lid 13 as it was.
+
+## Proposed amendment (`theories/WerkruimteHuurrechtWijziging.v`)
+
+> **Artikel I**
+>
+> De Wet inkomstenbelasting 2001 wordt als volgt gewijzigd:
+>
+> In artikel 3.16, dertiende lid, wordt «het eerste lid, onderdelen a en b» vervangen door «het eerste lid, onderdeel a of onderdeel b».
+>
+> **Artikel II**
+>
+> Deze wet treedt in werking met ingang van 1 januari 2028 en vindt voor het eerst toepassing met betrekking tot het kalenderjaar 2028.
+
+Art. 3.16 lid 13 then ends: "en ter zake waarvan de belastingplichtige voldoet aan de voorwaarden, bedoeld in het eerste lid, onderdeel a of onderdeel b." The workspace must still be a separate part of the dwelling naar verkeersopvatting. The article references in art. 3.19 lid 1 and art. 3.95 lid 1 remain correct without change.
+
+Lint result: `make lint` passes; all 6 new entries for 2027-01-01 in `docs/cycles/lint.tsv` are OK against `sources/BWBR0011353_2027-01-01_0.xml`. Art. 3.16 lid 13 exists and contains the replaced words once; art. 3.16 lid 1 onderdelen a and b exist and contain the two alternative conditions; art. 3.19 lid 1 and art. 3.95 lid 1 refer to the same provisions. The amendment inserts no new article, lid or onderdeel.
+
+* `hw_nieuw_qex`: Sanne and Tom each deduct € 3.000; the € 9.000 for the rest of the home remains excluded, and the second sentence of art. 3.19 lid 1 still switches off the addition for private use (**proved in Rocq**).
+* `hw_nieuw_qex_alleen_werkruimte`: if the only cost is the rent of Sanne's workspace, the current literal text allows no deduction and switches off the addition of art. 3.19 lid 1; the proposal allows the whole deduction and leaves that addition in place (**proved in Rocq**).
+* `hw_nieuw_werkruimte_als_lid1` and `hw_nieuw_uitzondering_bestaat`: for every workspace cost within lid 13, the proposal excludes it exactly when lid 1 would exclude it for a private dwelling, and there is a workspace whose costs are excepted (**proved in Rocq**).
+* `hw_nieuw_behoudt`: deduction and the decision under art. 3.19 lid 1 stay as under the current text for every list in which no workspace meets the exception of lid 1 (**proved in Rocq**).
+* `hw_nieuw_buiten_bereik` and `hw_nieuw_blijft_uitgesloten`: costs outside the scope of lid 13 are unchanged; other costs of the dwelling and costs of a workspace that is not separate remain excluded (**proved in Rocq**).
+* `hw_nieuw_sluit_niet_meer_uit`: the proposal excludes no cost that the literal current text allows (**proved in Rocq**).
