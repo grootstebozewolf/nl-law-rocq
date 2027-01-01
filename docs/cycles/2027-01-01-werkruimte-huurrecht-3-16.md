@@ -1,0 +1,39 @@
+# Cycle 27 (2027-01-01): art. 3.16 lid 13 Wet IB 2001 excepts a workspace only if lid 1 onderdelen a and b both hold, which is impossible
+
+Stacked on the open cycle-26 PR #30 (branch `cycle/2026-12-31-schepenwet-3-22-3-23`), which was still open and unmerged when this cycle started. Base commit `fc2ba12`.
+
+Selection: the known income-tax findings of the repository (art. 2.10 column III and the arbeidskorting window) were taken by earlier cycles, or are not defects of the statute. This cycle takes the second preference: a provision whose exception, read literally, can never trigger. Art. 3.16 concerns business profit, like the tonnage provisions of cycle 26.
+
+## Defect in plain language
+
+Art. 3.16 lid 1 Wet IB 2001 excludes the costs of a workspace in a dwelling that does not belong to the business assets, unless the workspace is a separate part of the dwelling and the taxpayer meets either onderdeel a or onderdeel b. Onderdeel a applies only "ingeval hij tevens een werkruimte buiten die woning ter beschikking heeft"; onderdeel b applies only "ingeval hij niet tevens een werkruimte buiten die woning ter beschikking heeft". Lid 1 itself joins them with "of".
+
+Art. 3.16 lid 13 excludes the costs of a rental right that belongs to the business assets, except costs of a separate workspace for which "de belastingplichtige voldoet aan de voorwaarden, bedoeld in het eerste lid, onderdelen a en b". No taxpayer can both have and not have another workspace outside the dwelling.
+
+Sanne, a physiotherapist, rents her home in 2027; the rental right belongs to her business assets. She has a separate workspace and no workspace outside the home, and earns her income chiefly in that workspace. The rent for the workspace is € 3.000 and for the rest of the home € 9.000. If the same workspace were in a private dwelling, lid 1 would not exclude its cost. Under the literal lid 13 she deducts nothing. Tom, who has the same workspace and also one outside the home and meets onderdeel a, likewise deducts nothing.
+
+The explanatory memorandum says the exception was meant for an independent workspace. A reader or a court may read "onderdelen a en b" distributively, as referring to whichever of the two onderdelen applies to the taxpayer. The model shows the conjunction that the written word "en" expresses.
+
+Defect class: vacuous condition.
+
+## Statute
+
+Consolidation BWBR0011353 2027-01-01_0:
+
+> **Art. 3.16 lid 1.** Bij het bepalen van de winst komen mede niet in aftrek kosten en lasten die verband houden met een werkruimte, de inrichting daaronder begrepen, ten behoeve van de belastingplichtige zelf in zijn niet tot zijn ondernemingsvermogen behorende woning, tenzij de werkruimte een naar verkeersopvatting zelfstandig gedeelte van de woning vormt en: a. ingeval hij tevens een werkruimte buiten die woning ter beschikking heeft, hij het gezamenlijke bedrag van zijn winst uit een of meer ondernemingen, belastbaar loon en belastbaar resultaat uit overige werkzaamheden hoofdzakelijk in de werkruimte in die woning verwerft, of b. ingeval hij niet tevens een werkruimte buiten die woning ter beschikking heeft, hij het gezamenlijke bedrag van zijn winst uit een of meer ondernemingen, belastbaar loon en belastbaar resultaat uit overige werkzaamheden hoofdzakelijk in of vanuit de werkruimte in die woning verwerft en in belangrijke mate in de werkruimte in die woning verwerft.
+
+> **Art. 3.16 lid 13.** Bij het bepalen van de winst komen mede niet in aftrek kosten en lasten die verband houden met een tot het ondernemingsvermogen van de belastingplichtige behorend huurrecht of soortgelijk recht met betrekking tot een woning, kosten en lasten van de inrichting daaronder begrepen, ten behoeve van de belastingplichtige zelf, met uitzondering van kosten en lasten die verband houden met een werkruimte, de inrichting daaronder begrepen, die een naar verkeersopvatting zelfstandig gedeelte van de woning vormt en ter zake waarvan de belastingplichtige voldoet aan de voorwaarden, bedoeld in het eerste lid, onderdelen a en b.
+
+Extracts are in `sources/IB2001_art3.16_lid13_werkruimte_2005-2027.txt`.
+
+## The QEX (`theories/WerkruimteHuurrecht.v`)
+
+Amounts are in cents.
+
+* `hw_a_en_b_sluiten_elkaar_uit`: no workspace meets both onderdelen a and b (**proved in Rocq**).
+* `hw_qex`: Sanne meets onderdeel b and Tom meets onderdeel a; lid 1 excludes neither workspace cost, while the literal lid 13 allows neither any deduction. Costs outside the scope of lid 13 remain deductible (**proved in Rocq**).
+* `hw_lid13_uitzondering_vacuous` and `hw_lid13_niets_aftrekbaar`: under the literal lid 13 the exception never applies, and no cost within the scope of lid 13 is left deductible by it (**proved in Rocq**).
+
+## Amending act
+
+Art. 3.16 lid 13 was added by art. I onderdeel Db of the Wet van 21 december 2016, houdende wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2017), Stb. 2016, 544, signed 21 December 2016 and published 29 December 2016. Art. XVI lid 1 brought it into force on 1 January 2017. It was absent from the consolidation 2016-01-01_0 and present in 2017-01-01_0. The current wording of lid 1 is already present in 2005-01-01_0. In the cached first consolidations of each year from 2017 to 2026 and in 2027-01-01_0, lid 13 is unchanged. Later changes to other parts of art. 3.16, most recently Stb. 2024, 434 from 1 January 2025, left lid 13 as it was.
