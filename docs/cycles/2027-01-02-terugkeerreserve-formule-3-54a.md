@@ -16,7 +16,7 @@ A reader or a court may apply the fraction described in the explanatory memorand
 
 Defect class: conflicting figures.
 
-Provenance: the results for Marieke and the general difference between the two factors are **proved in Rocq**. The explanation and the alternative reading are **reading**; the statute quotes are **reading** at this stage.
+Provenance: the results for Marieke and the general difference between the two factors are **proved in Rocq**. The explanation and the alternative reading are **reading**; the statute quotes are **second reading**.
 
 ## Statute
 
@@ -37,3 +37,34 @@ Amounts are exact rationals in euros. The reserve is signed: a negative value is
 * `tk_qex`: Marieke's literal factor is 99,81, lid 3 subtracts € 9.981.000 and her reserve is −€ 4.930.500; the fraction described in the memorandum gives +€ 19.500, and the 80% of 2018 gives +€ 20.000 (**proved in Rocq**).
 * `tk_factoren_verschil`: for every L, the written factor exceeds the fraction (100 − L)/100 by 99 (**proved in Rocq**).
 * `tk_letterlijk_minstens_99`: for every L up to 100, the written factor is at least 99 (**proved in Rocq**).
+
+## Amending act
+
+Art. 7.1 onderdeel A, under 1, of the Wet van 19 december 2018 tot wijziging van enige wetten in verband met enkele maatregelen voor het bedrijfsleven (Wet bedrijfsleven 2019), Stb. 2018, 505, signed 19 December 2018 and published 28 December 2018, replaced «80%» in art. 3.54a lid 3 by «(100-L/100) deel». Art. 9.2 lid 1 brought it into force on 1 January 2019. The printed formula is already that of the amending act itself, so it is not a consolidation error.
+
+Before that, lid 3 stated fixed percentages: 65% in the earliest consolidation in the manifest (2002-04-01_0), 68% from 2005, 69% from 2006, 76% from 2007 and 80% from 2011. In all 772 consolidations listed in the BWB manifest on 2027-01-02, the factor of lid 3 changed only at those points; from 2019-01-01_0 through 2027-01-01_0 it is (100-L/100). Lid 2 is the same in all of them (**reading**).
+
+## Proposed amendment (`theories/TerugkeerreserveFormuleWijziging.v`)
+
+> **Artikel I**
+>
+> De Wet inkomstenbelasting 2001 wordt als volgt gewijzigd:
+>
+> In artikel 3.54a, derde lid, eerste zin, wordt «(100-L/100) deel» vervangen door «((100-L)/100) deel».
+>
+> **Artikel II**
+>
+> Deze wet treedt in werking met ingang van 1 januari 2028 en is van toepassing op voortzettingen als bedoeld in artikel 3.54a, eerste lid, van de Wet inkomstenbelasting 2001 die plaatsvinden op of na die datum.
+
+Art. 3.54a lid 3 then begins: "Het bedrag waarmee het vervreemdingsvoordeel wordt verminderd wordt gesteld op ((100-L)/100) deel van de winst [...]". L remains the percentage of the lowest rate of art. 22 Wet Vpb 1969. Reserves already established by the inspector under lid 5 are not recalculated by this proposal.
+
+Lint result: `make lint` passes; all 9 new entries for 2027-01-02 in `docs/cycles/lint.tsv` are OK against `sources/BWBR0011353_2027-01-01_0.xml` and `sources/BWBR0002672_2027-01-01_0.xml`. Art. 3.54a lid 3 exists and contains the replaced words once; art. 3.54a leden 1 and 2 and the related art. 3.65 lid 2 refer to the intended continuation and reserve; art. 14c leden 1 and 2 and art. 22 Wet op de vennootschapsbelasting 1969, which lid 3 cites, exist, and art. 22 has no leden. The amendment inserts no new article, lid or onderdeel.
+
+* `tk_nieuw_qex`: for Marieke the factor is 0,81, lid 3 subtracts € 81.000 and her reserve is +€ 19.500 (**proved in Rocq**).
+* `tk_nieuw_is_toelichting`: for every case the proposal gives the reserve computed with the fraction described in the explanatory memorandum (**proved in Rocq**).
+* `tk_nieuw_factor_tussen_0_en_1` and `tk_nieuw_lid3_grenzen`: for a rate from 0 to 100 the proposed factor is between 0 and 1, and for a non-negative profit base the reduction is between zero and that base (**proved in Rocq**).
+* `tk_nieuw_bij_20_is_2018`: at a rate of 20% the proposal gives the same reserve as the 80% of 2018 (**proved in Rocq**).
+* `tk_nieuw_buiten_lid1`: outside lid 1 neither text forms a reserve (**proved in Rocq**).
+* `tk_nieuw_behoudt_zonder_grondslag`: when no profit remains after lid 3, third sentence, the current and proposed texts give the same reduction and reserve (**proved in Rocq**).
+* `tk_nieuw_verschil`: the calculated proposed reserve minus the calculated literal current reserve is 99/2 times that profit base (**proved in Rocq**).
+* `tk_nieuw_negatieve_reserve`: with a transfer gain of € 60.000 and otherwise Marieke's figures, the proposal still gives a negative reserve, −€ 10.500; the literal current text gives −€ 4.960.500 (**proved in Rocq**).
