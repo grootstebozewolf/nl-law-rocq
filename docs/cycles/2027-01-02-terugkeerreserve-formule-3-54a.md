@@ -68,3 +68,18 @@ Lint result: `make lint` passes; all 9 new entries for 2027-01-02 in `docs/cycle
 * `tk_nieuw_behoudt_zonder_grondslag`: when no profit remains after lid 3, third sentence, the current and proposed texts give the same reduction and reserve (**proved in Rocq**).
 * `tk_nieuw_verschil`: the calculated proposed reserve minus the calculated literal current reserve is 99/2 times that profit base (**proved in Rocq**).
 * `tk_nieuw_negatieve_reserve`: with a transfer gain of € 60.000 and otherwise Marieke's figures, the proposal still gives a negative reserve, −€ 10.500; the literal current text gives −€ 4.960.500 (**proved in Rocq**).
+
+## Refactor
+
+`tk_lid3_met` and `tk_reserve_met` define art. 3.54a leden 1–3 with the factor of lid 3 as an argument. The current text, the fraction described in the explanatory memorandum, the 80% of 2018 and the proposed text are instances of these definitions. `tk_reserve_met_zelfde` (equal reductions give equal reserves) and `tk_lid3_met_nul` (a zero profit base gives a zero reduction) replace repeated unfolding in the Green proofs. `make statements-diff BASE=aa646da` reports all 1025 statements of Green unchanged (1027 now). No existing theorem was renamed.
+
+In `docs/cycles/README.md`, the rows from 2026-12-25 onward, which had been appended below the explanatory text, were moved back to the end of the table.
+
+## What was and wasn't checked
+
+* Parliamentary history: 34 XML documents of Kamerstukken 35 028 (Wet bedrijfsleven 2019), retrieved through the official publications repository, were searched for "3.54a" and "100-L". Nr. 2 (the bill) and nr. B of the Eerste Kamer (the amended bill) contain the same formula; nr. 3, the memorie van toelichting, was read only in the passages around art. 3.54a. Documents of that dossier without an XML file, the debates, later repairing legislation, and the parliamentary history of the original art. 3.54a were not read.
+* Case law: two web searches were made. They found copies of the statute, a commentary overview that was not opened, and unrelated judgments. No judgment on the formula was found or read. No case-law database was searched systematically.
+* Belastingdienst practice: not checked.
+* Later legislation: the latest consolidation in the BWB manifest on 2027-01-02 was Wet IB 2001 2027-01-01_0, in force since that day; the manifest listed no future consolidation. Legislation adopted but not yet consolidated was not checked.
+* Second reading: art. 3.54a leden 1–8 were read again in a fresh download of the official 2027-01-01_0 consolidation, byte-identical to the saved file, as was a fresh download of Wet op de vennootschapsbelasting 1969 2027-01-01_0. Leden 4–8 concern the release of the reserve and the inspector's decisions; they are not modelled (**second reading**).
+* Provenance: the QEX and the fix are **proved in Rocq**. The statute quotes and the existence of the cited provisions are **second reading**. The description of the alternative reading, the attribution to Stb. 2018, 505, the version history, and the content of the parliamentary explanation are **reading**.

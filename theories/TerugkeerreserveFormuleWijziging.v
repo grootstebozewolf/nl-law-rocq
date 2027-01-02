@@ -10,11 +10,8 @@ Local Open Scope Q_scope.
 
 Definition tk_factor_nieuw (L : Q) : Q := (100 - L) / 100.
 
-Definition tk_lid3_nieuw (g : tk_geval) : Q :=
-  tk_factor_nieuw (tk_L g) * tk_grondslag g.
-
-Definition tk_reserve_nieuw (g : tk_geval) : option Q :=
-  if tk_terugkeer g then Some ((tk_voordeel g - tk_lid3_nieuw g) / 2) else None.
+Definition tk_lid3_nieuw := tk_lid3_met tk_factor_nieuw.
+Definition tk_reserve_nieuw := tk_reserve_met tk_factor_nieuw.
 
 Theorem tk_nieuw_qex :
   tk_factor_nieuw tk_L_2027 == 81 / 100 /\
@@ -26,9 +23,8 @@ Proof. vm_compute. repeat split; reflexivity. Qed.
 Theorem tk_nieuw_is_toelichting : forall g,
   tk_zelfde (tk_reserve_nieuw g) (tk_reserve_toelichting g).
 Proof.
-  intros g. unfold tk_reserve_nieuw, tk_reserve_toelichting, tk_lid3_nieuw,
-    tk_factor_nieuw, tk_factor_toelichting.
-  destruct (tk_terugkeer g); simpl; [reflexivity | exact I].
+  intros g. unfold tk_reserve_nieuw, tk_reserve_toelichting.
+  apply tk_reserve_met_zelfde. reflexivity.
 Qed.
 
 (** For a rate from 0 to 100, the proposed factor is a fraction from 0 to 1. *)
@@ -54,7 +50,7 @@ Theorem tk_nieuw_lid3_grenzen : forall g,
   0 <= tk_L g -> tk_L g <= 100 -> 0 <= tk_grondslag g ->
   0 <= tk_lid3_nieuw g /\ tk_lid3_nieuw g <= tk_grondslag g.
 Proof.
-  intros g H0 H1 Hg. unfold tk_lid3_nieuw.
+  intros g H0 H1 Hg. unfold tk_lid3_nieuw, tk_lid3_met.
   destruct (tk_nieuw_factor_tussen_0_en_1 (tk_L g) H0 H1) as [A B].
   split.
   - apply Qmult_le_0_compat; assumption.
@@ -68,9 +64,9 @@ Theorem tk_nieuw_bij_20_is_2018 : forall g,
   tk_L g == 20 ->
   tk_zelfde (tk_reserve_nieuw g) (tk_reserve_2018 g).
 Proof.
-  intros g H. unfold tk_reserve_nieuw, tk_reserve_2018, tk_lid3_nieuw,
-    tk_factor_nieuw, tk_factor_2018.
-  destruct (tk_terugkeer g); simpl; [|exact I].
+  intros g H. unfold tk_reserve_nieuw, tk_reserve_2018.
+  apply tk_reserve_met_zelfde.
+  unfold tk_lid3_met, tk_factor_nieuw, tk_factor_2018.
   rewrite H. reflexivity.
 Qed.
 
@@ -79,7 +75,10 @@ Theorem tk_nieuw_buiten_lid1 : forall g,
   tk_terugkeer g = false ->
   tk_reserve_nieuw g = None /\ tk_reserve g = None.
 Proof.
-  intros g H. unfold tk_reserve_nieuw, tk_reserve. rewrite H. split; reflexivity.
+  intros g H.
+  assert (B : forall f, tk_reserve_met f g = None).
+  { intros f. unfold tk_reserve_met. rewrite H. reflexivity. }
+  unfold tk_reserve_nieuw, tk_reserve. split; apply B.
 Qed.
 
 (** When no profit remains after lid 3, third sentence, the current and the
@@ -89,16 +88,10 @@ Theorem tk_nieuw_behoudt_zonder_grondslag : forall g,
   tk_lid3_nieuw g == tk_lid3 g /\
   tk_zelfde (tk_reserve_nieuw g) (tk_reserve g).
 Proof.
-  intros g H.
-  assert (A : tk_lid3_nieuw g == 0).
-  { unfold tk_lid3_nieuw. rewrite H. ring. }
-  assert (B : tk_lid3 g == 0).
-  { unfold tk_lid3. rewrite H. ring. }
-  split.
-  - rewrite A, B. reflexivity.
-  - unfold tk_reserve_nieuw, tk_reserve.
-    destruct (tk_terugkeer g); simpl; [|exact I].
-    rewrite A, B. reflexivity.
+  intros g H. unfold tk_lid3_nieuw, tk_lid3, tk_reserve_nieuw, tk_reserve.
+  assert (E : tk_lid3_met tk_factor_nieuw g == tk_lid3_met tk_factor_letterlijk g).
+  { rewrite !tk_lid3_met_nul by exact H. reflexivity. }
+  split; [exact E | apply tk_reserve_met_zelfde; exact E].
 Qed.
 
 (** For a continuation under lid 1, the proposed reserve is higher than the
@@ -107,8 +100,12 @@ Theorem tk_nieuw_verschil : forall g,
   (tk_voordeel g - tk_lid3_nieuw g) / 2 -
   (tk_voordeel g - tk_lid3 g) / 2 == 99 * tk_grondslag g / 2.
 Proof.
-  intros g. unfold tk_lid3_nieuw, tk_lid3, tk_factor_nieuw, tk_factor_letterlijk.
-  field.
+  intros g. unfold tk_lid3_nieuw, tk_lid3, tk_lid3_met.
+  change (tk_factor_nieuw (tk_L g)) with (tk_factor_toelichting (tk_L g)).
+  transitivity ((tk_factor_letterlijk (tk_L g) - tk_factor_toelichting (tk_L g))
+                * tk_grondslag g / 2).
+  - field.
+  - rewrite tk_factoren_verschil. reflexivity.
 Qed.
 
 (** A negative reserve remains possible: Marieke's figures with a transfer

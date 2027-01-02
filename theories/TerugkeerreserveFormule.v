@@ -63,24 +63,23 @@ Definition tk_factor_toelichting (L : Q) : Q := (100 - L) / 100.
 (** Art. 3.54a lid 3 of consolidation 2018-01-01_0: 80%. *)
 Definition tk_factor_2018 (L : Q) : Q := 80 / 100.
 
-Definition tk_lid3 (g : tk_geval) : Q :=
-  tk_factor_letterlijk (tk_L g) * tk_grondslag g.
+(** Art. 3.54a lid 3 with the factor as an argument. *)
+Definition tk_lid3_met (factor : Q -> Q) (g : tk_geval) : Q :=
+  factor (tk_L g) * tk_grondslag g.
 
-(** Art. 3.54a leden 1 and 2.  None outside lid 1.  A positive value is a
-    positive reserve; a negative value is a negative reserve of the opposite
-    magnitude, which reduces profit on cessation. *)
-Definition tk_reserve (g : tk_geval) : option Q :=
-  if tk_terugkeer g then Some ((tk_voordeel g - tk_lid3 g) / 2) else None.
-
-Definition tk_reserve_toelichting (g : tk_geval) : option Q :=
+(** Art. 3.54a leden 1 and 2 with the factor of lid 3 as an argument.
+    None outside lid 1.  A positive value is a positive reserve; a negative
+    value is a negative reserve of the opposite magnitude, which reduces
+    profit on cessation. *)
+Definition tk_reserve_met (factor : Q -> Q) (g : tk_geval) : option Q :=
   if tk_terugkeer g
-  then Some ((tk_voordeel g - tk_factor_toelichting (tk_L g) * tk_grondslag g) / 2)
+  then Some ((tk_voordeel g - tk_lid3_met factor g) / 2)
   else None.
 
-Definition tk_reserve_2018 (g : tk_geval) : option Q :=
-  if tk_terugkeer g
-  then Some ((tk_voordeel g - tk_factor_2018 (tk_L g) * tk_grondslag g) / 2)
-  else None.
+Definition tk_lid3 := tk_lid3_met tk_factor_letterlijk.
+Definition tk_reserve := tk_reserve_met tk_factor_letterlijk.
+Definition tk_reserve_toelichting := tk_reserve_met tk_factor_toelichting.
+Definition tk_reserve_2018 := tk_reserve_met tk_factor_2018.
 
 (** QEX.  In 2027 Marieke is the sole shareholder of a Dutch BV.  The BV is
     dissolved and she continues its enterprise under art. 14c Wet Vpb 1969;
@@ -98,6 +97,23 @@ Definition tk_zelfde (x y : option Q) : Prop :=
   | Some a, Some b => a == b
   | _, _ => False
   end.
+
+(** If two factors give the same reduction, they give the same reserve. *)
+Lemma tk_reserve_met_zelfde : forall f1 f2 g,
+  tk_lid3_met f1 g == tk_lid3_met f2 g ->
+  tk_zelfde (tk_reserve_met f1 g) (tk_reserve_met f2 g).
+Proof.
+  intros f1 f2 g H. unfold tk_reserve_met.
+  destruct (tk_terugkeer g); simpl; [|exact I].
+  rewrite H. reflexivity.
+Qed.
+
+(** A zero profit base gives a zero reduction for every factor. *)
+Lemma tk_lid3_met_nul : forall f g,
+  tk_grondslag g == 0 -> tk_lid3_met f g == 0.
+Proof.
+  intros f g H. unfold tk_lid3_met. rewrite H. ring.
+Qed.
 
 Theorem tk_qex :
   tk_factor_letterlijk tk_L_2027 == 9981 / 100 /\
